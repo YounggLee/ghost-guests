@@ -48,12 +48,22 @@ class Api(unittest.TestCase):
             gr.get("/runs")
         self.assertFalse((self.root / "data").exists())
 
-    def test_minute_limit_retries_once_then_stops(self):
-        def limited(*_, **__):
-            raise urllib.error.HTTPError("u", 429, "", {"Retry-After": "6"}, io.BytesIO(b"{}"))
-        with mock.patch.object(gr.urllib.request, "urlopen", side_effect=limited) as call, self.assertRaises(SystemExit):
-            gr.get("/runs")
-        self.assertEqual(call.call_count, 2)
+    def test_non_json_answer_is_not_saved(self):
+        bad, good = self.reply({}), self.reply({"n": 1})
+        bad.read.return_value = b"<html>login</html>"
+        with mock.patch.object(gr.urllib.request, "urlopen", side_effect=[bad, good]):
+            with self.assertRaises(json.JSONDecodeError):
+                gr.get("/runs")
+            self.assertEqual(gr.get("/runs"), {"n": 1})
+
+    def test_only_minute_limit_is_retried_once(self):
+        for wait, calls in (("6", 2), ("60", 2), ("61", 1)):
+            def limited(*_, **__):
+                raise urllib.error.HTTPError("u", 429, "", {"Retry-After": wait}, io.BytesIO(b"{}"))
+            with self.subTest(wait), mock.patch.object(gr.urllib.request, "urlopen", side_effect=limited) as call:
+                with self.assertRaises(SystemExit):
+                    gr.get("/runs")
+                self.assertEqual(call.call_count, calls)
 
 
 if __name__ == "__main__":

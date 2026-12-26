@@ -3,7 +3,7 @@ import hashlib, json, pathlib, sys, time, urllib.error, urllib.parse, urllib.req
 
 ROOT = pathlib.Path(__file__).parent
 BASE = "https://www.genrank.com/api/v2"
-last = {"t": 0.0, "gap": 6.1, "headers": {}}
+last = {"t": 0.0, "gap": 6.1}
 
 
 def key():
@@ -32,11 +32,11 @@ def get(path, retry=True, **params):
         sys.exit(f"HTTP {e.code} {path}: {e.read()[:300]!r}")
     finally:
         last["t"] = time.time()
-    last["headers"] = h
+    data = json.loads(body)
     last["gap"] = 60 / int(h.get("x-ratelimit-limit", 10)) + 1
     if "x-genrank-stale" in h:
         print("stale, 저장 안 함:", path, h["x-genrank-stale"])
     else:
         f.parent.mkdir(exist_ok=True)
         f.write_text(body.decode())
-    return json.loads(body)
+    return data

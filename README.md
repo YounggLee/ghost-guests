@@ -6,7 +6,7 @@
 
 ## 실행
 
-Python 3.9 이상, 설치할 패키지 없음.
+Python 3(3.15에서 확인), 설치할 패키지 없음.
 
 ```bash
 python3 test.py
