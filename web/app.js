@@ -1,4 +1,4 @@
-import { byFit, fit, mealTotal, won } from "./calc.js";
+import { byFit, fit, won } from "./calc.js";
 
 const $ = (id) => document.getElementById(id);
 const { venues } = JSON.parse($("data").textContent);
@@ -25,9 +25,9 @@ function drawSeats(guests, empty) {
 
 const headline = {
   fits: (v) => ["빈 의자 값 없음", `문서에 적힌 보증 인원은 가장 많아도 ${v.to}명이라 하객 수를 넘지 않습니다.`],
-  depends: (v) => ["조건에 따라 다름", `보증 인원이 조건에 따라 ${v.from}명에서 ${v.to}명까지입니다. 하객보다 많은 조건으로 계약하면 빈 의자 값이 생깁니다.`],
+  depends: (v, f) => [`빈 의자 0~${f.empty}개`, `보증 인원이 조건에 따라 ${v.from}명에서 ${v.to}명까지입니다. 하객보다 많은 조건으로 계약하면 빈 의자 값이 생깁니다.`],
   pays: (v, f) => [`최소 ${won(f.cost)}`, `빈 의자 ${f.empty}개 값입니다. 보증 인원 ${f.guarantee}명, 1인 식대 ${f.meal.toLocaleString("ko-KR")}원${f.room ? ` (${f.room})` : ""} 기준입니다.`],
-  unknown: (v, f) => [`빈 의자 ${f.empty}개`, `보증 인원이 ${v.from}명부터입니다. 이 인원에 적용되는 식대를 문서에서 확인하지 못해 금액은 적지 않았습니다.`],
+  unknown: (v, f) => [`빈 의자 최소 ${f.empty}개`, `보증 인원이 ${v.from}명부터입니다.`],
 };
 const lower = (_, n) => `하객이 ${n}명 정도인데요, 보증 인원을 ${n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?`;
 const ask = {
@@ -36,48 +36,55 @@ const ask = {
   pays: lower,
   unknown: lower,
 };
-const short = { fits: () => "빈 의자 값 없음", depends: () => "조건에 따라 다름", pays: (f) => `최소 ${won(f.cost)}`, unknown: (f) => `빈 의자 ${f.empty}개` };
+const short = { fits: () => "빈 의자 값 없음", depends: (f) => `빈 의자 0~${f.empty}개`, pays: (f) => `최소 ${won(f.cost)}`, unknown: (f) => `빈 의자 최소 ${f.empty}개` };
 
 function render() {
   const n = Number($("range").value);
   const list = venues.filter((v) => v.region === $("region").value);
-  const top = mostNamed(list);
-  if (!list.includes(picked)) picked = top;
+  if (!list.includes(picked)) picked = mostNamed(list);
   const f = fit(picked, n);
   const [amount, why] = headline[f.kind](picked, f);
-  const total = mealTotal(picked, n);
 
   drawSeats(n, f.empty);
-  $("seats").setAttribute("aria-label", f.kind === "depends" ? `하객 ${n}명, 빈 의자 수는 조건에 따라 다름` : `하객 ${n}명, 빈 의자 ${f.empty}개`);
+  $("seats").setAttribute("aria-label", `하객 ${n}명, ${f.kind === "depends" ? "조건에 따라 빈 의자 최대" : "빈 의자"} ${f.empty}개`);
+  $("empty").setAttribute("class", f.kind);
   $("venue").textContent = picked.name;
-  $("named").textContent = `${picked === top ? "공식 문서를 확인한 이 지역 홀 중 AI 답변에 가장 자주 나온 곳입니다. " : ""}AI 서비스 6곳의 4주 답변 ${picked.ai.answers}개 중 ${picked.ai.named}개에 나왔습니다.`;
+  $("named").textContent = `아래 질문에 AI 서비스 6곳이 한 답변 ${picked.ai.answers}개 중 ${picked.ai.named}개에 이 홀이 나왔습니다.`;
   $("question").href = `https://www.genrank.com/ko-kr/q/${picked.ai.slug}`;
   $("question").textContent = `AI에게 한 질문: “${picked.ai.question}” (GenRank.com)`;
   $("amount").textContent = amount;
   $("amount").className = f.kind;
-  $("why").textContent = total ? `${why} 온 하객의 식대까지 합하면 최소 ${won(total)}입니다.` : why;
+  $("why").textContent = `${why} ${f.total ? `온 하객의 식대까지 합하면 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
   $("post").href = picked.post;
-  $("post").textContent = `홀이 공개한 가격 문서 (${picked.disclosed} 공개)`;
+  $("post").textContent = `출처: 한국소비자원 참가격, 홀이 공개한 문서 (${picked.disclosed} 공개)`;
   $("ask").textContent = ask[f.kind](picked, n);
+  $("copied").textContent = "";
 
-  $("count").textContent = `${list.length}곳 중 ${list.filter((v) => v.from > n).length}곳은 하객이 ${n}명이면 어떤 조건이든 빈 의자 값이 생깁니다.`;
+  $("count").textContent = `공식 문서를 확인한 ${list.length}곳 중 ${list.filter((v) => v.from > n).length}곳은 하객이 ${n}명이면 문서에 적힌 모든 조건에서 빈 의자 값이 생깁니다.`;
   $("list").replaceChildren(...byFit(list, n).map(({ v, f }) => {
-    const li = document.createElement("li"), b = document.createElement("button"), a = document.createElement("span"), s = document.createElement("strong");
+    const li = document.createElement("li"), b = document.createElement("button"), a = document.createElement("span"), s = document.createElement("strong"), t = document.createElement("small");
     a.textContent = v.name;
+    t.textContent = f.total ? `식대 합계 최소 ${won(f.total)}` : "식대 확인 필요";
+    a.append(t);
     s.textContent = short[f.kind](f);
     s.className = f.kind;
     b.type = "button";
     b.setAttribute("aria-pressed", v === picked);
     b.append(a, s);
-    b.onclick = () => { picked = v; render(); $("hall").scrollIntoView({ block: "start" }); };
+    b.onclick = () => { picked = v; render(); $("hall").scrollIntoView({ block: "start" }); $("venue").focus({ preventScroll: true }); };
     li.append(b);
     return li;
   }));
 }
 
 $("range").oninput = () => { $("guests").value = $("range").value; render(); };
+$("guests").oninput = () => {
+  const n = Number($("guests").value);
+  if (Number.isInteger(n) && n >= LOW && n <= HIGH) { $("range").value = n; render(); }
+};
 $("guests").onchange = () => {
-  const n = Math.min(HIGH, Math.max(LOW, Math.round(Number($("guests").value)) || 100));
+  const typed = $("guests").value;
+  const n = typed === "" ? 100 : Math.min(HIGH, Math.max(LOW, Math.round(Number(typed))));
   $("guests").value = $("range").value = n;
   render();
 };

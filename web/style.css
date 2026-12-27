@@ -14,6 +14,7 @@ p { margin: .35rem 0; }
 #aisle { fill: var(--runner); }
 #filled { fill: var(--guest); }
 #empty { fill: none; stroke: var(--gone); stroke-width: 1; }
+#empty.depends { stroke-dasharray: 2 2; }
 #venue { margin-top: 1rem; }
 #amount { margin: 0; font-size: 2.6rem; line-height: 1.2; font-weight: 800; letter-spacing: -.03em; }
 .pays, .unknown { color: var(--gone); }
@@ -29,6 +30,7 @@ ul { list-style: none; margin: .5rem 0 0; padding: 0; border-top: 1px solid var(
 li { border-bottom: 1px solid var(--line); }
 li button { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 1rem; padding: .6rem 0; border: 0; background: none; text-align: left; cursor: pointer; }
 li strong { flex: none; }
+li small { display: block; font-size: .85rem; font-weight: 400; color: var(--quiet); }
 li button[aria-pressed="true"] span { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 :focus-visible { outline: 3px solid var(--guest); outline-offset: 2px; }
 footer { margin-top: 2.5rem; font-size: .88rem; color: var(--quiet); }

@@ -12,7 +12,7 @@ def page(template, data):
     items = "".join(f'<li><a href="{html.escape(v["post"])}">{html.escape(v["name"])}</a> 보증 인원 {v["from"]}명부터</li>' for v in venues)
     # </script>가 자료에 섞여도 태그가 닫히지 않게 한다
     blob = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
-    fill = {"regions": regions, "venues": items, "weeks": f"{data['weeks'][0]} 주부터 {data['weeks'][1]} 주까지", "data": blob}
+    fill = {"regions": regions, "venues": items, "weeks": f"{data['weeks'][0]} 주부터 {data['weeks'][-1]} 주까지", "data": blob}
     for key, value in fill.items():
         template = template.replace("{{" + key + "}}", value)
     return template
@@ -20,7 +20,8 @@ def page(template, data):
 
 if __name__ == "__main__":
     out = ROOT / "dist"
-    shutil.copytree(ROOT / "web", out, dirs_exist_ok=True)
     data = json.loads((ROOT / "data" / "venues.json").read_text())
-    (out / "index.html").write_text(page((ROOT / "web" / "index.html").read_text(), data))
+    done = page((ROOT / "web" / "index.html").read_text(), data)  # 자료가 깨졌으면 여기서 멈춰 지난 dist를 남긴다
+    shutil.copytree(ROOT / "web", out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.test.mjs"))
+    (out / "index.html").write_text(done)
     print(f"dist/ 완성: 웨딩홀 {len(data['venues'])}곳")
