@@ -108,6 +108,8 @@ def site(data, base="/"):
     }
     by_region = collections.defaultdict(list)
     for v in venues:
+        if v["offers"] and min(o["guarantee"] for o in v["offers"]) != v["from"]:
+            raise ValueError(f"{v['name']}: 가장 낮은 보증 인원의 식대가 없어 '최소' 금액을 말할 수 없다")
         by_region[v["region"]].append({**v, "href": f"../hall/{seq(v)}.html"})
     for region, halls in by_region.items():
         best = max(halls, key=lambda v: v["ai"]["named"])  # app.js가 처음 고르는 홀과 같다
@@ -119,6 +121,8 @@ def site(data, base="/"):
             **shared(data, "../"), "panel": panel(tpl["_panel"], best, data, head, lead, more), "rows": rows, "data": blob({"venues": halls}),
             "count": len(halls), **paying(halls), "region": esc(region),
         })
+        if f"region/{slug(region)}.html" in pages:
+            raise ValueError(f"{region}: 다른 지역과 주소가 겹친다")
         pages[f"region/{slug(region)}.html"] = shell("../", f"{region} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 밥값 | 유령 하객",
             f"AI 답변에 나온 {region} 웨딩홀 {len(halls)}곳의 보증 인원과 식대를 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 유령 하객 밥값을 계산합니다.", main)
         for v in halls:

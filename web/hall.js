@@ -188,7 +188,7 @@ export function openHall(canvas, button) {
       // 앞줄부터, 한 줄 안에서는 통로 쪽부터 앉는다
       const row = Math.floor(i / (side * 2)), k = i % (side * 2), s = k % 2 ? 1 : -1;
       const x = s * (AISLE + (Math.floor(k / 2) + 0.5) * PITCH), z = NEAR + cam.rows - 1 - row;
-      return { x, z, row, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: old[i]?.on ?? 0, to: old[i]?.to, wait: old[i]?.wait ?? 0 };
+      return { x, z, row, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: old[i]?.on ?? 0, to: old[i]?.to, wait: old[i]?.wait ?? 0, haunt: old[i]?.haunt ?? 0 };
     });
   }
 
@@ -309,7 +309,7 @@ export function openHall(canvas, button) {
       for (const one of line) { // 바닥 그림자, 유령 하객 자리에는 푸른 빛
         const [x, y] = at(one.x, 0, z);
         g.fillStyle = "#070a1259"; g.beginPath(); g.ellipse(x, y - q * 0.03, q * 0.29, q * 0.11, 0, 0, TAU); g.fill();
-        if (one.on < 1 && goal.kind !== "depends") { g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34 * (1 - one.on); g.drawImage(COLD, x - q * 0.7, y - q * 1.3, q * 1.4, q * 1.5); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+        if (one.to === 0 && goal.kind !== "depends") { g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34 * (1 - one.on); g.drawImage(COLD, x - q * 0.7, y - q * 1.3, q * 1.4, q * 1.5); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
       }
       for (const one of line) {
         const t = ease(one.on);
@@ -329,11 +329,10 @@ export function openHall(canvas, button) {
 
   // 유령은 빈자리에서 떠올라 저마다 둥실거린다. 조건에 따라 생기는 유령은 더 흐리다
   function drawGhosts() {
-    if (goal.kind === "fits") return; // 하객이 아직 앉는 중인 자리는 유령이 아니다
     const strong = goal.kind === "depends" ? 0.5 : 0.94, time = last / 1000;
     for (const one of seats) {
-      if (one.on >= 1) continue;
-      const t = ease(1 - one.on), q = cam.f / one.z, [x, y] = at(one.x, 0.1 - (1 - t) * 0.5 + Math.sin(time * 1.7 + one.p) * 0.045, one.z);
+      if (!one.haunt) continue;
+      const t = ease(one.haunt), q = cam.f / one.z, [x, y] = at(one.x, 0.1 - (1 - t) * 0.5 + Math.sin(time * 1.7 + one.p) * 0.045, one.z);
       ctx.save();
       ctx.translate(x, y); ctx.rotate(Math.sin(time * 1.1 + one.p * 2) * 0.05); ctx.globalAlpha = t * strong;
       ctx.drawImage(GHOSTS[one.ghost], (-q * SW) / 2, -q * SH, q * SW, q * SH);
@@ -371,11 +370,13 @@ export function openHall(canvas, button) {
     ctx.beginPath(); ctx.ellipse(x, y, r, r * (0.3 + 0.5 * Math.abs(Math.cos(b.age * 2 + b.p))), b.p + b.age, 0, TAU); ctx.fill(); ctx.globalAlpha = 1;
   }
 
-  const paying = () => goal.kind === "pays" || goal.kind === "unknown";
+  const paying = () => goal.kind === "pays"; // 식대를 모르면 지폐도 날리지 않는다
   function step(dt) {
     let moving = false;
     seats.forEach((one, i) => {
       const to = i < goal.guests ? 1 : 0;
+      // 유령은 정말 남는 자리에만 나온다. 하객이 올 자리면 바로 사라진다
+      one.haunt = clamp(one.haunt + (to ? -dt / 0.2 : one.on ? 0 : dt / 0.5));
       if (one.on === to) return;
       moving = true;
       if ((one.wait -= dt) > 0) return;
@@ -418,7 +419,7 @@ export function openHall(canvas, button) {
     if (!W || !seats.length) return;
     if (!quiet()) { if (seen) frameId = requestAnimationFrame(loop); return; }
     // 움직임을 끄면 다 앉은 한 장면을 보여 준다
-    seats.forEach((one, i) => { one.on = i < goal.guests ? 1 : 0; });
+    seats.forEach((one, i) => { one.on = i < goal.guests ? 1 : 0; one.haunt = 1 - one.on; });
     still = null;
     if (!held || !bits.length) {
       bits = [];

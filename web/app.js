@@ -1,5 +1,4 @@
 import { byFit, fit, won } from "./calc.js";
-import { openHall } from "./hall.js";
 import { byTotal, guestsFrom, median, search } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
@@ -22,7 +21,15 @@ const withGuests = (href) => {
   return to.href;
 };
 
-const seatGuests = $("seats") && openHall($("seats"), $("pause"));
+// 그림은 따로 불러온다. 그림이 안 되는 기기에서도 계산과 검색은 되어야 한다
+let seatGuests = () => {};
+if ($("seats")) import("./hall.js").then(({ openHall }) => {
+  seatGuests = openHall($("seats"), $("pause"));
+  render();
+}).catch(() => {
+  seatGuests = () => {};
+  $("seats").parentNode.hidden = true;
+});
 
 const headline = {
   fits: (v) => ["유령 하객 없음", `문서에 적힌 보증 인원은 가장 많아도 ${v.to}명이라 하객 수를 넘지 않습니다. 홀의 수용 인원은 확인하지 않았습니다.`],
@@ -61,7 +68,7 @@ function renderHall() {
   if ($("venue")) $("venue").textContent = picked.name;
   $("amount").textContent = amount;
   $("amount").className = f.kind;
-  $("why").textContent = `${why} ${f.total ? `온 하객의 식대까지 합하면 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
+  $("why").textContent = `${why} ${f.total ? `온 하객까지 합한 식대는 문서의 모든 조건 가운데 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
   $("post").href = picked.post;
   $("disclosed").textContent = picked.disclosed;
   $("answers").textContent = picked.ai.answers;
@@ -178,7 +185,7 @@ if ($("copy")) {
         say("주소를 복사했습니다.");
       }
     } catch (e) {
-      if (e.name !== "AbortError") say("주소를 복사하지 못했습니다. 주소창의 주소를 길게 눌러 복사해 주세요.");
+      if (e.name !== "AbortError") say(`복사하지 못했습니다. 이 주소를 보내 주세요: ${link}`);
     }
   };
 }

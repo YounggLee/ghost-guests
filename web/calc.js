@@ -2,13 +2,14 @@
 const mealTotal = (venue, n) => (venue.offers.length ? Math.min(...venue.offers.map((o) => Math.max(n, o.guarantee) * o.meal)) : null);
 
 // 홀 하나가 하객 n명에게 맞는지 정한다. 금액은 같은 방의 보증 인원과 식대로만 계산한다.
+// total은 모든 조건 가운데 가장 적은 식대 합계라, 유령 하객 밥값(cost)이 가장 적은 방과 다를 수 있다.
 // depends의 empty는 가장 많을 때, unknown의 empty는 가장 적을 때의 유령 하객 수다.
 export function fit(venue, n) {
   if (venue.to <= n) return { kind: "fits", empty: 0, total: mealTotal(venue, n) };
   if (venue.from <= n) return { kind: "depends", empty: venue.to - n, total: mealTotal(venue, n) };
   if (!venue.offers.length) return { kind: "unknown", empty: venue.from - n, total: null };
-  const costs = venue.offers.map((o) => ({ ...o, empty: Math.max(0, o.guarantee - n), cost: Math.max(0, o.guarantee - n) * o.meal, total: Math.max(n, o.guarantee) * o.meal }));
-  return { kind: "pays", ...costs.reduce((a, b) => (b.cost < a.cost ? b : a)) };
+  const costs = venue.offers.map((o) => ({ ...o, empty: Math.max(0, o.guarantee - n), cost: Math.max(0, o.guarantee - n) * o.meal }));
+  return { kind: "pays", ...costs.reduce((a, b) => (b.cost < a.cost ? b : a)), total: mealTotal(venue, n) };
 }
 
 const ORDER = ["fits", "depends", "pays", "unknown"];

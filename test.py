@@ -66,6 +66,18 @@ class Site(unittest.TestCase):
         with self.assertRaises(ValueError):
             build.site(data)
 
+    def test_minimum_needs_the_price_of_the_lowest_guarantee(self):
+        data = self.data()
+        data["venues"][0]["from"] = 150  # 150명 조건의 식대를 모르면 200명 조건의 금액은 최소가 아니다
+        with self.assertRaises(ValueError):
+            build.site(data)
+
+    def test_two_regions_cannot_share_an_address(self):
+        data = self.data()
+        data["venues"][0]["region"] = "서울-강남외"
+        with self.assertRaises(ValueError):
+            build.site(data)
+
     def test_glyphs_missing_from_the_font_are_reported(self):
         self.assertEqual(build.uncovered({"a.html": "<p>빈 의자 값 abc</p>"}, "빈의자"), ["값"])
 
