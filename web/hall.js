@@ -188,7 +188,7 @@ export function openHall(canvas, button) {
       // 앞줄부터, 한 줄 안에서는 통로 쪽부터 앉는다
       const row = Math.floor(i / (side * 2)), k = i % (side * 2), s = k % 2 ? 1 : -1;
       const x = s * (AISLE + (Math.floor(k / 2) + 0.5) * PITCH), z = NEAR + cam.rows - 1 - row;
-      return { x, z, row, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: same && old[i] ? old[i].on : 0, wait: 0 };
+      return { x, z, row, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: old[i]?.on ?? 0, to: old[i]?.to, wait: old[i]?.wait ?? 0 };
     });
   }
 
@@ -329,6 +329,7 @@ export function openHall(canvas, button) {
 
   // 유령은 빈자리에서 떠올라 저마다 둥실거린다. 조건에 따라 생기는 유령은 더 흐리다
   function drawGhosts() {
+    if (goal.kind === "fits") return; // 하객이 아직 앉는 중인 자리는 유령이 아니다
     const strong = goal.kind === "depends" ? 0.5 : 0.94, time = last / 1000;
     for (const one of seats) {
       if (one.on >= 1) continue;
@@ -415,7 +416,7 @@ export function openHall(canvas, button) {
   function run() {
     cancelAnimationFrame(frameId);
     if (!W || !seats.length) return;
-    if (!quiet()) { if (seen) { last = performance.now(); frameId = requestAnimationFrame(loop); } return; }
+    if (!quiet()) { if (seen) frameId = requestAnimationFrame(loop); return; }
     // 움직임을 끄면 다 앉은 한 장면을 보여 준다
     seats.forEach((one, i) => { one.on = i < goal.guests ? 1 : 0; });
     still = null;
@@ -431,7 +432,7 @@ export function openHall(canvas, button) {
     if (!box.width || (box.width === W && box.height === H)) return;
     W = box.width; H = box.height; dpr = Math.min(2, devicePixelRatio || 1);
     canvas.width = W * dpr; canvas.height = H * dpr; // 크기가 바뀌면 그림이 지워진다
-    if (seats.length || goal.guests) { const was = seats.map((o) => o.on); lay(); seats.forEach((o, i) => { o.on = was[i] ?? 0; }); still = null; run(); }
+    if (seats.length || goal.guests) { lay(); still = null; run(); }
   }
   new ResizeObserver(size).observe(canvas);
   new IntersectionObserver(([e]) => { seen = e.isIntersecting; seen ? run() : cancelAnimationFrame(frameId); }).observe(canvas);
@@ -450,9 +451,9 @@ export function openHall(canvas, button) {
     if (!W) size();
     if (!W) return;
     lay();
-    // 처음에는 앞줄부터 차례로 앉고, 그 뒤로는 바뀐 자리만 조금씩 어긋나게 움직인다
+    // 처음에는 앞줄부터 차례로 앉고, 그 뒤로는 새로 바뀐 자리만 조금씩 어긋나게 움직인다. 막대를 계속 밀어도 먼저 바뀐 자리는 기다린 시간을 잃지 않는다
     let k = 0;
-    seats.forEach((one, i) => { const to = i < guests ? 1 : 0; one.wait = one.on === to ? 0 : opened ? Math.min(0.5, k++ * 0.012) : 0.25 + one.row * 0.09 + Math.random() * 0.12; });
+    seats.forEach((one, i) => { const to = i < guests ? 1 : 0; if (one.to === to) return; one.to = to; one.wait = one.on === to ? 0 : opened ? Math.min(0.5, k++ * 0.012) : 0.25 + one.row * 0.09 + Math.random() * 0.12; });
     opened = true; still = null;
     run();
   };

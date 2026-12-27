@@ -1,7 +1,7 @@
 <section class="hero" id="hero" aria-labelledby="hero-h">
   <div class="wrap"><div class="hero-text">
     <div class="hero__c">
-    <p class="origin">AI 답변에 이름이 나온 웨딩홀 {{total}}곳 · 출처: GenRank.com</p>
+    <p class="origin">AI 답변에 나온 웨딩홀 중 공식 문서를 확인한 {{total}}곳 · 출처: GenRank.com, 한국소비자원</p>
     <h1 id="hero-h"><span class="keep"><label for="guests">하객이</label> <input id="guests" type="number" inputmode="numeric" min="30" max="400" value="100" aria-label="예상 하객 수">명이면,</span> <span class="keep">유령 하객 밥값은</span> <span class="keep">얼마일까요?</span></h1>
     <p class="means">오지 않았는데 밥값은 내야 하는 하객을 말합니다.</p>
     <div class="guestbar js-only">
@@ -27,7 +27,7 @@
       <form class="find js-only" id="search" role="search">
         <label for="q">예식장 이름이나 지역으로 찾기</label>
         <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="이름 일부나 동네 이름">
-        <div class="found">
+        <div class="found" hidden>
           <p id="found-n" role="status"></p>
           <p id="none" hidden>공식 문서를 확인한 홀만 나옵니다. 이름을 줄여 써 보거나 <a href="#regions">지역에서 골라 보세요</a>.</p>
           <ul id="found" class="rows"></ul>

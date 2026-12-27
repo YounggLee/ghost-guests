@@ -43,6 +43,7 @@
 node --input-type=module -e 'import{fit}from"./web/calc.js";import{readFileSync}from"fs";const v=JSON.parse(readFileSync("data/venues.json")).venues,n=100,c=v.map(x=>fit(x,n)).filter(f=>f.kind==="pays").map(f=>f.cost).sort((a,b)=>a-b);console.log(v.filter(x=>x.from>n).length,"/",v.length,(c[(c.length-1)>>1]+c[c.length>>1])/2)'
 ```
 
+- 하객 수가 늘어도 중앙값이 오를 수 있다. 보증 인원이 적은 홀이 먼저 빠지고 큰 홀만 남기 때문이다. 화면에는 몇 곳의 중앙값인지 함께 적는다.
 - 금액은 같은 방이나 시간대의 보증 인원에서 하객 수를 뺀 만큼에 식대를 곱한 값 가운데 가장 낮은 것이다. 그래서 화면에 "최소"라고 적는다. 대관료는 넣지 않았다.
 - 문서에 2027년 값이 따로 있으면 2026년 값은 쓰지 않는다.
 - 144곳은 금액까지, 2곳(아리아나호텔, L7광명)은 보증 인원만 보여 준다. 문서에서 식대와 짝을 확인하지 못했다.

@@ -25,7 +25,7 @@ const withGuests = (href) => {
 const seatGuests = $("seats") && openHall($("seats"), $("pause"));
 
 const headline = {
-  fits: (v) => ["유령 하객 없음", `문서에 적힌 보증 인원은 가장 많아도 ${v.to}명이라 하객 수를 넘지 않습니다.`],
+  fits: (v) => ["유령 하객 없음", `문서에 적힌 보증 인원은 가장 많아도 ${v.to}명이라 하객 수를 넘지 않습니다. 홀의 수용 인원은 확인하지 않았습니다.`],
   depends: (v, f) => [`유령 하객 0~${f.empty}명`, `보증 인원이 조건에 따라 ${v.from}명에서 ${v.to}명까지입니다. 보증 인원이 하객 수보다 많은 조건으로 계약하면 모자란 인원만큼 유령 하객 밥값을 내야 합니다.`],
   pays: (v, f) => [`최소 ${won(f.cost)}`, `보증 인원 ${f.guarantee}명에서 하객 ${n}명을 뺀 유령 하객 ${f.empty}명의 밥값입니다. 1인 식대는 ${f.meal.toLocaleString("ko-KR")}원${f.room ? ` (${f.room})` : ""}입니다.`],
   unknown: (v, f) => [`유령 하객 최소 ${f.empty}명`, `보증 인원이 ${v.from}명부터라 적어도 ${f.empty}명이 모자랍니다.`],
@@ -47,7 +47,7 @@ function renderExample() {
   $("seats").setAttribute("aria-label", `보증 인원 ${guarantee}명인 홀에 하객 ${n}명, 유령 하객 ${empty}명`);
   $("empty-n").textContent = empty;
   const costs = terms.map((v) => fit(v, n)).filter((f) => f.kind === "pays").map((f) => f.cost), middle = median(costs);
-  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : "유령 하객 밥값의 중앙값";
+  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `식대를 확인한 ${costs.length}곳의 유령 하객 밥값 중앙값` : "유령 하객 밥값";
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
 }
@@ -132,7 +132,7 @@ function setGuests(value, typing) {
   clearTimeout(later);
   later = setTimeout(() => {
     history.replaceState(null, "", url);
-    for (const a of document.links) if (a.origin === location.origin) a.href = withGuests(a.href);
+    for (const a of document.links) if (a.origin === location.origin && !a.getAttribute("href").startsWith("#")) a.href = withGuests(a.href);
   }, 250);
   render();
 }
@@ -170,11 +170,11 @@ if ($("copy")) {
   // 휴대폰에서는 공유 창을 열고, 없으면 주소를 복사한다
   if (navigator.share) $("share").textContent = "결과 공유";
   $("share").onclick = async () => {
-    url.searchParams.set("guests", n);
+    const link = withGuests(picked.href); // 지역 화면에서도 지금 보이는 홀의 주소를 보낸다
     try {
-      if (navigator.share) await navigator.share({ title: document.title, url: url.href });
+      if (navigator.share) await navigator.share({ title: `${picked.name} | 유령 하객`, url: link });
       else {
-        await navigator.clipboard.writeText(url.href);
+        await navigator.clipboard.writeText(link);
         say("주소를 복사했습니다.");
       }
     } catch (e) {
@@ -185,10 +185,12 @@ if ($("copy")) {
 
 if ($("q")) {
   const q = $("q");
+  $("found").parentNode.onmousedown = (e) => e.preventDefault(); // 누르는 순간 초점이 빠져 상자가 닫히면 Safari에서 링크가 눌리지 않는다
   q.oninput = () => {
-    const word = q.value.trim(), found = [...search(regions, word), ...search(halls, word)];
+    const word = q.value.trim(), areas = search(regions, word), found = [...areas, ...search(halls, word)];
+    $("found").parentNode.hidden = !word;
     $("found").replaceChildren(...found.map((place) => place.li.cloneNode(true)));
-    $("found-n").textContent = !word ? "" : found.length ? `찾은 곳 ${found.length}곳 · 출처: 한국소비자원 참가격` : "찾은 곳이 없습니다.";
+    $("found-n").textContent = !word ? "" : found.length ? `${areas.length ? `지역 ${areas.length}곳, ` : ""}예식장 ${found.length - areas.length}곳 · 출처: 한국소비자원 참가격` : "찾은 곳이 없습니다.";
     $("none").hidden = !word || found.length > 0;
   };
   // 화살표로 결과를 오르내리고, Enter로 첫 결과에 가고, Esc로 지운다

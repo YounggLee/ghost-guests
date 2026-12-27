@@ -6,7 +6,7 @@
 
 :root {
   --p-bg: #f3f1ec; --p-surface: #e6e2d9; --p-ink: #1d2530; --p-muted: #5a6270;
-  --p-accent: #2c5877; --p-accent-ink: #ffffff; --p-action: #2c5877; --p-action-ink: #ffffff;
+  --p-accent: #2c5877; --p-action: #2c5877; --p-action-ink: #ffffff;
   --font-display: "Geist", "Ghost Guests Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-text: var(--font-display);
   --display-weight: 500;
@@ -18,7 +18,7 @@
   --line-strong: color-mix(in oklab, var(--ink) 32%, transparent);
   --guest: var(--p-accent); --guest-ink: #2a5370; /* 하객, 글자로 쓸 때는 조금 짙게 */
   --cost: #a8341a; --cost-ink: #8f2c16;           /* 유령 하객, 그 밥값 */
-  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px;
   --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-btn: 8px;
   --gut: 24px;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -115,6 +115,7 @@ blockquote { text-wrap: pretty; }
 .start { display: grid; gap: var(--s-4); align-content: start; }
 label { display: block; margin-bottom: var(--s-1); font-size: 14px; font-weight: 500; }
 input[type="search"], select { width: 100%; height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 16px/1 var(--font-text); transition: border-color 140ms var(--ease); }
+input[type="search"] { font-family: "Geist", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; } /* 무엇을 칠지 모르니 글자를 다 가진 기기 글꼴을 쓴다 */
 input[type="search"]:focus-visible, select:focus-visible { outline-offset: 0; border-color: var(--action); }
 .go__row { display: flex; gap: var(--s-2); }
 .go__row select { flex: 1; min-width: 0; }
@@ -226,7 +227,7 @@ tr.used th::after { content: "계산에 쓴 조건"; display: block; font-size: 
   .hero #seats { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .hero h1 { font-size: clamp(36px, 3.2vw, 48px); }
   .found { position: absolute; z-index: 4; inset: 100% 0 auto; max-height: 46vh; overflow: auto; margin-top: var(--s-1); padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--bg); }
-  .found:has(#found-n:empty), .find:not(:focus-within) .found { display: none; }
+  .find:not(:focus-within) .found { display: none; }
   .found .rows { border-top: 0; }
   .found li:last-child { border-bottom: 0; }
 

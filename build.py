@@ -66,11 +66,10 @@ def page(template, data, root=""):
     return fill(template, {
         **shared(data, root),
         "venues": "".join(item(v) for v in venues),
-        "data": blob(data),
         "total": len(venues),
         "priced": sum(bool(v.get("offers")) for v in venues),
         **paying(venues),
-        "loss_of": "유령 하객 밥값 (해당하는 홀 1곳)" if len(lost) == 1 else "유령 하객 밥값의 중앙값",
+        "loss_of": "유령 하객 밥값 (해당하는 홀 1곳)" if len(lost) == 1 else f"식대를 확인한 {len(lost)}곳의 유령 하객 밥값 중앙값" if lost else "유령 하객 밥값",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
         "terms": blob([{"from": v["from"], "to": v["to"], "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v["offers"]]} for v in venues if v.get("offers")]),
         "mode": mode,
@@ -94,6 +93,7 @@ def panel(template, venue, data, head, lead="", more=""):
 
 def site(data, base="/"):
     """주소마다 HTML을 만들어 돌려준다. 예식장 주소는 hall/<boardSeq>.html, 지역 주소는 region/<지역 이름>.html이다."""
+    base = base.rstrip("/") + "/"
     tpl = {p.stem: p.read_text() for p in (ROOT / "web").glob("_*.html")}
     venues = data["venues"]
     guests = '<span class="keep"><label for="guests">하객이</label> <input id="guests" type="number" inputmode="numeric" min="30" max="400" value="100" aria-label="예상 하객 수">명이면,</span> <span class="keep">유령 하객 밥값은</span> <span class="keep">얼마일까요?</span>'
@@ -159,7 +159,7 @@ if __name__ == "__main__":
     for path, text in pages.items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text)
-    missing = uncovered(pages, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
+    missing = uncovered({**pages, **{p.name: p.read_text() for p in (ROOT / "web").glob("*.js")}}, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
     if missing:
         print(f"글꼴에 없는 글자 {len(missing)}개: {''.join(missing)}\n  기기 글꼴로 보인다. README의 '글꼴'대로 다시 만들면 된다")
     print(f"dist/ 완성: 웨딩홀 {len(data['venues'])}곳, 페이지 {len(pages)}개")

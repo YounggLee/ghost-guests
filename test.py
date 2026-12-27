@@ -4,14 +4,6 @@ from unittest import mock
 import build, gr
 
 
-class Build(unittest.TestCase):
-    def test_venue_text_cannot_break_the_page(self):
-        venue = {"name": "</script><b>", "region": "대전", "post": "https://a/?x=1&y=2", "from": 100, "disclosed": "2026-09-29"}
-        page = build.page("<ul>{{venues}}</ul><script>{{data}}</script>", {"weeks": ["a", "b"], "venues": [venue]})
-        self.assertEqual(page.count("</script>"), 1)
-        self.assertNotIn("<b>", page)
-
-
 class Site(unittest.TestCase):
     def data(self):
         def hall(name, region, seq, low, high, offers):
@@ -22,6 +14,14 @@ class Site(unittest.TestCase):
             hall("다홀", "대전", 12, 200, 200, []),
             hall("라홀", "서울(강남외)", 13, 50, 50, [{"room": "", "guarantee": 50, "meal": 60000}]),
         ]}
+
+    def test_venue_text_cannot_break_the_page(self):
+        data = self.data()
+        data["venues"][0]["name"] = "</script><b>"
+        pages = build.site(data)
+        for path, scripts in (("index.html", 3), ("region/대전.html", 3), ("hall/11.html", 3)):  # 머리, 자료, app.js
+            self.assertEqual(pages[path].count("</script>"), scripts, path)
+            self.assertNotIn("</script><b>", pages[path])
 
     def test_every_hall_and_region_gets_its_own_address(self):
         pages = build.site(self.data())
@@ -53,6 +53,7 @@ class Site(unittest.TestCase):
 
     def test_missing_page_uses_the_deploy_folder(self):
         self.assertIn('href="/ghost-guests/index.html"', build.site(self.data(), "/ghost-guests/")["404.html"])
+        self.assertIn('href="/ghost-guests/index.html"', build.site(self.data(), "/ghost-guests")["404.html"])
 
     def test_empty_data_still_builds_a_page_that_says_so(self):
         pages = build.site({"weeks": [], "venues": []})
