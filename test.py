@@ -1,20 +1,15 @@
 import io, json, pathlib, tempfile, unittest, urllib.error
 from unittest import mock
 
-import gr, seat
+import build, gr
 
 
-class Seat(unittest.TestCase):
-    def test_cost_only_below_guarantee(self):
-        self.assertEqual(seat.empty_seat_cost(150, 200, 62000), 3_100_000)
-        self.assertEqual(seat.empty_seat_cost(199, 200, 62000), 62000)
-        self.assertEqual(seat.empty_seat_cost(200, 200, 62000), 0)
-        self.assertEqual(seat.empty_seat_cost(201, 200, 62000), 0)
-
-    def test_summary(self):
-        halls = [{"guarantee": g, "meal": 50000} for g in (100, 150, 200)]
-        self.assertEqual(seat.summary(halls, 100), {"halls": 3, "paying": 2, "median": 3_750_000})
-        self.assertEqual(seat.summary(halls, 300)["median"], 0)
+class Build(unittest.TestCase):
+    def test_venue_text_cannot_break_the_page(self):
+        venue = {"name": "</script><b>", "region": "대전", "post": "https://a/?x=1&y=2", "from": 100}
+        page = build.page("<ul>{{venues}}</ul><script>{{data}}</script>", {"weeks": ["a", "b"], "venues": [venue]})
+        self.assertEqual(page.count("</script>"), 1)
+        self.assertNotIn("<b>", page)
 
 
 class Api(unittest.TestCase):
