@@ -1,0 +1,66 @@
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <div class="wrap"><div class="hero-text">
+    <div class="hero__c">
+    <p class="origin">AI 답변에 나온 웨딩홀 중 공식 문서를 확인한 {{total}}곳 · 출처: GenRank.com, 한국소비자원</p>
+    <h1 id="hero-h"><span class="keep"><label for="guests">하객이</label> <input id="guests" type="number" inputmode="numeric" min="30" max="400" value="100" aria-label="예상 하객 수">명이면,</span> <span class="keep">유령 하객 밥값은</span> <span class="keep">얼마일까요?</span></h1>
+    <p class="means">오지 않았는데 밥값은 내야 하는 하객을 말합니다.</p>
+    <div class="guestbar js-only">
+      <label for="range">하객 <b class="n">100</b>명</label>
+      <input id="range" type="range" min="30" max="400" value="100" aria-label="예상 하객 수 조절">
+    </div>
+    </div>
+    <figure class="hall js-only" data-guarantee="{{mode}}">
+      <div class="room">
+        <canvas id="seats" role="img" aria-label="보증 인원 {{mode}}명인 홀에 하객 100명, 유령 하객 {{empty}}명"></canvas>
+        <button id="pause" type="button" aria-label="움직임 멈춤" aria-pressed="false"></button>
+      </div>
+      <figcaption>보증 인원 {{mode}}명인 홀: <span class="keep"><svg aria-hidden="true"><use href="#i-guest"/></svg> 하객 <b class="n">100</b>명</span> <span class="keep"><svg aria-hidden="true"><use href="#i-ghost"/></svg> 유령 하객 <b id="empty-n">{{empty}}</b>명</span></figcaption>
+    </figure>
+    <div class="loss">
+      <p id="loss-of">{{loss_of}}</p>
+      <p><strong id="loss" class="pays">{{median}}</strong></p>
+      <p class="fact" id="count"{{some}}>공식 문서를 확인한 {{total}}곳 중 <b id="pay-n">{{pays}}</b>곳은 하객이 <span class="n">100</span>명이면 문서에 적힌 모든 조건에서 유령 하객이 생깁니다. 중앙값은 그 가운데 식대를 확인한 홀의 최소 금액으로 계산했습니다.</p>
+      <p class="fact" id="count-none"{{none}}>공식 문서를 확인한 {{total}}곳 가운데 하객이 <span class="n">100</span>명일 때 모든 조건에서 유령 하객이 생기는 홀은 없습니다. 조건에 따라 생기는 홀은 있을 수 있습니다.</p>
+    </div>
+    <p class="lead">웨딩홀은 계약할 때 최소 인원(보증 인원)을 정합니다. 하객이 그보다 적게 와도 그 인원만큼 식대를 내야 하고, 모자란 인원이 유령 하객이 됩니다. AI 답변에 나온 웨딩홀이 우리 하객 수에 맞는지 먼저 확인해 보세요.</p>
+    <div class="start">
+      <form class="find js-only" id="search" role="search">
+        <label for="q">예식장 이름이나 지역으로 찾기</label>
+        <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="이름 일부나 동네 이름">
+        <div class="found" hidden>
+          <p id="found-n" role="status"></p>
+          <p id="none" hidden>공식 문서를 확인한 홀만 나옵니다. 이름을 줄여 써 보거나 <a href="#regions">지역에서 골라 보세요</a>.</p>
+          <ul id="found" class="rows"></ul>
+        </div>
+      </form>
+      <form class="go" id="go" action="#regions">
+        <label for="region">지역으로 보기</label>
+        <div class="go__row">
+          <select id="region">{{options}}</select>
+          <button class="btn btn--primary" type="submit">홀 목록 보기</button>
+        </div>
+      </form>
+    </div>
+  </div></div>
+</section>
+<script id="terms" type="application/json">{{terms}}</script>
+
+<section class="method" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <h2 id="method-h">계산하는 순서와 결과 읽는 법</h2>
+    <div class="method__grid">
+      <ol class="steps">
+        <li><h3>AI 답변에 나온 홀을 모읍니다</h3><p>지역마다 웨딩홀을 추천해 달라고 물었을 때 AI 서비스 6곳이 답한 이름을 모았습니다. 여기 있는 홀은 “{{example}}” 같은 질문 {{questions}}개의 답변에 나왔습니다. 출처: GenRank.com, {{weeks}} 측정.</p></li>
+        <li><h3>홀이 공개한 문서를 확인합니다</h3><p>그 가운데 한국소비자원 참가격에 보증 인원을 공개한 {{total}}곳만 보여 줍니다. 식대까지 확인한 곳은 {{priced}}곳입니다. 가장 낮은 보증 인원을 {{mode}}명으로 적은 홀이 {{mode_n}}곳으로 가장 많습니다. 문서를 확인하지 못한 홀은 넣지 않았습니다.</p></li>
+        <li><h3>같은 조건끼리 계산합니다</h3><p>같은 홀이나 시간대의 보증 인원에서 하객 수를 뺀 만큼에 식대를 곱합니다. 조건이 여럿이면 가장 낮은 값을 골라 “최소”라고 적습니다. 대관료는 넣지 않았습니다.</p></li>
+      </ol>
+      <ul class="reads">
+        <li><svg class="mini" viewBox="0 0 180 40" aria-hidden="true"><use href="#i-guest" x="0" width="28" height="40"/><use href="#i-guest" x="30" width="28" height="40"/><use href="#i-guest" x="60" width="28" height="40"/><use href="#i-guest" x="90" width="28" height="40"/><use href="#i-guest" x="120" width="28" height="40"/><use href="#i-guest" x="150" width="28" height="40"/></svg><p><strong class="fits">유령 하객 없음</strong>문서에 적힌 보증 인원이 가장 많아도 하객 수를 넘지 않는 홀입니다.</p></li>
+        <li><svg class="mini" viewBox="0 0 180 40" aria-hidden="true"><use href="#i-guest" x="0" width="28" height="40"/><use href="#i-guest" x="30" width="28" height="40"/><use href="#i-guest" x="60" width="28" height="40"/><use href="#i-maybe" x="90" width="28" height="40"/><use href="#i-maybe" x="120" width="28" height="40"/><use href="#i-maybe" x="150" width="28" height="40"/></svg><p><strong>유령 하객 0~N명</strong>보증 인원이 조건에 따라 다른 홀입니다. 보증 인원이 하객 수보다 많은 조건으로 계약하면 모자란 인원만큼 유령 하객 밥값을 내야 합니다.</p></li>
+        <li><svg class="mini" viewBox="0 0 180 40" aria-hidden="true"><use href="#i-guest" x="0" width="28" height="40"/><use href="#i-guest" x="30" width="28" height="40"/><use href="#i-guest" x="60" width="28" height="40"/><use href="#i-ghost" x="90" width="28" height="40"/><use href="#i-ghost" x="120" width="28" height="40"/><use href="#i-ghost" x="150" width="28" height="40"/></svg><p><strong class="pays">최소 N만 원</strong>문서의 모든 조건에서 보증 인원이 하객보다 많은 홀입니다.</p></li>
+        <li><svg class="mini" viewBox="0 0 180 40" aria-hidden="true"><use href="#i-guest" x="0" width="28" height="40"/><use href="#i-guest" x="30" width="28" height="40"/><use href="#i-guest" x="60" width="28" height="40"/><use href="#i-ghost" x="90" width="28" height="40"/><use href="#i-ghost" x="120" width="28" height="40"/><use href="#i-ghost" x="150" width="28" height="40"/></svg><p><strong class="unknown">유령 하객 최소 N명</strong>보증 인원은 하객보다 많지만 그 조건의 식대를 문서에서 확인하지 못한 홀입니다. 금액은 적지 않습니다.</p></li>
+      </ul>
+    </div>
+    <p class="btn-row"><a class="btn btn--secondary" href="#search">예식장 찾기</a></p>
+  </div>
+</section>
