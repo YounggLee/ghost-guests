@@ -2,3 +2,4 @@
 data/
 research/
 __pycache__/
+dist/
