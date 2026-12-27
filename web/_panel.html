@@ -1,0 +1,37 @@
+<div class="top">
+        {{head}}
+        <div class="guestbar js-only">
+          <label for="range">하객 <b class="n">100</b>명</label>
+          <input id="range" type="range" min="30" max="400" value="100" aria-label="예상 하객 수 조절">
+        </div>
+      </div>
+      <div class="cola">
+        <div class="result">
+          {{lead}}
+          <p id="amount" aria-live="polite">보증 인원 {{span}}</p>
+          <p id="why">문서에 적힌 보증 인원입니다. 스크립트를 켜면 하객 수에 맞춰 유령 하객 밥값을 계산합니다.</p>
+          <p class="source"><a id="post" href="{{post}}">출처: 한국소비자원 참가격, 홀이 공개한 문서 <span class="keep">(<span id="disclosed">{{disclosed}}</span> 공개)</span></a><br>실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.</p>
+        </div>
+        <div class="act js-only">
+          <h2>전화해서 물어볼 말</h2>
+          <blockquote id="ask"></blockquote>
+          <p class="btn-row"><button id="copy" class="btn btn--primary" type="button">문장 복사</button> <button id="share" class="btn btn--secondary" type="button">주소 복사</button></p>
+          <p id="copied" role="status"></p>
+          {{open}}
+        </div>
+      </div>
+      <div class="colb">
+        <figure class="hall js-only">
+          <div class="room">
+            <canvas id="seats" role="img"></canvas>
+            <button id="pause" type="button" aria-label="움직임 멈춤" aria-pressed="false"></button>
+          </div>
+          <figcaption aria-hidden="true"><svg><use href="#i-guest"/></svg> 하객 <b class="n">100</b>명 <svg class="free"><use href="#i-ghost"/></svg><svg class="maybe"><use href="#i-maybe"/></svg> <span id="empties"></span></figcaption>
+        </figure>
+        <div class="ai">
+          <h2>AI 답변에 나온 횟수</h2>
+          <p>아래 질문에 AI 서비스 6곳이 한 답변 <span id="answers">{{answers}}</span>개 중 <span id="named">{{named}}</span>개에 이 홀이 나왔습니다.</p>
+          <p><a id="question" href="https://www.genrank.com/ko-kr/q/{{slug}}">AI에게 한 질문: “<span id="asked">{{question}}</span>” (GenRank.com)</a></p>
+          <p class="source">출처: GenRank.com, {{weeks}} 측정. 횟수는 품질이나 판매 순위가 아닙니다.</p>
+        </div>
+      </div>

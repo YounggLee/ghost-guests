@@ -6,10 +6,67 @@ import build, gr
 
 class Build(unittest.TestCase):
     def test_venue_text_cannot_break_the_page(self):
-        venue = {"name": "</script><b>", "region": "대전", "post": "https://a/?x=1&y=2", "from": 100}
+        venue = {"name": "</script><b>", "region": "대전", "post": "https://a/?x=1&y=2", "from": 100, "disclosed": "2026-09-29"}
         page = build.page("<ul>{{venues}}</ul><script>{{data}}</script>", {"weeks": ["a", "b"], "venues": [venue]})
         self.assertEqual(page.count("</script>"), 1)
         self.assertNotIn("<b>", page)
+
+
+class Site(unittest.TestCase):
+    def data(self):
+        def hall(name, region, seq, low, high, offers):
+            return {"name": name, "region": region, "disclosed": "2026-09-29", "post": f"https://kca.example/read?boardSeq={seq}&a=1", "from": low, "to": high, "offers": offers,
+                    "ai": {"slug": "wedding--daejeon", "question": "대전 웨딩홀 추천해 줘", "named": 8, "answers": 24}}
+        return {"weeks": ["2026-11-29", "2026-12-20"], "venues": [
+            hall("가 & 나 홀", "대전", 11, 200, 300, [{"room": "봄", "guarantee": 200, "meal": 78000}]),
+            hall("다홀", "대전", 12, 200, 200, []),
+            hall("라홀", "서울(강남외)", 13, 50, 50, [{"room": "", "guarantee": 50, "meal": 60000}]),
+        ]}
+
+    def test_every_hall_and_region_gets_its_own_address(self):
+        pages = build.site(self.data())
+        self.assertEqual(sorted(pages), ["404.html", "hall/11.html", "hall/12.html", "hall/13.html", "index.html", "region/대전.html", "region/서울-강남외.html"])
+
+    def test_main_page_counts_come_from_the_data(self):
+        main = build.site(self.data())["index.html"]
+        self.assertIn('3곳 중 <b id="pay-n">2</b>곳은', main)  # 보증 인원이 100명을 넘는 홀
+        self.assertIn("보증 인원 200명인 홀", main)  # 가장 흔한 보증 인원
+        self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
+        self.assertIn("보증 인원 200명부터 · 2026-09-29 공개", main)  # 홀별 값에는 늘 공개일이 붙는다
+        self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
+        self.assertIn('href="region/서울-강남외.html"', main)
+
+    def test_pages_read_without_script_and_link_relatively(self):
+        pages = build.site(self.data())
+        hall, region = pages["hall/11.html"], pages["region/대전.html"]
+        for text in ("가 &amp; 나 홀", "<td>200명</td><td>78,000원</td>", "2026-09-29", "출처: 한국소비자원 참가격", "boardSeq=11&amp;a=1",
+                     "실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다", "출처: GenRank.com", "https://www.genrank.com/ko-kr/q/wedding--daejeon", "답변 <span id=\"answers\">24</span>개 중"):
+            self.assertIn(text, hall)
+        self.assertIn("<title>가 &amp; 나 홀 보증 인원과 유령 하객 밥값 | 유령 하객</title>", hall)
+        self.assertIn('href="../hall/12.html"', region)
+        self.assertIn("각 조건의 식대는 문서에서 확인하지 못했습니다", pages["hall/12.html"])
+        self.assertIn("문서에 적힌 보증 인원은 200~300명입니다", hall)  # 표에 없는 300명이 어디서 왔는지 알린다
+        self.assertIn('id="count" hidden', pages["region/서울-강남외.html"])  # 0곳이면 "0곳은 ~ 생깁니다"라고 쓰지 않는다
+        self.assertNotIn('id="count-none" hidden', pages["region/서울-강남외.html"])
+        for page in (hall, region):  # 하위 폴더에 올려도 깨지지 않게 사이트 안 링크는 모두 상대 경로다
+            self.assertNotRegex(page, r'(href|src)="/')
+
+    def test_missing_page_uses_the_deploy_folder(self):
+        self.assertIn('href="/ghost-guests/index.html"', build.site(self.data(), "/ghost-guests/")["404.html"])
+
+    def test_empty_data_still_builds_a_page_that_says_so(self):
+        pages = build.site({"weeks": [], "venues": []})
+        self.assertEqual(sorted(pages), ["404.html", "index.html"])
+        self.assertIn("지금은 보여 줄 예식장이 없습니다", pages["index.html"])
+
+    def test_two_halls_cannot_share_an_address(self):
+        data = self.data()
+        data["venues"][1]["post"] = data["venues"][0]["post"]
+        with self.assertRaises(ValueError):
+            build.site(data)
+
+    def test_glyphs_missing_from_the_font_are_reported(self):
+        self.assertEqual(build.uncovered({"a.html": "<p>빈 의자 값 abc</p>"}, "빈의자"), ["값"])
 
 
 class Api(unittest.TestCase):

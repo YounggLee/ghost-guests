@@ -3,3 +3,5 @@ data/
 research/
 __pycache__/
 dist/
+.taste-skill/
+shots/
