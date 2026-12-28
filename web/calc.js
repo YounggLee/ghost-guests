@@ -12,5 +12,12 @@ export function fit(venue, n) {
   return { kind: "pays", ...costs.reduce((a, b) => (b.cost < a.cost ? b : a)), total: mealTotal(venue, n) };
 }
 
+// 예식장 화면에서 고른 줄만 있는 홀로 바꾼다. 번호가 조건 수와 같으면 식대를 모르는 조건(문서의 가장 높은 보증 인원)이고, 고르지 않았으면 그대로다
+export function pick(venue, chosen) {
+  const offer = venue.offers[chosen];
+  if (offer) return { from: offer.guarantee, to: offer.guarantee, offers: [offer] };
+  return chosen === venue.offers.length ? { from: venue.to, to: venue.to, offers: [] } : venue;
+}
+
 // "최소"라고 적는 금액이라 올리지 않고 버린다
 export const won = (x) => `${Math.floor(x / 10000).toLocaleString("ko-KR")}만 원`;

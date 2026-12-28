@@ -1,4 +1,4 @@
-import { fit, won } from "./calc.js";
+import { fit, pick, won } from "./calc.js";
 import { byEmpty, byTotal, empties, guestsFrom, median, search } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
@@ -11,6 +11,7 @@ let n = guestsFrom(url.searchParams.get("guests"));
 let order = url.searchParams.get("sort") === "total" ? "total" : "fit";
 const picked = $("list") ? null : venues[0]; // 예식장 화면에서만 홀 하나를 본다. 첫 화면과 지역 화면의 그림은 가장 흔한 보증 인원으로 그린다
 // 예식장 화면에서 고른 홀과 조건의 번호. 고르지 않았으면 금액이 가장 적게 나오는 조건으로 계산한다
+// shortcut: 조건을 순서 번호로 가리킨다. 자료에서 조건 순서가 바뀌면 전에 공유한 주소가 다른 조건을 보인다. 그때는 이름으로 가리키게 바꾼다
 let chosen = all("[name=offer]").some((input) => input.value === url.searchParams.get("offer")) ? Number(url.searchParams.get("offer")) : null;
 // 첫 화면의 이름 목록과 지역 단추. 검색은 여기서 찾는다
 const halls = all("#all li").map((li) => ({ li, name: li.querySelector("a").firstChild.textContent, region: li.dataset.region, place: li.dataset.place }));
@@ -29,7 +30,7 @@ if ($("seats")) import("./hall.js").then(({ openHall }) => {
   render();
 }).catch(() => {
   seatGuests = () => {};
-  $("seats").parentNode.hidden = true;
+  $("seats").closest("figure").hidden = true;
 });
 
 const span = (v) => (v.from === v.to ? `${v.from}명` : `${v.from}~${v.to}명`);
@@ -46,6 +47,9 @@ const short = { fits: () => "유령 하객 없음", depends: (f) => `유령 하�
 const seats = { ...short, pays: (f) => `유령 하객 ${f.empty}명` };
 // 막대 전체가 나타내는 보증 인원. 금액을 계산했으면 그 조건의 값이다
 const whole = { fits: span, depends: span, pays: (v, f) => `${f.guarantee}명${f.room ? ` (${f.room})` : ""}`, unknown: (v) => `${v.from}명부터`, upto: (v) => `최대 ${v.to}명` };
+
+// 만 원 아래까지 적는다. 고른 조건 하나의 값은 "최소"가 아니라서 버리지 않는다
+const sum = (x) => (x % 10000 ? `${won(x).slice(0, -2)} ${(x % 10000).toLocaleString("ko-KR")}원` : won(x));
 
 // 막대의 길이를 온 하객과 유령 하객 수에 맞춘다. 막대 전체가 보증 인원이다
 function bar(el, f) {
@@ -64,25 +68,24 @@ function renderExample() {
   $("empty-n").textContent = empty;
   bar($("bar"), f);
   const costs = terms.map((v) => fit(v, n)).filter((f) => f.kind === "pays").map((f) => f.cost), middle = median(costs);
-  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `식대를 확인한 ${costs.length}곳의 유령 하객 밥값 중앙값` : "유령 하객 밥값";
+  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `모든 조건에서 유령 하객이 생기고 식대를 확인한 ${costs.length}곳의 밥값 중앙값` : "유령 하객 밥값";
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
 }
 
 function renderHall() {
-  // 고른 줄이 있으면 그 조건 하나만 있는 홀로 보고 같은 계산(calc.js)을 쓴다. 맨 끝 번호는 식대를 모르는 조건이다
-  const offer = picked.offers[chosen], rest = chosen === picked.offers.length;
-  const v = offer ? { from: offer.guarantee, to: offer.guarantee, offers: [offer] } : rest ? { from: picked.to, to: picked.to, offers: [] } : picked, f = fit(v, n);
+  const offer = picked.offers[chosen], rest = chosen === picked.offers.length, v = pick(picked, chosen), f = fit(v, n);
   const kind = rest && f.kind === "unknown" ? "upto" : f.kind, look = kind === "upto" ? "depends" : kind; // look: 그림과 막대, 글자색에 쓰는 모양
   seatGuests(n, f.empty, look);
   $("seats").setAttribute("aria-label", `하객 ${n}명, ${look === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
   for (const el of all(".gh")) el.textContent = seats[kind](f);
   $("amount").textContent = short[kind](f);
-  $("amount").className = look;
+  $("amount").className = kind === "upto" ? "unknown" : look;
   $("why").textContent = kind === "pays" ? `유령 하객 ${f.empty}명에 1인 식대 ${f.meal.toLocaleString("ko-KR")}원씩` : "";
   bar($("bar"), { ...f, kind: look });
   $("guar").textContent = whole[kind](v, f);
-  $("total").textContent = f.total ? `최소 ${won(f.total)}` : "문서에서 확인하지 못했습니다";
+  // 고르지 않았으면 식대를 확인한 조건들 가운데 가장 적은 값이고, 골랐으면 그 조건의 값이다
+  $("total").textContent = !f.total ? "문서에서 확인하지 못했습니다" : offer ? sum(f.total) : `확인한 식대 중 최소 ${won(f.total)}`;
   $("cap").hidden = kind !== "fits";
   $("ask").textContent = ask[kind](n);
   $("copied").textContent = "";
@@ -152,7 +155,8 @@ if ($("range")) {
 }
 
 for (const input of all("[name=offer]")) {
-  input.onchange = () => {
+  // 처음부터 골라져 보이는 줄을 눌러도 그 조건으로 정해지게 누름과 바뀜을 모두 받는다
+  input.onclick = input.onchange = () => {
     chosen = Number(input.value);
     url.searchParams.set("offer", chosen);
     history.replaceState(null, "", url);
@@ -198,7 +202,6 @@ if ($("copy")) {
 
 if ($("q")) {
   const q = $("q");
-  $("found").parentNode.onmousedown = (e) => e.preventDefault(); // 누르는 순간 초점이 빠져 상자가 닫히면 Safari에서 링크가 눌리지 않는다
   q.oninput = () => {
     const word = q.value.trim(), areas = search(regions, word), found = [...areas, ...search(halls, word)];
     $("found").parentNode.hidden = !word;
@@ -226,3 +229,9 @@ if ($("q")) {
     $("found").querySelector("a")?.click();
   };
 }
+
+// 지금 보는 지역 단추가 줄 가운데에 오게 한다. 줄만 옆으로 밀고 화면은 움직이지 않는다
+const here = document.querySelector(".regions--row [aria-current]");
+if (here) here.closest("ul").scrollLeft = here.offsetLeft - here.closest("ul").offsetLeft - (here.closest("ul").clientWidth - here.offsetWidth) / 2;
+
+window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다

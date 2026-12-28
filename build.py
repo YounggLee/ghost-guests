@@ -78,11 +78,12 @@ def choices(venue):
         for at, (i, name) in enumerate(items):
             o = venue["offers"][i]
             apart = ' class="apart"' if titled and not title and not at else ""  # 앞 묶음에 딸린 줄로 보이지 않게 띄운다
-            out += (f'<label{apart}><input class="js-only" type="radio" name="offer" value="{i}"><b>{esc(name) or "조건 구분 없음"}</b>'
+            sr = f'<span class="sr">{esc(title)} </span>' if title else ""  # 묶음 이름을 화면 읽기 프로그램도 줄마다 읽게 한다
+            out += (f'<label{apart}><input class="js-only" type="radio" name="offer" value="{i}"><b>{sr}{esc(name) or "조건 구분 없음"}</b>'
                     f'<span>{o["guarantee"]}명</span><span>{o["meal"]:,}원</span><strong class="js-only"></strong></label>')
         titled = bool(title)
     if unpriced(venue):  # 문서에는 더 높은 보증 인원이 있는데 그 식대를 모른다. 금액 없이 유령 하객 수만 볼 수 있는 줄이고, 번호는 조건 수와 같다
-        out += (f'<label class="rest"><input class="js-only" type="radio" name="offer" value="{len(venue["offers"])}"><b>식대 미확인</b>'
+        out += (f'<label class="rest{" apart" if titled else ""}"><input class="js-only" type="radio" name="offer" value="{len(venue["offers"])}"><b>식대 미확인</b>'
                 f'<span>최대 {venue["to"]}명</span><span>-</span><strong class="js-only"></strong></label>')
     return f'<div class="offers">{out}</div>'
 
@@ -91,7 +92,8 @@ def shared(data, root, here=None):
     """모든 페이지가 쓰는 값. root는 그 페이지에서 사이트 맨 위로 가는 길, here는 지금 보는 지역이다."""
     venues, weeks = data["venues"], data["weeks"]
     count = collections.Counter(v["region"] for v in venues)
-    mode = (collections.Counter(v["from"] for v in venues).most_common(1) or [(0, 0)])[0][0]  # 가장 많은 홀이 적은 보증 인원
+    pool = [v for v in venues if v["region"] == here] or venues  # 지역 화면의 그림은 그 지역 홀들로 정한다
+    mode = (collections.Counter(v["from"] for v in pool).most_common(1) or [(0, 0)])[0][0]  # 가장 많은 홀이 적은 보증 인원
     current = ' aria-current="page"'
     return {
         "root": root,
@@ -114,13 +116,13 @@ def page(template, data, root=""):
     def item(v):
         place = v["ai"]["question"].split(" 웨딩홀")[0] if "ai" in v else ""  # "서초 웨딩홀 추천해 줘"의 동네 이름
         href = f"{root}hall/{seq(v)}.html" if seq(v) else v["post"]
-        return (f'<li data-region="{NAMES[v["region"]]} {esc(v["region"])}" data-place="{esc(place)}" data-from="{v["from"]}">'
+        return (f'<li data-region="{NAMES[v["region"]]} {esc(v["region"])}" data-place="{esc(place)}">'
                 f'<a href="{esc(href)}">{esc(v["name"])} <small>{NAMES[v["region"]]} · 보증 인원 {v["from"]}명부터 · {esc(v["disclosed"])} 공개</small></a></li>')
     return fill(template, {
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
-        "loss_of": "유령 하객 밥값 (해당하는 홀 1곳)" if len(lost) == 1 else f"식대를 확인한 {len(lost)}곳의 유령 하객 밥값 중앙값" if lost else "유령 하객 밥값",
+        "loss_of": "유령 하객 밥값 (해당하는 홀 1곳)" if len(lost) == 1 else f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {len(lost)}곳의 밥값 중앙값" if lost else "유령 하객 밥값",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
         "terms": blob([{"from": v["from"], "to": v["to"], "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v["offers"]]} for v in venues if v.get("offers")]),
         "empty": max(0, common["mode"] - 100),
@@ -157,8 +159,8 @@ def site(data, base="/"):
         rows = "".join(f'<li><a href="{v["href"]}"><span>{esc(v["name"])}</span><strong>보증 인원 {span(v)}</strong></a></li>' for v in halls)
         days = sorted({v["disclosed"] for v in halls})  # 목록에는 공개일을 줄마다 적지 않고 범위만 알린다
         main = fill(tpl["_region"], {**shared(data, "../", region), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls}), "count": len(halls), "region": name})
-        pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 밥값 | 유령 하객",
-            f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원과 식대를 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 유령 하객 밥값을 계산합니다.", main)
+        pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 수 | 유령 하객",
+            f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main)
         for v in halls:
             offers = v["offers"]
             if offers:

@@ -31,6 +31,8 @@ class Site(unittest.TestCase):
         pages = build.site(self.data())
         main = pages["index.html"]
         self.assertIn("보증 인원 200명인 홀", main)  # 가장 흔한 보증 인원
+        self.assertIn("보증 인원 50명인 홀", pages["region/서울-강남외.html"])  # 지역 화면의 그림은 그 지역에서 가장 흔한 값으로 그린다
+        self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         self.assertIn("보증 인원 200명부터 · 2026-09-29 공개", main)  # 홀별 값에는 늘 공개일이 붙는다
         self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
