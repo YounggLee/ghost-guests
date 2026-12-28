@@ -141,8 +141,22 @@ blockquote { text-wrap: pretty; }
 .room:has([data-kind="depends"]:not([data-sure])) .free, .room:not(:has([data-kind="depends"])) .maybe { display: none; }
 
 /* 금액과 비율 막대: 파랑은 온 하객, 빨강은 유령 하객이고 막대 전체가 보증 인원이다 */
-.loss p { margin: 0; }
-#loss-of { font-size: 14px; font-weight: 500; }
+/* 금액과 범례의 낱말은 누르면 뜻이 말풍선으로 뜬다. 다른 곳을 누르면 사라진다 */
+.loss, .what { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.loss { display: grid; justify-items: start; justify-self: start; }
+.lab { font-size: 14px; font-weight: 500; }
+.what { min-height: 32px; }
+.lab, .what { display: inline-flex; align-items: center; gap: 6px; }
+.lab::after, .what::after { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 12px; font-weight: 400; line-height: 1; color: var(--muted); transition: border-color 120ms var(--ease), color 120ms var(--ease); }
+@media (hover: hover) and (pointer: fine) { .loss:hover .lab::after, .what:hover::after { border-color: var(--ink); color: var(--ink); } }
+@media (pointer: coarse) { .what { min-height: 44px; } }
+.tip { max-width: min(300px, 100vw - 16px); padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px #1d253040; overflow: visible; }
+/* 스크립트가 누른 자리 위에 놓는다(--tail은 꼬리의 가로 자리). 스크립트가 없으면 브라우저가 화면 가운데에 띄운다 */
+.js .tip { inset: auto; margin: 0; width: max-content; opacity: 0; } /* 너비가 놓인 자리에 따라 달라지지 않게 한다 */
+@supports not selector(:popover-open) { .tip { display: none; } } /* 말풍선 기능이 없는 브라우저에서는 빈 자리를 남기지 않는다 */
+.js .tip.placed { opacity: 1; transition: opacity 120ms var(--ease); }
+.js .tip::after { content: ""; position: absolute; left: var(--tail, 50%); top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--ink); }
+.js .tip.below::after { top: auto; bottom: 100%; border-color: transparent transparent var(--ink); }
 #loss, #amount { font: var(--display-weight) clamp(40px, 1.52vw + 34px, 56px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 #amount { margin: var(--s-3) 0 0; }
 #why { margin-top: var(--s-1); color: var(--muted); }
@@ -153,9 +167,8 @@ blockquote { text-wrap: pretty; }
 .bar i:last-child { background: var(--cost); }
 .bar[data-kind="unknown"] i:nth-child(2) { background: color-mix(in oklab, var(--cost) 45%, var(--bg)); } /* 식대를 모르는 홀은 옅게 */
 .bar--big { height: 18px; gap: 3px; }
-.key { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 14px; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 14px; }
 .key svg { width: 14px; height: 20px; margin-right: 6px; vertical-align: -4px; }
-.key small { color: var(--muted); }
 .key .whole::before { content: ""; display: inline-block; margin-right: 6px; width: 18px; height: 10px; border: solid var(--muted); border-width: 0 2px; background: linear-gradient(var(--muted), var(--muted)) center / 100% 2px no-repeat; }
 
 /* 지역 고르기: 찾기와 지역 단추 */

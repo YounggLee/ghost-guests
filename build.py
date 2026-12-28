@@ -122,7 +122,8 @@ def page(template, data, root=""):
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
-        "loss_of": "유령 하객 밥값 (해당하는 홀 1곳)" if len(lost) == 1 else f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {len(lost)}곳의 밥값 중앙값" if lost else "유령 하객 밥값",
+        # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
+        "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
         "terms": blob([{"from": v["from"], "to": v["to"], "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v["offers"]]} for v in venues if v.get("offers")]),
         "empty": max(0, common["mode"] - 100),

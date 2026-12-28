@@ -4,17 +4,17 @@
     <div class="panel">
       <h1 id="hero-h">웨딩홀 낭비 비용 계산기</h1>
       {{guests}}
-      <div class="loss">
-        <p id="loss-of">{{loss_of}}</p>
-        <p><strong id="loss" class="pays">{{median}}</strong></p>
-      </div>
+      <button class="loss" type="button" popovertarget="loss-of"><span class="lab">유령 하객 밥값 중앙값</span><strong id="loss" class="pays">{{median}}</strong></button>
+      <p id="loss-of" class="tip" popover>{{loss_of}}</p>
       <div class="split">
         <span class="bar bar--big" id="bar" data-kind="pays"><i class="g" style="flex-grow:100"></i><i class="e" style="flex-grow:{{empty}}"></i></span>
         <ul class="key">
           <li><svg aria-hidden="true"><use href="#i-guest"/></svg>하객 <b class="n">100</b>명</li>
-          <li><svg aria-hidden="true"><use href="#i-ghost"/></svg>유령 하객 <b id="empty-n">{{empty}}</b>명 <small>오지 않았는데 밥값은 내야 하는 하객</small></li>
-          <li class="whole">보증 인원 {{mode}}명 <small>하객이 적게 와도 이 인원만큼 식대를 내야 합니다. 최소 {{mode}}명으로 적은 홀이 가장 많습니다</small></li>
+          <li><button class="what" type="button" popovertarget="what-ghost"><span><svg aria-hidden="true"><use href="#i-ghost"/></svg>유령 하객 <b id="empty-n">{{empty}}</b>명</span></button></li>
+          <li><button class="what" type="button" popovertarget="what-whole"><span class="whole">보증 인원 {{mode}}명</span></button></li>
         </ul>
+        <p id="what-ghost" class="tip" popover>오지 않았는데 밥값은 내야 하는 하객</p>
+        <p id="what-whole" class="tip" popover>하객이 적게 와도 이 인원만큼 식대를 내야 합니다. 최소 {{mode}}명으로 적은 홀이 가장 많습니다.</p>
       </div>
       <div class="where">
         <p id="regions">지역 고르기</p>
