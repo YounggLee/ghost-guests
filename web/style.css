@@ -112,16 +112,35 @@ blockquote { text-wrap: pretty; }
 .loss p:first-child { font-size: 16px; font-weight: 500; }
 #loss { font: var(--display-weight) clamp(40px, 1.52vw + 34px, 56px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
 .loss .fact { margin-top: var(--s-2); max-width: 62ch; }
-.start { display: grid; gap: var(--s-4); align-content: start; }
 label { display: block; margin-bottom: var(--s-1); font-size: 14px; font-weight: 500; }
-input[type="search"], select { width: 100%; height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 16px/1 var(--font-text); transition: border-color 140ms var(--ease); }
+input[type="search"] { width: 100%; height: 48px; padding: 0 var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-sm); background: var(--bg); color: var(--ink); font: 400 16px/1 var(--font-text); transition: border-color 140ms var(--ease); }
 input[type="search"] { font-family: "Geist", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; } /* 무엇을 칠지 모르니 글자를 다 가진 기기 글꼴을 쓴다 */
-input[type="search"]:focus-visible, select:focus-visible { outline-offset: 0; border-color: var(--action); }
-.go__row { display: flex; gap: var(--s-2); }
-.go__row select { flex: 1; min-width: 0; }
+input[type="search"]:focus-visible { outline-offset: 0; border-color: var(--action); }
 .find { position: relative; }
 ::placeholder { color: var(--muted); opacity: 1; }
 .found p { margin: var(--s-3) 0; }
+
+/* 지역 지도: 링크마다 지도 크기의 그림을 겹치고 제 모양과 이름만 눌리게 한다. 초점과 마우스는 색을 뒤집어 알린다 */
+#map-h { margin: 0 0 var(--s-2); font-size: 14px; font-weight: 500; }
+.map__box { position: relative; max-width: 342px; margin-inline: auto; aspect-ratio: 280 / 470; }
+.map ul { list-style: none; margin: 0; padding: 0; }
+.map a { --fill: var(--surface); --text: var(--ink); position: absolute; inset: 0; z-index: 1; color: var(--text); text-decoration: none; pointer-events: none; }
+.map a[data-step="1"] { --fill: color-mix(in oklab, var(--guest) 16%, var(--bg)); }
+.map a[data-step="2"] { --fill: color-mix(in oklab, var(--guest) 36%, var(--bg)); }
+.map a[data-step="3"] { --fill: color-mix(in oklab, var(--guest) 88%, var(--bg)); --text: #fff; }
+.map a[data-step="4"] { --fill: color-mix(in oklab, var(--guest) 55%, var(--ink)); --text: #fff; }
+.map .under { z-index: 0; }
+.map svg { display: block; width: 100%; height: 100%; }
+.map path { fill: var(--fill); stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; transition: fill 120ms var(--ease); }
+.map a[href] :is(path, span) { pointer-events: auto; cursor: pointer; }
+.map a span { position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap; }
+.map small { display: block; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
+.map a:focus-visible { --fill: var(--bg); --text: var(--ink); z-index: 2; outline: 0; }
+.map a:focus-visible path { stroke: var(--action); }
+@media (hover: hover) and (pointer: fine) {
+  .map a[href]:hover { --fill: var(--bg); --text: var(--ink); z-index: 2; }
+  .map a[href]:hover path { stroke: var(--action); }
+}
 
 /* 줄 목록: 지역의 홀, 검색 결과, 이름 목록 */
 .rows, .names, .regions { list-style: none; margin: 0; padding: 0; }
@@ -209,6 +228,13 @@ tr.used th::after { content: "계산에 쓴 조건"; display: block; font-size: 
   .hero, .tool { padding-top: calc(57px + var(--s-5)); }
   .hero { min-height: min(100svh, 900px); }
 }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-text { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: repeat(4, auto) 1fr; column-gap: var(--s-6); }
+  .hero-text > * { grid-column: 1; }
+  .hero__c, .hero .hall { grid-column: 1 / -1; }
+  .loss { grid-row: 3; } .lead { grid-row: 4; } .find { grid-row: 5; }
+  .hero-text > .map { grid-area: 3 / 2 / span 3; }
+}
 
 /* 넓은 화면: 그림과 결과를 왼쪽에 두고 목록을 오른쪽에 나란히 본다 */
 @media (min-width: 1024px) {
@@ -220,9 +246,9 @@ tr.used th::after { content: "계산에 쓴 조건"; display: block; font-size: 
 
   /* 첫 화면: 왼쪽에 글과 찾기, 오른쪽에 예식장 그림 */
   .hero { min-height: min(100svh, 900px); padding-top: calc(73px + var(--s-6)); padding-bottom: var(--s-6); }
-  .hero-text { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: repeat(3, auto) 1fr; gap: var(--s-5) var(--s-7); }
+  .hero-text { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: repeat(4, auto) 1fr; gap: var(--s-5) var(--s-7); }
   .hero-text > * { grid-column: 1; }
-  .hero-text > .hall { grid-area: 1 / 2 / span 4; display: flex; flex-direction: column; }
+  .hero-text > .hall { grid-area: 1 / 2 / span 5; align-self: start; position: sticky; top: 96px; display: flex; flex-direction: column; }
   .hero .room { height: min(clamp(520px, 100svh - 210px, 690px), 54vw); }
   .hero #seats { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
   .hero h1 { font-size: clamp(36px, 3.2vw, 48px); }
@@ -259,6 +285,14 @@ tr.used th::after { content: "계산에 쓴 조건"; display: block; font-size: 
   .top { grid-column: 1 / -1; }
   .top .guestbar { max-width: 520px; }
   .cola, .colb { display: flex; flex-direction: column; gap: var(--s-5); }
+}
+/* 넓은 PC: 금액과 찾기 옆에 지도를 세워 첫 화면에서 바로 고른다 */
+@media (min-width: 1400px) {
+  .hero-text > .map { grid-area: 2 / 1 / span 4; justify-self: end; width: 256px; }
+  .loss { grid-row: 2; } .lead { grid-row: 3; } .find { grid-row: 4; }
+  .loss, .lead, .find { margin-right: calc(256px + var(--s-6)); }
+  .loss .fact, .lead { font-size: 15px; }
+  .loss p:first-child { font-size: 14px; } /* 하객 수를 바꿔도 한 줄이라 아래가 밀리지 않는다 */
 }
 @media (min-width: 1280px) and (min-height: 880px) {
   .pick { position: sticky; top: 96px; }

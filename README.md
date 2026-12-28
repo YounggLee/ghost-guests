@@ -43,7 +43,7 @@ GitHub Actions(`.github/workflows/site.yml`)가 월요일 아침마다 `update.p
 
 | 주소 | 내용 |
 |---|---|
-| `index.html` | 무엇을 하는 서비스인지, 예식장 검색, 지역 고르기. 숫자는 빌드할 때 자료에서 센다 |
+| `index.html` | 무엇을 하는 서비스인지, 예식장 검색, 지도에서 지역 고르기. 숫자는 빌드할 때 자료에서 센다 |
 | `region/<지역 이름>.html` | 그 지역의 홀 목록. 유령 하객 밥값이 적은 순이나 식대 합계가 적은 순(`?sort=total`)으로 본다 |
 | `hall/<번호>.html` | 홀 하나의 결과와 문서에 적힌 조건. 번호는 참가격 게시글 주소의 boardSeq다 |
 | `404.html` | 없는 주소 |
@@ -53,6 +53,7 @@ GitHub Actions(`.github/workflows/site.yml`)가 월요일 아침마다 `update.p
 ## 파일
 
 - `build.py`: 자료와 `web/_*.html` 틀로 화면을 만든다. `web/`의 나머지 파일은 그대로 `dist/`에 복사한다
+- 지도 모양과 화면에 보이는 지역 이름은 `build.py`의 `KOREA`에 있다. 자료에 없던 지역을 넣으려면 여기에 먼저 더한다
 - `update.py`: 새 주 답변의 횟수를 자료에 더한다. `gr.py`: GenRank API를 읽는다
 - `web/calc.js`: 홀 하나가 하객 수에 맞는지 정하는 계산. `web/lib.js`: 검색, 정렬, 주소의 하객 수. `web/app.js`: 화면
 - `web/hall.js`: 예식장 그림. 그림 파일이나 라이브러리 없이 canvas로 그린다. 하객과 유령 하객 수는 계산 결과와 같고, 지폐 수는 금액과 관계없는 움직임이다. 기기에서 움직임 줄이기를 켰으면 멈춘 그림을 보여 준다

@@ -23,24 +23,21 @@
       <p class="fact" id="count-none"{{none}}>공식 문서를 확인한 {{total}}곳 가운데 하객이 <span class="n">100</span>명일 때 모든 조건에서 유령 하객이 생기는 홀은 없습니다. 조건에 따라 생기는 홀은 있을 수 있습니다.</p>
     </div>
     <p class="lead">웨딩홀은 계약할 때 최소 인원(보증 인원)을 정합니다. 하객이 그보다 적게 와도 그 인원만큼 식대를 내야 하고, 모자란 인원이 유령 하객이 됩니다. AI 답변에 나온 웨딩홀이 우리 하객 수에 맞는지 먼저 확인해 보세요.</p>
-    <div class="start">
-      <form class="find js-only" id="search" role="search">
-        <label for="q">예식장 이름이나 지역으로 찾기</label>
-        <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="이름 일부나 동네 이름">
-        <div class="found" hidden>
-          <p id="found-n" role="status"></p>
-          <p id="none" hidden>공식 문서를 확인한 홀만 나옵니다. 이름을 줄여 써 보거나 <a href="#regions">지역에서 골라 보세요</a>.</p>
-          <ul id="found" class="rows"></ul>
-        </div>
-      </form>
-      <form class="go" id="go" action="#regions">
-        <label for="region">지역으로 보기</label>
-        <div class="go__row">
-          <select id="region">{{options}}</select>
-          <button class="btn btn--primary" type="submit">홀 목록 보기</button>
-        </div>
-      </form>
-    </div>
+    <form class="find js-only" id="search" role="search">
+      <label for="q">예식장 이름이나 지역으로 찾기</label>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" placeholder="이름 일부나 동네 이름">
+      <div class="found" hidden>
+        <p id="found-n" role="status"></p>
+        <p id="none" hidden>공식 문서를 확인한 홀만 나옵니다. 이름을 줄여 써 보거나 <a href="#regions">지역에서 골라 보세요</a>.</p>
+        <ul id="found" class="rows"></ul>
+      </div>
+    </form>
+    <nav class="map" aria-labelledby="map-h">
+      <p id="map-h">지도에서 지역 고르기</p>
+      <div class="map__box">
+        {{map}}
+      </div>
+    </nav>
   </div></div>
 </section>
 <script id="terms" type="application/json">{{terms}}</script>
