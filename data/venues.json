@@ -1,0 +1,3919 @@
+{
+ "weeks": [
+  "2026-11-29",
+  "2026-12-06",
+  "2026-12-13",
+  "2026-12-20",
+  "2026-12-27"
+ ],
+ "venues": [
+  {
+   "name": "aT포레웨딩홀",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38282&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "aT포레 성수기",
+     "guarantee": 300,
+     "meal": 85000
+    },
+    {
+     "room": "aT포레 비수기",
+     "guarantee": 200,
+     "meal": 78000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seocho",
+    "question": "서초 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "aT포레웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "더컨벤션 반포",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38294&actionType=read",
+   "from": 300,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 300,
+     "meal": 50000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seocho",
+    "question": "서초 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "더컨벤션 반포"
+    ]
+   }
+  },
+  {
+   "name": "보코 서울 강남 웨딩홀",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38310&actionType=read",
+   "from": 100,
+   "to": 150,
+   "offers": [
+    {
+     "room": "볼륨홀(단독)",
+     "guarantee": 100,
+     "meal": 99000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "보코서울강남"
+    ]
+   }
+  },
+  {
+   "name": "세인트메리스 강남",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38326&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 130000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-dongjak",
+    "question": "사당 웨딩홀 추천해 줘",
+    "named": 25,
+    "answers": 30,
+    "names": [
+     "세인트메리스 강남"
+    ]
+   }
+  },
+  {
+   "name": "아펠가모 선릉",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38335&actionType=read",
+   "from": 180,
+   "to": 300,
+   "offers": [
+    {
+     "room": "아펠가모 선릉 (기본 180명 조건)",
+     "guarantee": 180,
+     "meal": 61600
+    },
+    {
+     "room": "아펠가모 선릉 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 96800
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "아펠가모 선릉"
+    ]
+   }
+  },
+  {
+   "name": "나인트리 프리미어 로카우스호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38364&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 90000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yongsan",
+    "question": "용산 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "나인트리 프리미어 로카우스 호텔"
+    ]
+   }
+  },
+  {
+   "name": "라마다서울신도림호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38372&actionType=read",
+   "from": 250,
+   "to": 300,
+   "offers": [
+    {
+     "room": "전 홀 공통(그랜드볼룸·세인트그레이스홀·하늘정원홀) 2027년 비수기",
+     "guarantee": 250,
+     "meal": 97000
+    },
+    {
+     "room": "전 홀 공통(그랜드볼룸·세인트그레이스홀·하늘정원홀) 2027년 성수기",
+     "guarantee": 300,
+     "meal": 107000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gwanak",
+    "question": "신림 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "라마다서울신도림호텔"
+    ]
+   }
+  },
+  {
+   "name": "더 퀸",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38382&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 70000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--pohang",
+    "question": "포항 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "더퀸"
+    ]
+   }
+  },
+  {
+   "name": "보타닉파크웨딩",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38391&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "카라홀 27년 1월~6월 비수기",
+     "guarantee": 200,
+     "meal": 68000
+    },
+    {
+     "room": "카라홀 27년 1월~6월 성수기",
+     "guarantee": 200,
+     "meal": 68000
+    },
+    {
+     "room": "오키드홀 27년 1월~6월 비수기",
+     "guarantee": 200,
+     "meal": 68000
+    },
+    {
+     "room": "오키드홀 27년 1월~6월 성수기",
+     "guarantee": 200,
+     "meal": 68000
+    },
+    {
+     "room": "카라홀 27년 7월~12월 비수기",
+     "guarantee": 200,
+     "meal": 69000
+    },
+    {
+     "room": "카라홀 27년 7월~12월 성수기",
+     "guarantee": 200,
+     "meal": 69000
+    },
+    {
+     "room": "오키드홀 27년 7월~12월 비수기",
+     "guarantee": 200,
+     "meal": 69000
+    },
+    {
+     "room": "오키드홀 27년 7월~12월 성수기",
+     "guarantee": 200,
+     "meal": 69000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangseo",
+    "question": "강서 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "보타닉파크웨딩"
+    ]
+   }
+  },
+  {
+   "name": "월드컵컨벤션",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38407&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 68000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-mapo",
+    "question": "마포 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "월드컵컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "포포인츠 바이 쉐라톤 서울 구로호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38419&actionType=read",
+   "from": 60,
+   "to": 60,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 60,
+     "meal": 79000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-guro",
+    "question": "구로 웨딩홀 추천해 줘",
+    "named": 10,
+    "answers": 30,
+    "names": [
+     "포포인츠 바이 쉐라톤 서울 구로"
+    ]
+   }
+  },
+  {
+   "name": "힐스코트",
+   "region": "전라북도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000150&boardSeq=38428&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 45000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--iksan",
+    "question": "익산 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "힐스코트"
+    ]
+   }
+  },
+  {
+   "name": "베리컨벤션",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38447&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheonan",
+    "question": "천안 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "웨딩베리컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "에스가든웨딩 청주",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38467&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 60000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheongju",
+    "question": "청주 웨딩홀 추천해 줘",
+    "named": 19,
+    "answers": 30,
+    "names": [
+     "에스가든웨딩 청주"
+    ]
+   }
+  },
+  {
+   "name": "라마다 송도호텔",
+   "region": "인천",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000143&boardSeq=38487&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 77000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--incheon-songdo",
+    "question": "송도 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "라마다 송도호텔 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "규수당 운정점",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38498&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 52000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-paju",
+    "question": "파주 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "규수당 운정점"
+    ]
+   }
+  },
+  {
+   "name": "소노캄 고양",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38528&actionType=read",
+   "from": 50,
+   "to": 200,
+   "offers": [
+    {
+     "room": "GRANDBALLROOM",
+     "guarantee": 200,
+     "meal": 95000
+    },
+    {
+     "room": "DIAMOND",
+     "guarantee": 50,
+     "meal": 95000
+    },
+    {
+     "room": "CRYSTALBALLROOM",
+     "guarantee": 140,
+     "meal": 95000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-ilsan",
+    "question": "일산 웨딩홀 추천해 줘",
+    "named": 19,
+    "answers": 30,
+    "names": [
+     "소노캄 고양 웨딩",
+     "소노캄고양"
+    ]
+   }
+  },
+  {
+   "name": "페이지웨딩 파티",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38537&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "모던홀",
+     "guarantee": 150,
+     "meal": 53000
+    },
+    {
+     "room": "클래식홀",
+     "guarantee": 150,
+     "meal": 53000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-yongin",
+    "question": "용인 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "페이지웨딩&파티"
+    ]
+   }
+  },
+  {
+   "name": "루이비스컨벤션 대전",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38546&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 73000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 18,
+    "answers": 30,
+    "names": [
+     "루이비스 컨벤션 대전점"
+    ]
+   }
+  },
+  {
+   "name": "라붐웨딩홀",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38567&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 60000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gwangju-sangmu",
+    "question": "상무지구 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "라붐웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "파티랜드 웨딩홀",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38579&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 6,
+    "answers": 30,
+    "names": [
+     "파티랜드",
+     "파티랜드웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "빌라드70",
+   "region": "충청.세종",
+   "disclosed": "2026-10-15",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38704&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 60500
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--asan",
+    "question": "아산 웨딩홀 추천해 줘",
+    "named": 10,
+    "answers": 30,
+    "names": [
+     "빌라드70"
+    ]
+   }
+  },
+  {
+   "name": "소노캄 제주",
+   "region": "제주도",
+   "disclosed": "2026-10-26",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000153&boardSeq=38733&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 40000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeju",
+    "question": "제주 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "소노캄 제주"
+    ]
+   }
+  },
+  {
+   "name": "더 포레스트 웨딩",
+   "region": "경기도",
+   "disclosed": "2026-11-06",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38756&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 82000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-yongin",
+    "question": "용인 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "더포레스트웨딩"
+    ]
+   }
+  },
+  {
+   "name": "아리아나호텔",
+   "region": "대구",
+   "disclosed": "2026-11-23",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38783&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 1,
+    "answers": 30,
+    "names": [
+     "아리아나호텔"
+    ]
+   }
+  },
+  {
+   "name": "그랜드 인터컨티넨탈 서울 파르나스",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38285&actionType=read",
+   "from": 100,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 180000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "그랜드 인터컨티넨탈 서울 파르나스"
+    ]
+   }
+  },
+  {
+   "name": "더컨벤션 잠실",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38298&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "비스타",
+     "guarantee": 200,
+     "meal": 48000
+    },
+    {
+     "room": "아모르",
+     "guarantee": 300,
+     "meal": 55000
+    },
+    {
+     "room": "그랜드볼룸",
+     "guarantee": 300,
+     "meal": 51000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-songpa",
+    "question": "송파 웨딩홀 추천해 줘",
+    "named": 22,
+    "answers": 30,
+    "names": [
+     "더컨벤션 잠실"
+    ]
+   }
+  },
+  {
+   "name": "세인트메리엘",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38328&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "메리엘",
+     "guarantee": 200,
+     "meal": 51000
+    },
+    {
+     "room": "세인트",
+     "guarantee": 250,
+     "meal": 60000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 1,
+    "answers": 30,
+    "names": [
+     "세인트메리엘"
+    ]
+   }
+  },
+  {
+   "name": "아펠가모 잠실",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38336&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "아펠가모 잠실 (기본 200명 조건)",
+     "guarantee": 200,
+     "meal": 61600
+    },
+    {
+     "room": "아펠가모 잠실 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 96800
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-songpa",
+    "question": "송파 웨딩홀 추천해 줘",
+    "named": 16,
+    "answers": 30,
+    "names": [
+     "아펠가모 잠실"
+    ]
+   }
+  },
+  {
+   "name": "DMC타워웨딩",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38357&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "펠리체홀",
+     "guarantee": 250,
+     "meal": 56000
+    },
+    {
+     "room": "그랜드볼룸홀",
+     "guarantee": 250,
+     "meal": 56000
+    },
+    {
+     "room": "라피네홀",
+     "guarantee": 150,
+     "meal": 56000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-mapo",
+    "question": "마포 웨딩홀 추천해 줘",
+    "named": 28,
+    "answers": 30,
+    "names": [
+     "DMC타워웨딩"
+    ]
+   }
+  },
+  {
+   "name": "남산예술원웨딩홀",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38365&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 73000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yongsan",
+    "question": "용산 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "남산예술원 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "MBC컨벤션진주",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38374&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 45000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jinju",
+    "question": "진주 웨딩홀 추천해 줘",
+    "named": 27,
+    "answers": 30,
+    "names": [
+     "MBC컨벤션진주"
+    ]
+   }
+  },
+  {
+   "name": "더지펠리체 웨딩",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38383&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 40000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yangsan",
+    "question": "양산 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "더 지펠리체 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "서울드래곤시티",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38396&actionType=read",
+   "from": 80,
+   "to": 300,
+   "offers": [
+    {
+     "room": "르 시엘 31",
+     "guarantee": 200,
+     "meal": 150000
+    },
+    {
+     "room": "한라",
+     "guarantee": 300,
+     "meal": 130000
+    },
+    {
+     "room": "랑데부",
+     "guarantee": 80,
+     "meal": 130000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yongsan",
+    "question": "용산 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "서울드래곤시티"
+    ]
+   }
+  },
+  {
+   "name": "호텔인터내셔널웨딩",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38408&actionType=read",
+   "from": 150,
+   "to": 230,
+   "offers": [
+    {
+     "room": "그랜드볼룸홀",
+     "guarantee": 230,
+     "meal": 50000
+    },
+    {
+     "room": "벨블랑쉬홀",
+     "guarantee": 150,
+     "meal": 50000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--changwon",
+    "question": "창원 웨딩홀 추천해 줘",
+    "named": 12,
+    "answers": 30,
+    "names": [
+     "호텔인터내셔널 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "아름다운컨벤션웨딩",
+   "region": "전라북도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000150&boardSeq=38421&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 59000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeonju",
+    "question": "전주 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "아름다운컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "더포레천안웨딩홀",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38433&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 66000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheonan",
+    "question": "천안 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "더포레천안웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "W웨딩 팔레드시즈웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38448&actionType=read",
+   "from": 80,
+   "to": 80,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 80,
+     "meal": 47000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-haeundae",
+    "question": "해운대 웨딩홀 추천해 줘",
+    "named": 22,
+    "answers": 30,
+    "names": [
+     "W웨딩 팔레드시즈웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "티웨딩 천안",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38471&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheonan",
+    "question": "천안 웨딩홀 추천해 줘",
+    "named": 20,
+    "answers": 30,
+    "names": [
+     "티웨딩 천안"
+    ]
+   }
+  },
+  {
+   "name": "ICT밸리컨벤션",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38488&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 70000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-yongin",
+    "question": "용인 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "ICT밸리컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "그래비티 조선 서울 판교",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38500&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 110000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-bundang",
+    "question": "분당 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "그래비티 조선 서울 판교 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "더테라스 웨딩파티",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38511&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "11층 더테라스 홀 2027년 (150명 조건)",
+     "guarantee": 150,
+     "meal": 70000
+    },
+    {
+     "room": "11층 더테라스 홀 2027년 (200명 조건)",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-ilsan",
+    "question": "일산 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "더테라스 웨딩&파티"
+    ]
+   }
+  },
+  {
+   "name": "퀸벨호텔",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38523&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 62000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "퀸벨호텔"
+    ]
+   }
+  },
+  {
+   "name": "소풍컨벤션웨딩",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38529&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "라온제나/베일리 27년 1월~6월",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-bucheon",
+    "question": "부천 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "소풍컨벤션웨딩"
+    ]
+   }
+  },
+  {
+   "name": "푸르미르호텔",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38538&actionType=read",
+   "from": 50,
+   "to": 150,
+   "offers": [
+    {
+     "room": "1F 그랜드볼룸",
+     "guarantee": 150,
+     "meal": 67000
+    },
+    {
+     "room": "B1 토파즈홀",
+     "guarantee": 50,
+     "meal": 66000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-dongtan",
+    "question": "동탄 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "호텔 푸르미르"
+    ]
+   }
+  },
+  {
+   "name": "빌라 드 알티오라",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38547&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "빌라드알티오라"
+    ]
+   }
+  },
+  {
+   "name": "순천 마리나웨딩",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38573&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 53000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--suncheon",
+    "question": "순천 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "순천마리나웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "해리스가든하우스웨딩앤파티",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38580&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 54000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "해리스가든하우스웨딩앤파티"
+    ]
+   }
+  },
+  {
+   "name": "빌라드마리",
+   "region": "인천",
+   "disclosed": "2026-10-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000143&boardSeq=38737&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 78000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--incheon-bupyeong",
+    "question": "부평 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "빌라드마리"
+    ]
+   }
+  },
+  {
+   "name": "라마다프라자수원",
+   "region": "경기도",
+   "disclosed": "2026-11-12",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38760&actionType=read",
+   "from": 50,
+   "to": 200,
+   "offers": [
+    {
+     "room": "그랜드볼룸",
+     "guarantee": 200,
+     "meal": 81000
+    },
+    {
+     "room": "토파즈홀",
+     "guarantee": 50,
+     "meal": 81000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-suwon",
+    "question": "수원 웨딩홀 추천해 줘",
+    "named": 4,
+    "answers": 30,
+    "names": [
+     "라마다프라자 수원"
+    ]
+   }
+  },
+  {
+   "name": "라온웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-11-30",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38791&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-seomyeon",
+    "question": "서면 웨딩홀 추천해 줘",
+    "named": 17,
+    "answers": 30,
+    "names": [
+     "라온웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "빌라드지디 청담",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38318&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 99000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 19,
+    "answers": 30,
+    "names": [
+     "빌라드지디 청담"
+    ]
+   }
+  },
+  {
+   "name": "파라다이스 웨딩홀",
+   "region": "제주도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000153&boardSeq=38329&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 36000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeju",
+    "question": "제주 웨딩홀 추천해 줘",
+    "named": 4,
+    "answers": 30,
+    "names": [
+     "파라다이스 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "더 에끌라 프리베",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38367&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 57000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-guro",
+    "question": "구로 웨딩홀 추천해 줘",
+    "named": 11,
+    "answers": 30,
+    "names": [
+     "더 에끌라 프리베"
+    ]
+   }
+  },
+  {
+   "name": "로얄파크컨벤션",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38376&actionType=read",
+   "from": 250,
+   "to": 300,
+   "offers": [
+    {
+     "room": "파크홀·로얄홀 2026년 7월~12월 성수기 피크타임",
+     "guarantee": 300,
+     "meal": 98000
+    },
+    {
+     "room": "파크홀·로얄홀 2026년 7월~12월 비수기 피크타임",
+     "guarantee": 250,
+     "meal": 83000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yongsan",
+    "question": "용산 웨딩홀 추천해 줘",
+    "named": 25,
+    "answers": 30,
+    "names": [
+     "로얄파크컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "더파티 김해점",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38384&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gimhae",
+    "question": "김해 웨딩홀 추천해 줘",
+    "named": 1,
+    "answers": 30,
+    "names": [
+     "더파티 김해점"
+    ]
+   }
+  },
+  {
+   "name": "세코 컨벤션 웨딩",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38397&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 50000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--changwon",
+    "question": "창원 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "세코 컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "힐스카이 웨딩 컨벤션",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38410&actionType=read",
+   "from": 130,
+   "to": 200,
+   "offers": [
+    {
+     "room": "힐그랜드 27년",
+     "guarantee": 200,
+     "meal": 50000
+    },
+    {
+     "room": "힐스타 27년",
+     "guarantee": 150,
+     "meal": 50000
+    },
+    {
+     "room": "힐시크릿 27년",
+     "guarantee": 130,
+     "meal": 50000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--changwon",
+    "question": "창원 웨딩홀 추천해 줘",
+    "named": 17,
+    "answers": 30,
+    "names": [
+     "힐스카이",
+     "힐스카이 웨딩&컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "알펜시아웨딩컨벤션",
+   "region": "전라북도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000150&boardSeq=38422&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "마리아주홀",
+     "guarantee": 200,
+     "meal": 48000
+    },
+    {
+     "room": "컨벤션홀",
+     "guarantee": 250,
+     "meal": 48000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeonju",
+    "question": "전주 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "알펜시아웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "W스퀘어웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38434&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 47000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-seomyeon",
+    "question": "서면 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "W스퀘어웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "그랜드블랑",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38456&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 54000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-haeundae",
+    "question": "해운대 웨딩홀 추천해 줘",
+    "named": 17,
+    "answers": 30,
+    "names": [
+     "그랜드블랑 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "호서웨딩프라자",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38475&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--asan",
+    "question": "아산 웨딩홀 추천해 줘",
+    "named": 6,
+    "answers": 30,
+    "names": [
+     "호서웨딩프라자"
+    ]
+   }
+  },
+  {
+   "name": "쉐라톤 그랜드 인천 호텔",
+   "region": "인천",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000143&boardSeq=38489&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "그랜드 볼룸 2027년 1~8월 비수기",
+     "guarantee": 150,
+     "meal": 76000
+    },
+    {
+     "room": "그랜드 볼룸 2027년 1~8월 성수기",
+     "guarantee": 150,
+     "meal": 80750
+    },
+    {
+     "room": "그랜드 볼룸 2027년 9~12월",
+     "guarantee": 200,
+     "meal": 93500
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--incheon",
+    "question": "인천 웨딩홀 추천해 줘",
+    "named": 11,
+    "answers": 30,
+    "names": [
+     "쉐라톤 그랜드 인천"
+    ]
+   }
+  },
+  {
+   "name": "노보텔 앰배서더 수원",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38501&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 85000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-suwon",
+    "question": "수원 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "노보텔 앰배서더 수원"
+    ]
+   }
+  },
+  {
+   "name": "대구 메리어트 호텔",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38514&actionType=read",
+   "from": 80,
+   "to": 80,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 80,
+     "meal": 92000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 4,
+    "answers": 30,
+    "names": [
+     "대구 메리어트 호텔"
+    ]
+   }
+  },
+  {
+   "name": "빌라드지디 안산",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38524&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-ansan",
+    "question": "안산 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "빌라드지디 안산"
+    ]
+   }
+  },
+  {
+   "name": "아이티컨벤션 웨딩홀",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38530&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "아모르홀",
+     "guarantee": 200,
+     "meal": 60000
+    },
+    {
+     "room": "그레이스홀",
+     "guarantee": 250,
+     "meal": 60000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-yongin",
+    "question": "용인 웨딩홀 추천해 줘",
+    "named": 28,
+    "answers": 30,
+    "names": [
+     "아이티컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "BMK웨딩홀",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38540&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "4층 아스틴",
+     "guarantee": 150,
+     "meal": 40000
+    },
+    {
+     "room": "5층 하모니볼룸",
+     "guarantee": 200,
+     "meal": 40000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 13,
+    "answers": 30,
+    "names": [
+     "BMK웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "에스가든웨딩 대전",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38550&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "르씨엘 홀",
+     "guarantee": 150,
+     "meal": 59000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "에스가든웨딩 대전"
+    ]
+   }
+  },
+  {
+   "name": "에메랄드웨딩홀",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38575&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 43000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--mokpo",
+    "question": "목포 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "에메랄드웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "호텔 JCS 여수",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38581&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "호텔 JCS 여수"
+    ]
+   }
+  },
+  {
+   "name": "벨리스웨딩홀",
+   "region": "충청.세종",
+   "disclosed": "2026-10-19",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38712&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheongju",
+    "question": "청주 웨딩홀 추천해 줘",
+    "named": 22,
+    "answers": 30,
+    "names": [
+     "벨리스 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "포시즌스 호텔 서울",
+   "region": "서울(강남외)",
+   "disclosed": "2026-11-02",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38745&actionType=read",
+   "from": 100,
+   "to": 200,
+   "offers": [
+    {
+     "room": "그랜드볼룸",
+     "guarantee": 200,
+     "meal": 210000
+    },
+    {
+     "room": "누리볼룸",
+     "guarantee": 100,
+     "meal": 210000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-jongno",
+    "question": "종로 웨딩홀 추천해 줘",
+    "named": 11,
+    "answers": 30,
+    "names": [
+     "포시즌스 호텔 서울"
+    ]
+   }
+  },
+  {
+   "name": "벨라루체웨딩홀 서울점",
+   "region": "서울(강남외)",
+   "disclosed": "2026-11-13",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38764&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 88000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-dongdaemun",
+    "question": "청량리 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "벨라루체웨딩홀 서울점"
+    ]
+   }
+  },
+  {
+   "name": "머큐어앰배서더 울산",
+   "region": "울산",
+   "disclosed": "2026-11-30",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000147&boardSeq=38792&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 53000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--ulsan",
+    "question": "울산 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "머큐어 앰배서더 울산"
+    ]
+   }
+  },
+  {
+   "name": "메이필드 호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-12-17",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38817&actionType=read",
+   "from": 100,
+   "to": 250,
+   "offers": [
+    {
+     "room": "볼룸",
+     "guarantee": 250,
+     "meal": 120000
+    },
+    {
+     "room": "카라",
+     "guarantee": 100,
+     "meal": 140000
+    },
+    {
+     "room": "야외 (벨타워가든, 아트리움, 소나무정원)",
+     "guarantee": 100,
+     "meal": 160000
+    },
+    {
+     "room": "전통혼례",
+     "guarantee": 100,
+     "meal": 160000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangseo",
+    "question": "강서 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "메이필드호텔"
+    ]
+   }
+  },
+  {
+   "name": "더 리버사이드 호텔",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38289&actionType=read",
+   "from": 100,
+   "to": 350,
+   "offers": [
+    {
+     "room": "콘서트홀",
+     "guarantee": 200,
+     "meal": 95000
+    },
+    {
+     "room": "노벨라홀",
+     "guarantee": 200,
+     "meal": 95000
+    },
+    {
+     "room": "몽블랑홀",
+     "guarantee": 100,
+     "meal": 98000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seocho",
+    "question": "서초 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "더 리버사이드 호텔 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "라비니움",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38300&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "리츄얼 / 블룸 성수기 피크타임",
+     "guarantee": 300,
+     "meal": 120000
+    },
+    {
+     "room": "리츄얼 / 블룸 성수기 피크타임 외",
+     "guarantee": 200,
+     "meal": 88000
+    },
+    {
+     "room": "리츄얼 / 블룸 비수기 피크타임",
+     "guarantee": 250,
+     "meal": 99000
+    },
+    {
+     "room": "리츄얼 / 블룸 비수기 피크타임 외",
+     "guarantee": 200,
+     "meal": 80000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-songpa",
+    "question": "송파 웨딩홀 추천해 줘",
+    "named": 12,
+    "answers": 30,
+    "names": [
+     "라비니움"
+    ]
+   }
+  },
+  {
+   "name": "소노펠리체 컨벤션",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38330&actionType=read",
+   "from": 200,
+   "to": 350,
+   "offers": [
+    {
+     "room": "다이아몬드홀",
+     "guarantee": 200,
+     "meal": 70550
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 10,
+    "answers": 30,
+    "names": [
+     "소노펠리체 컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "웨스틴 서울 파르나스",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38339&actionType=read",
+   "from": 100,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 185000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "웨스틴 서울 파르나스"
+    ]
+   }
+  },
+  {
+   "name": "공군호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38360&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 49000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yeongdeungpo",
+    "question": "영등포 웨딩홀 추천해 줘",
+    "named": 1,
+    "answers": 30,
+    "names": [
+     "공군호텔웨딩"
+    ]
+   }
+  },
+  {
+   "name": "더링크호텔",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38368&actionType=read",
+   "from": 250,
+   "to": 300,
+   "offers": [
+    {
+     "room": "전 홀 공통 2027년 성수기",
+     "guarantee": 300,
+     "meal": 110000
+    },
+    {
+     "room": "전 홀 공통 2027년 비수기",
+     "guarantee": 250,
+     "meal": 100000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seongdong",
+    "question": "성수 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "더링크호텔"
+    ]
+   }
+  },
+  {
+   "name": "그랜드머큐어앰배서더창원 웨딩",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38377&actionType=read",
+   "from": 50,
+   "to": 250,
+   "offers": [
+    {
+     "room": "그랜드볼룸",
+     "guarantee": 250,
+     "meal": 55000
+    },
+    {
+     "room": "가든하우스",
+     "guarantee": 130,
+     "meal": 55000
+    },
+    {
+     "room": "빌라드룸",
+     "guarantee": 50,
+     "meal": 77000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--changwon",
+    "question": "창원 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "그랜드 머큐어 앰배서더 창원"
+    ]
+   }
+  },
+  {
+   "name": "루이비스 강서점",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38385&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "세인트그레이스 홀 성수기",
+     "guarantee": 250,
+     "meal": 89000
+    },
+    {
+     "room": "세인트그레이스 홀 비수기",
+     "guarantee": 200,
+     "meal": 63000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangseo",
+    "question": "강서 웨딩홀 추천해 줘",
+    "named": 19,
+    "answers": 30,
+    "names": [
+     "루이비스 컨벤션 강서점"
+    ]
+   }
+  },
+  {
+   "name": "스타시티 아트홀",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38398&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "아트홀 (단독홀)",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gwangjin",
+    "question": "건대 웨딩홀 추천해 줘",
+    "named": 25,
+    "answers": 30,
+    "names": [
+     "스타시티아트홀"
+    ]
+   }
+  },
+  {
+   "name": "웨스턴베니비스 신도림",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38411&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 46000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-guro",
+    "question": "구로 웨딩홀 추천해 줘",
+    "named": 16,
+    "answers": 30,
+    "names": [
+     "웨스턴베니비스 신도림"
+    ]
+   }
+  },
+  {
+   "name": "웨스턴라이프호텔 컨벤션",
+   "region": "전라북도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000150&boardSeq=38424&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--iksan",
+    "question": "익산 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "웨스턴라이프호텔",
+     "웨스턴라이프호텔 웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "메리다웨딩컨벤션",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38439&actionType=read",
+   "from": 250,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 250,
+     "meal": 69000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--cheongju",
+    "question": "청주 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "메리다웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "사학연금S웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38476&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 42000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan",
+    "question": "부산 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "사학연금S웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "L7광명바이롯데호텔",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38490&actionType=read",
+   "from": 80,
+   "to": 150,
+   "offers": [],
+   "ai": {
+    "slug": "services-events-wedding--gg-gwangmyeong",
+    "question": "광명 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "L7광명 바이 롯데호텔"
+    ]
+   }
+  },
+  {
+   "name": "AW호텔웨딩",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38505&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "베아트리체홀",
+     "guarantee": 150,
+     "meal": 55000
+    },
+    {
+     "room": "앨리스홀",
+     "guarantee": 200,
+     "meal": 55000
+    },
+    {
+     "room": "오스카홀",
+     "guarantee": 250,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "AW호텔웨딩"
+    ]
+   }
+  },
+  {
+   "name": "라온웨딩",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38516&actionType=read",
+   "from": 170,
+   "to": 200,
+   "offers": [
+    {
+     "room": "2F 하모니",
+     "guarantee": 170,
+     "meal": 48000
+    },
+    {
+     "room": "5F 아너스",
+     "guarantee": 200,
+     "meal": 48000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "라온웨딩"
+    ]
+   }
+  },
+  {
+   "name": "파라다이스웨딩컨벤션",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38525&actionType=read",
+   "from": 220,
+   "to": 250,
+   "offers": [
+    {
+     "room": "그랜드볼룸홀",
+     "guarantee": 250,
+     "meal": 61000
+    },
+    {
+     "room": "스텔라홀",
+     "guarantee": 220,
+     "meal": 61000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 7,
+    "answers": 30,
+    "names": [
+     "파라다이스웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "에리카 컨벤션",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38531&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-ansan",
+    "question": "안산 웨딩홀 추천해 줘",
+    "named": 13,
+    "answers": 30,
+    "names": [
+     "에리카컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "라도무스아트센터웨딩홀",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38543&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "아시시 라도무스 아트리움",
+     "guarantee": 200,
+     "meal": 62000
+    },
+    {
+     "room": "아모리움 루미니스",
+     "guarantee": 200,
+     "meal": 66000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 22,
+    "answers": 30,
+    "names": [
+     "라도무스 아트센터"
+    ]
+   }
+  },
+  {
+   "name": "팔레드오페라",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38551&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 72000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "팔레드오페라"
+    ]
+   }
+  },
+  {
+   "name": "에뿌제웨딩홀",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38576&actionType=read",
+   "from": 160,
+   "to": 200,
+   "offers": [
+    {
+     "room": "라벨르홀",
+     "guarantee": 200,
+     "meal": 48000
+    },
+    {
+     "room": "펠리체홀",
+     "guarantee": 160,
+     "meal": 48000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "에뿌제웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "히든베이호텔",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38582&actionType=read",
+   "from": 200,
+   "to": 250,
+   "offers": [
+    {
+     "room": "그랜드볼룸홀",
+     "guarantee": 200,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "히든베이호텔",
+     "히든베이호텔 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "웨딩메르디앙",
+   "region": "대구",
+   "disclosed": "2026-11-03",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38746&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "웨딩메르디앙"
+    ]
+   }
+  },
+  {
+   "name": "신안비치호텔",
+   "region": "전남광주",
+   "disclosed": "2026-11-13",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38765&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 45000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--mokpo",
+    "question": "목포 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "신안비치호텔"
+    ]
+   }
+  },
+  {
+   "name": "창원웨딩의전당",
+   "region": "경상도",
+   "disclosed": "2026-12-11",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38802&actionType=read",
+   "from": 180,
+   "to": 220,
+   "offers": [
+    {
+     "room": "에일린홀",
+     "guarantee": 220,
+     "meal": 49000
+    },
+    {
+     "room": "베리타홀",
+     "guarantee": 180,
+     "meal": 49000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--changwon",
+    "question": "창원 웨딩홀 추천해 줘",
+    "named": 16,
+    "answers": 30,
+    "names": [
+     "창원웨딩의전당"
+    ]
+   }
+  },
+  {
+   "name": "서울가든호텔 웨딩",
+   "region": "서울(강남외)",
+   "disclosed": "2026-12-17",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38818&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 110000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-mapo",
+    "question": "마포 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "서울가든호텔",
+     "서울가든호텔 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "더채플앳논현",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38291&actionType=read",
+   "from": 180,
+   "to": 300,
+   "offers": [
+    {
+     "room": "라포레홀 (기본 180명 조건)",
+     "guarantee": 180,
+     "meal": 66000
+    },
+    {
+     "room": "라포레홀 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 119900
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "더채플앳논현"
+    ]
+   }
+  },
+  {
+   "name": "루이비스컨벤션 송파문정점",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38303&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 93000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-songpa",
+    "question": "송파 웨딩홀 추천해 줘",
+    "named": 6,
+    "answers": 30,
+    "names": [
+     "루이비스컨벤션 송파문정점"
+    ]
+   }
+  },
+  {
+   "name": "오션스위츠",
+   "region": "제주도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000153&boardSeq=38321&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeju",
+    "question": "제주 웨딩홀 추천해 줘",
+    "named": 1,
+    "answers": 30,
+    "names": [
+     "오션스위츠"
+    ]
+   }
+  },
+  {
+   "name": "더 테라리움 춘천",
+   "region": "강원도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000152&boardSeq=38340&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 40000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--chuncheon",
+    "question": "춘천 웨딩홀 추천해 줘",
+    "named": 25,
+    "answers": 30,
+    "names": [
+     "더테라리움 춘천"
+    ]
+   }
+  },
+  {
+   "name": "국방컨벤션센터",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38361&actionType=read",
+   "from": 100,
+   "to": 150,
+   "offers": [
+    {
+     "room": "에메랄드홀",
+     "guarantee": 100,
+     "meal": 46000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yongsan",
+    "question": "용산 웨딩홀 추천해 줘",
+    "named": 14,
+    "answers": 30,
+    "names": [
+     "국방컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "김해 비즈컨벤션",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38379&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 40000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gimhae",
+    "question": "김해 웨딩홀 추천해 줘",
+    "named": 20,
+    "answers": 30,
+    "names": [
+     "김해비즈컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "델루시아컨벤션",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38386&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gumi",
+    "question": "구미 웨딩홀 추천해 줘",
+    "named": 16,
+    "answers": 30,
+    "names": [
+     "델루시아웨딩",
+     "델루시아컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "아이스퀘어호텔",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38399&actionType=read",
+   "from": 100,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gimhae",
+    "question": "김해 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "아이스퀘어호텔"
+    ]
+   }
+  },
+  {
+   "name": "웨스턴베니비스 영등포",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38412&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yeongdeungpo",
+    "question": "영등포 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "웨스턴베니비스 영등포"
+    ]
+   }
+  },
+  {
+   "name": "아펠가모 광화문",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38425&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "아펠가모 광화문 (기본 200명 조건)",
+     "guarantee": 200,
+     "meal": 63800
+    },
+    {
+     "room": "아펠가모 광화문 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 96800
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-jongno",
+    "question": "종로 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "아펠가모 광화문"
+    ]
+   }
+  },
+  {
+   "name": "모나밸리 웨딩홀",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38443&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 69000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--asan",
+    "question": "아산 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "모나밸리",
+     "모나밸리 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "디엘웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38464&actionType=read",
+   "from": 100,
+   "to": 150,
+   "offers": [
+    {
+     "room": "마이아홀",
+     "guarantee": 100,
+     "meal": 44000
+    },
+    {
+     "room": "아모르홀",
+     "guarantee": 100,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan",
+    "question": "부산 웨딩홀 추천해 줘",
+    "named": 12,
+    "answers": 30,
+    "names": [
+     "디엘웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "시그니엘 부산",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38477&actionType=read",
+   "from": 50,
+   "to": 100,
+   "offers": [
+    {
+     "room": "그랜드 볼룸 (200명 미만 진행 시)",
+     "guarantee": 100,
+     "meal": 160000
+    },
+    {
+     "room": "볼룸",
+     "guarantee": 50,
+     "meal": 160000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-haeundae",
+    "question": "해운대 웨딩홀 추천해 줘",
+    "named": 10,
+    "answers": 30,
+    "names": [
+     "시그니엘 부산"
+    ]
+   }
+  },
+  {
+   "name": "아레나파크웨딩",
+   "region": "인천",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000143&boardSeq=38491&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 50000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--incheon",
+    "question": "인천 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "아레나파크웨딩"
+    ]
+   }
+  },
+  {
+   "name": "더블트리바이힐튼서울판교",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38507&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 143000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-bundang",
+    "question": "분당 웨딩홀 추천해 줘",
+    "named": 7,
+    "answers": 30,
+    "names": [
+     "더블트리 바이 힐튼 서울 판교 웨딩"
+    ]
+   }
+  },
+  {
+   "name": "빌라드지디 안양",
+   "region": "경기도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000148&boardSeq=38526&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "갤러리아홀 1F 상반기(1월~6월)",
+     "guarantee": 150,
+     "meal": 60000
+    },
+    {
+     "room": "갤러리아홀 1F 하반기(7월~12월)",
+     "guarantee": 150,
+     "meal": 65000
+    },
+    {
+     "room": "크리스탈캐슬홀 3F 상반기(1월~6월)",
+     "guarantee": 200,
+     "meal": 63000
+    },
+    {
+     "room": "크리스탈캐슬홀 3F 하반기(7월~12월)",
+     "guarantee": 200,
+     "meal": 66000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gg-anyang",
+    "question": "평촌 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "빌라드지디 안양"
+    ]
+   }
+  },
+  {
+   "name": "라미컨벤션웨딩",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38544&actionType=read",
+   "from": 30,
+   "to": 30,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 30,
+     "meal": 49000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "라미컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "호텔ICC웨딩홀",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38554&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 65000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 21,
+    "answers": 30,
+    "names": [
+     "호텔ICC웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "BW웨딩",
+   "region": "경상도",
+   "disclosed": "2026-10-12",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38695&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 43000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gumi",
+    "question": "구미 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "BW웨딩"
+    ]
+   }
+  },
+  {
+   "name": "제이스퀘어호텔",
+   "region": "경상도",
+   "disclosed": "2026-11-04",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38748&actionType=read",
+   "from": 150,
+   "to": 250,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 45000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jinju",
+    "question": "진주 웨딩홀 추천해 줘",
+    "named": 24,
+    "answers": 30,
+    "names": [
+     "제이스퀘어",
+     "제이스퀘어호텔"
+    ]
+   }
+  },
+  {
+   "name": "엘리에나 호텔웨딩",
+   "region": "서울(강남)",
+   "disclosed": "2026-12-14",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38803&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "5층 그랜드볼륨",
+     "guarantee": 300,
+     "meal": 151800
+    },
+    {
+     "room": "3층 임페리얼",
+     "guarantee": 300,
+     "meal": 151800
+    },
+    {
+     "room": "2층 컨벤션",
+     "guarantee": 200,
+     "meal": 151800
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 4,
+    "answers": 30,
+    "names": [
+     "엘리에나 호텔"
+    ]
+   }
+  },
+  {
+   "name": "이라운지 서울대점",
+   "region": "서울(강남외)",
+   "disclosed": "2026-12-21",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38828&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "1-6월, 11-12월 최저",
+     "guarantee": 250,
+     "meal": 52000
+    },
+    {
+     "room": "1-6월, 11-12월 최고",
+     "guarantee": 300,
+     "meal": 63000
+    },
+    {
+     "room": "7-10월 최저",
+     "guarantee": 200,
+     "meal": 55000
+    },
+    {
+     "room": "7-10월 최고",
+     "guarantee": 250,
+     "meal": 68000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gwanak",
+    "question": "신림 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "이라운지 서울대점"
+    ]
+   }
+  },
+  {
+   "name": "더채플앳청담",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38292&actionType=read",
+   "from": 150,
+   "to": 300,
+   "offers": [
+    {
+     "room": "채플홀 (기본 150명 조건)",
+     "guarantee": 150,
+     "meal": 66000
+    },
+    {
+     "room": "채플홀 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 106700
+    },
+    {
+     "room": "커티지홀 (기본 150명 조건)",
+     "guarantee": 150,
+     "meal": 66000
+    },
+    {
+     "room": "커티지홀 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 106700
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangnam",
+    "question": "강남 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "더채플앳 청담"
+    ]
+   }
+  },
+  {
+   "name": "마레보인웨이브",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38305&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 115000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seocho",
+    "question": "서초 웨딩홀 추천해 줘",
+    "named": 7,
+    "answers": 30,
+    "names": [
+     "마레보 인 웨이브"
+    ]
+   }
+  },
+  {
+   "name": "아펠가모 반포",
+   "region": "서울(강남)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000140&boardSeq=38334&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "아펠가모 반포 (기본 200명 조건)",
+     "guarantee": 200,
+     "meal": 62700
+    },
+    {
+     "room": "아펠가모 반포 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 97900
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-seocho",
+    "question": "서초 웨딩홀 추천해 줘",
+    "named": 13,
+    "answers": 30,
+    "names": [
+     "아펠가모 반포"
+    ]
+   }
+  },
+  {
+   "name": "베로나지디",
+   "region": "강원도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000152&boardSeq=38346&actionType=read",
+   "from": 50,
+   "to": 100,
+   "offers": [
+    {
+     "room": "베로나홀 2F (50명~100명 이하)",
+     "guarantee": 50,
+     "meal": 66000
+    },
+    {
+     "room": "베로나홀 2F (100명 이상)",
+     "guarantee": 100,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--wonju",
+    "question": "원주 웨딩홀 추천해 줘",
+    "named": 22,
+    "answers": 30,
+    "names": [
+     "베로나지디"
+    ]
+   }
+  },
+  {
+   "name": "그래머시 마곡",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38362&actionType=read",
+   "from": 150,
+   "to": 300,
+   "offers": [
+    {
+     "room": "스퀘어볼룸",
+     "guarantee": 150,
+     "meal": 77000
+    },
+    {
+     "room": "르웨스트홀",
+     "guarantee": 300,
+     "meal": 77000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-gangseo",
+    "question": "강서 웨딩홀 추천해 줘",
+    "named": 5,
+    "answers": 30,
+    "names": [
+     "그래머시마곡"
+    ]
+   }
+  },
+  {
+   "name": "더컨벤션 영등포",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38370&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 55000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-yeongdeungpo",
+    "question": "영등포 웨딩홀 추천해 줘",
+    "named": 26,
+    "answers": 30,
+    "names": [
+     "더컨벤션 영등포"
+    ]
+   }
+  },
+  {
+   "name": "더 리움 웨딩홀",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38381&actionType=read",
+   "from": 170,
+   "to": 200,
+   "offers": [
+    {
+     "room": "라루체홀",
+     "guarantee": 200,
+     "meal": 42000
+    },
+    {
+     "room": "벨리타홀",
+     "guarantee": 170,
+     "meal": 42000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jinju",
+    "question": "진주 웨딩홀 추천해 줘",
+    "named": 15,
+    "answers": 30,
+    "names": [
+     "더리움 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "라뷰웨딩컨벤션",
+   "region": "경상도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38387&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 44000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--gumi",
+    "question": "구미 웨딩홀 추천해 줘",
+    "named": 29,
+    "answers": 30,
+    "names": [
+     "라뷰웨딩컨벤션"
+    ]
+   }
+  },
+  {
+   "name": "아펠가모 공덕",
+   "region": "서울(강남외)",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000141&boardSeq=38400&actionType=read",
+   "from": 150,
+   "to": 300,
+   "offers": [
+    {
+     "room": "라로브홀 (기본 150명 조건)",
+     "guarantee": 150,
+     "meal": 59400
+    },
+    {
+     "room": "라로브홀 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 89100
+    },
+    {
+     "room": "마리에홀 (기본 150명 조건)",
+     "guarantee": 150,
+     "meal": 58300
+    },
+    {
+     "room": "마리에홀 (기본 300명 조건)",
+     "guarantee": 300,
+     "meal": 84700
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--seoul-mapo",
+    "question": "마포 웨딩홀 추천해 줘",
+    "named": 25,
+    "answers": 30,
+    "names": [
+     "아펠가모 공덕"
+    ]
+   }
+  },
+  {
+   "name": "그랜드힐스턴호텔",
+   "region": "전라북도",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000150&boardSeq=38415&actionType=read",
+   "from": 200,
+   "to": 300,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 69000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--jeonju",
+    "question": "전주 웨딩홀 추천해 줘",
+    "named": 23,
+    "answers": 30,
+    "names": [
+     "그랜드힐스턴",
+     "그랜드힐스턴호텔 웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "W웨딩 벡스코웨딩홀",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38446&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-haeundae",
+    "question": "해운대 웨딩홀 추천해 줘",
+    "named": 10,
+    "answers": 30,
+    "names": [
+     "W벡스코",
+     "W웨딩홀 벡스코점"
+    ]
+   }
+  },
+  {
+   "name": "아산터미널웨딩홀",
+   "region": "충청.세종",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000149&boardSeq=38465&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--asan",
+    "question": "아산 웨딩홀 추천해 줘",
+    "named": 28,
+    "answers": 30,
+    "names": [
+     "아산터미널웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "웨스틴 조선 부산",
+   "region": "부산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38479&actionType=read",
+   "from": 50,
+   "to": 150,
+   "offers": [
+    {
+     "room": "그랜드볼룸",
+     "guarantee": 150,
+     "meal": 130000
+    },
+    {
+     "room": "로즈룸",
+     "guarantee": 50,
+     "meal": 130000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan-haeundae",
+    "question": "해운대 웨딩홀 추천해 줘",
+    "named": 7,
+    "answers": 30,
+    "names": [
+     "웨스틴 조선 부산"
+    ]
+   }
+  },
+  {
+   "name": "하버파크 호텔 웨딩",
+   "region": "인천",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000143&boardSeq=38496&actionType=read",
+   "from": 100,
+   "to": 150,
+   "offers": [
+    {
+     "room": "그랜드볼룸홀 (실내-2F)",
+     "guarantee": 150,
+     "meal": 66000
+    },
+    {
+     "room": "하버가든 (야외-4F)",
+     "guarantee": 100,
+     "meal": 66000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--incheon",
+    "question": "인천 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "하버파크호텔"
+    ]
+   }
+  },
+  {
+   "name": "엘파소하우스웨딩",
+   "region": "대구",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000144&boardSeq=38520&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "파밀리아홀",
+     "guarantee": 150,
+     "meal": 54000
+    },
+    {
+     "room": "야외홀",
+     "guarantee": 150,
+     "meal": 54000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daegu",
+    "question": "대구 웨딩홀 추천해 줘",
+    "named": 8,
+    "answers": 30,
+    "names": [
+     "엘파소하우스웨딩"
+    ]
+   }
+  },
+  {
+   "name": "롯데시티호텔 대전",
+   "region": "대전",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38545&actionType=read",
+   "from": 100,
+   "to": 100,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 100,
+     "meal": 75000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 6,
+    "answers": 30,
+    "names": [
+     "롯데시티호텔 대전"
+    ]
+   }
+  },
+  {
+   "name": "벨마르하우스",
+   "region": "울산",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000147&boardSeq=38555&actionType=read",
+   "from": 100,
+   "to": 150,
+   "offers": [
+    {
+     "room": "벨마르 하우스 (100명~149명)",
+     "guarantee": 100,
+     "meal": 70500
+    },
+    {
+     "room": "벨마르 하우스 (150명 이상)",
+     "guarantee": 150,
+     "meal": 59500
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--ulsan",
+    "question": "울산 웨딩홀 추천해 줘",
+    "named": 2,
+    "answers": 30,
+    "names": [
+     "벨마르하우스"
+    ]
+   }
+  },
+  {
+   "name": "유탑 마리나호텔",
+   "region": "전남광주",
+   "disclosed": "2026-09-29",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38578&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 53000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 13,
+    "answers": 30,
+    "names": [
+     "유탑마리나호텔웨딩홀"
+    ]
+   }
+  },
+  {
+   "name": "소노캄 여수",
+   "region": "전남광주",
+   "disclosed": "2026-10-22",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000146&boardSeq=38726&actionType=read",
+   "from": 200,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 200,
+     "meal": 75000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yeosu",
+    "question": "여수 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "소노캄 여수"
+    ]
+   }
+  },
+  {
+   "name": "호텔선샤인웨딩홀",
+   "region": "대전",
+   "disclosed": "2026-11-06",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000145&boardSeq=38753&actionType=read",
+   "from": 150,
+   "to": 200,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 58000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--daejeon",
+    "question": "대전 웨딩홀 추천해 줘",
+    "named": 3,
+    "answers": 30,
+    "names": [
+     "호텔선샤인"
+    ]
+   }
+  },
+  {
+   "name": "파크 하얏트 부산",
+   "region": "부산",
+   "disclosed": "2026-11-16",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000142&boardSeq=38772&actionType=read",
+   "from": 10,
+   "to": 100,
+   "offers": [
+    {
+     "room": "드로잉룸",
+     "guarantee": 10,
+     "meal": 180000
+    },
+    {
+     "room": "살롱",
+     "guarantee": 30,
+     "meal": 130000
+    },
+    {
+     "room": "볼룸",
+     "guarantee": 100,
+     "meal": 160000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--busan",
+    "question": "부산 웨딩홀 추천해 줘",
+    "named": 9,
+    "answers": 30,
+    "names": [
+     "파크 하얏트 부산"
+    ]
+   }
+  },
+  {
+   "name": "W웨딩 양산",
+   "region": "경상도",
+   "disclosed": "2026-12-14",
+   "post": "https://www.price.go.kr/tprice/portal/board/boardInfoDetail.do?boardTypeCode=0090000151&boardSeq=38804&actionType=read",
+   "from": 150,
+   "to": 150,
+   "offers": [
+    {
+     "room": "",
+     "guarantee": 150,
+     "meal": 43000
+    }
+   ],
+   "ai": {
+    "slug": "services-events-wedding--yangsan",
+    "question": "양산 웨딩홀 추천해 줘",
+    "named": 30,
+    "answers": 30,
+    "names": [
+     "W웨딩홀 양산점"
+    ]
+   }
+  }
+ ]
+}

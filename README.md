@@ -1,6 +1,8 @@
 # 유령 하객
 
-AI가 알려 준 웨딩홀 중 우리 하객 수에 맞는 곳을 고르게 돕는 서비스. 하객이 보증 인원보다 적을 때 모자란 인원(유령 하객)만큼 내는 식대를 보여 준다. 첫 화면, 지역 화면, 예식장 화면까지 만들었고 아직 배포하지 않았다.
+AI가 알려 준 웨딩홀 중 우리 하객 수에 맞는 곳을 고르게 돕는 서비스. 하객이 보증 인원보다 적을 때 모자란 인원(유령 하객)만큼 내는 식대를 보여 준다.
+
+**바로 보기: https://youngglee.github.io/ghost-guests/** (휴대폰과 PC)
 
 기획과 근거: [docs/decision.md](docs/decision.md)
 
@@ -10,7 +12,7 @@ Python 3(3.9와 3.15에서 확인), Node(테스트에만 씀). 설치할 패키�
 
 ```bash
 python3 test.py && node web/calc.test.mjs && node web/lib.test.mjs
-python3 build.py      # 확인된 홀 자료(data/venues.json)가 있어야 한다
+python3 build.py      # data/venues.json으로 dist/를 만든다
 python3 -m http.server 8000 -d dist
 ```
 
@@ -20,12 +22,22 @@ GitHub Pages처럼 하위 폴더에 올릴 때는 그 경로를 준다. 없는 �
 python3 build.py /ghost-guests/
 ```
 
-GenRank API는 저장소 바로 아래 `.env`에 키를 넣고 쓴다. 키, 받은 답변, 공식 문서 원본은 올리지 않는다.
+GenRank API는 저장소 바로 아래 `.env`나 환경 변수 `GENRANK_API_KEY`의 키로 쓴다. 키, 받은 답변, 공식 문서 원본은 올리지 않는다.
 
 ```python
 import gr
 gr.get("/questions/services-events-wedding--daejeon/results", week="2026-12-20")
 ```
+
+## 매주 갱신
+
+GitHub Actions(`.github/workflows/site.yml`)가 월요일 아침마다 `update.py`를 돌린다. 월요일에 실패하면 화요일과 수요일에 다시 해 본다.
+
+1. `/runs`에서 새 주 측정이 끝났는지 본다
+2. 끝났으면 홀이 나온 질문들의 `/questions/{slug}/results`를 읽어, 홀마다 답변에 나온 횟수를 `data/venues.json`에 더한다
+3. 테스트하고 화면을 다시 만들어 배포한다
+
+답변이 하나라도 빠졌거나 요청이 실패하면 멈추고, 지난주 화면이 그대로 남는다. 새로 나온 홀, 식대, 보증 인원은 자동으로 바꾸지 않는다. 사람이 공식 문서를 확인한 뒤 넣는다.
 
 ## 화면과 주소
 
@@ -41,9 +53,10 @@ gr.get("/questions/services-events-wedding--daejeon/results", week="2026-12-20")
 ## 파일
 
 - `build.py`: 자료와 `web/_*.html` 틀로 화면을 만든다. `web/`의 나머지 파일은 그대로 `dist/`에 복사한다
+- `update.py`: 새 주 답변의 횟수를 자료에 더한다. `gr.py`: GenRank API를 읽는다
 - `web/calc.js`: 홀 하나가 하객 수에 맞는지 정하는 계산. `web/lib.js`: 검색, 정렬, 주소의 하객 수. `web/app.js`: 화면
 - `web/hall.js`: 예식장 그림. 그림 파일이나 라이브러리 없이 canvas로 그린다. 하객과 유령 하객 수는 계산 결과와 같고, 지폐 수는 금액과 관계없는 움직임이다. 기기에서 움직임 줄이기를 켰으면 멈춘 그림을 보여 준다
-- 테스트: `test.py`(빌드와 API), `web/calc.test.mjs`, `web/lib.test.mjs`
+- 테스트: `test.py`(빌드, 갱신, API), `web/calc.test.mjs`, `web/lib.test.mjs`
 
 ## 글꼴
 
@@ -63,7 +76,8 @@ python3 build.py && python3 web/fonts/subset.py Pretendard-Regular.otf Pretendar
 
 ## 자료
 
-- 출처: [GenRank.com](https://www.genrank.com) API v2. `/regions`, `/questions/{slug}/results`, `/questions/results`
-- 한국소비자원 참가격, 예식장 중요정보 공개
+- 출처: [GenRank.com](https://www.genrank.com) API v2. `/regions`, `/runs`, `/questions/{slug}/results`, `/questions/results`
+- 출처: 한국소비자원 [참가격 중요정보 공개(예식장)](https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140). 홀마다 공개일을 적었다
+- `data/venues.json`: 화면에 나오는 값만 담았다. 홀 이름, 지역, 보증 인원, 식대, 공개일, 게시글 주소, 그 홀이 나온 질문과 횟수다. 답변 원문은 없다
 
 조사, 코드, 디자인에 Claude Code를 썼다. 디자인은 [taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1의 절차와 검사를 따랐고, 그 스킬의 파일은 싣지 않았다.

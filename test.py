@@ -1,7 +1,7 @@
 import io, json, pathlib, tempfile, unittest, urllib.error
 from unittest import mock
 
-import build, gr
+import build, gr, update
 
 
 class Site(unittest.TestCase):
@@ -82,15 +82,41 @@ class Site(unittest.TestCase):
         self.assertEqual(build.uncovered({"a.html": "<p>빈 의자 값 abc</p>"}, "빈의자"), ["값"])
 
 
+class Update(unittest.TestCase):
+    def setUp(self):
+        self.data = {"weeks": ["2026-12-20"], "venues": [{"name": "가홀", "from": 200, "ai": {"slug": "q", "names": ["가홀", "가 홀"], "named": 8, "answers": 24}}]}
+
+    def reply(self, *named, week="2026-12-27", status="ok"):
+        """여섯 서비스 가운데 앞에서부터 차례로 이 이름을 말한 답변."""
+        names = list(named) + [None] * (6 - len(named))
+        return {"q": {"responses": [{"model_id": f"x/{m}", "week_start": week, "status": status, "entities": [{"name": n}] if n else []} for m, n in zip(sorted(update.MODELS), names)]}}
+
+    def test_new_week_adds_only_the_counts(self):
+        reply = self.reply("가홀", "가 홀", "다른 홀")
+        reply["q"]["responses"].append({"model_id": "x/new-service", "week_start": "2026-12-27", "status": "ok", "entities": [{"name": "가홀"}]})  # 여섯 곳 밖은 세지 않는다
+        new = update.add_week(self.data, "2026-12-27", reply)
+        self.assertEqual(new["weeks"], ["2026-12-20", "2026-12-27"])
+        self.assertEqual((new["venues"][0]["ai"]["named"], new["venues"][0]["ai"]["answers"], new["venues"][0]["from"]), (10, 30, 200))
+        self.assertEqual(self.data["venues"][0]["ai"]["named"], 8)
+
+    def test_incomplete_week_stops(self):
+        short = self.reply("가홀")
+        short["q"]["responses"].pop()
+        for reply in (short, self.reply("가홀", week="2026-12-20"), self.reply("가홀", status="failed")):
+            with self.assertRaises(ValueError):
+                update.add_week(self.data, "2026-12-27", reply)
+
+
 class Api(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = pathlib.Path(tmp.name)
         (self.root / ".env").write_text("grk_a=b\n")
-        for p in (mock.patch.object(gr, "ROOT", self.root), mock.patch.object(gr.time, "sleep")):
+        for p in (mock.patch.dict(gr.os.environ), mock.patch.object(gr, "ROOT", self.root), mock.patch.object(gr.time, "sleep")):
             p.start()
             self.addCleanup(p.stop)
+        gr.os.environ.pop("GENRANK_API_KEY", None)
 
     def reply(self, body, **headers):
         r = mock.MagicMock()
@@ -103,10 +129,19 @@ class Api(unittest.TestCase):
         (self.root / ".env").write_text('GENRANK_API_KEY="grk_c"\n')
         self.assertEqual(gr.key(), "grk_c")
 
+    def test_key_from_the_environment_comes_first(self):
+        gr.os.environ["GENRANK_API_KEY"] = "grk_env\n"
+        self.assertEqual(gr.key(), "grk_env")
+
     def test_second_read_uses_saved_answer(self):
         with mock.patch.object(gr.urllib.request, "urlopen", return_value=self.reply({"n": 1})) as call:
             self.assertEqual(gr.get("/runs"), gr.get("/runs"))
         self.assertEqual(call.call_count, 1)
+
+    def test_fresh_read_asks_again(self):
+        with mock.patch.object(gr.urllib.request, "urlopen", side_effect=[self.reply({"n": 1}), self.reply({"n": 2})]):
+            gr.get("/runs")
+            self.assertEqual(gr.get("/runs", fresh=True), {"n": 2})
 
     def test_stale_answer_is_not_saved(self):
         with mock.patch.object(gr.urllib.request, "urlopen", return_value=self.reply({"n": 1}, **{"X-GenRank-Stale": "t"})):
