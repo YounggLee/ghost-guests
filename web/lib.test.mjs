@@ -31,6 +31,8 @@ assert.deepEqual(sorted.map((x) => x.f.total), [8_000_000, 9_000_000, null]);
 // 유령 하객 수는 문서의 보증 인원 범위로 세고, 적은 순으로 놓는다
 const range = (name, from, to, named = 1) => ({ name, from, to, ai: { named } });
 assert.deepEqual([empties(range("", 150, 250), 100), empties(range("", 150, 250), 200), empties(range("", 150, 250), 300)], [[50, 150], [0, 50], [0, 0]]);
+// 보증 인원 200~250명인 홀: 하객 수에 따라 [반드시 생기는 수, 가장 많을 때의 수]
+assert.deepEqual([100, 200, 230, 250].map((n) => empties(range("", 200, 250), n)), [[100, 150], [0, 50], [0, 20], [0, 0]]);
 assert.deepEqual(byEmpty([range("늘 생김", 200, 300), range("넓음", 50, 300), range("좁음", 50, 150), range("많이 나옴", 50, 150, 9), range("없음", 50, 100)], 100).map((v) => v.name), ["없음", "많이 나옴", "좁음", "넓음", "늘 생김"]);
 
 // 중앙값: 짝수 개면 가운데 두 값의 평균, 없으면 null

@@ -172,7 +172,8 @@ def site(data, base="/"):
             ai = v["ai"]
             main = fill(tpl["_hall"], {
                 **shared(data, "../"), "tag": esc(v["name"]), "example": "", "name": esc(v["name"]), "span": span(v), "offers": table, "data": blob({"venues": [v]}),
-                "pick_h": "홀과 조건 고르기" if len(offers) + unpriced(v) > 1 else "문서에 적힌 조건", "pick_one": "" if len(offers) + unpriced(v) > 1 else " pick--one",
+                # 제목의 "고르기"는 스크립트가 있을 때만 보인다. 없으면 고를 수 없다
+                "pick_h": '홀과 조건<span class="js-only"> 고르기</span>' if len(offers) + unpriced(v) > 1 else "문서에 적힌 조건", "pick_one": "" if len(offers) + unpriced(v) > 1 else " pick--one",
                 "pick_why": "<p>같은 홀이라도 시기나 계약 조건에 따라 보증 인원과 식대가 다릅니다.</p>" if same_hall else "",
                 "disclosed": esc(v["disclosed"]), "post": esc(v["post"]), "region": name, "region_href": region_href, "count": len(halls),
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
@@ -201,7 +202,8 @@ if __name__ == "__main__":
     for path, text in pages.items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text)
-    missing = uncovered({**pages, **{p.name: p.read_text() for p in (ROOT / "web").glob("*.js")}}, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
+    # 스크립트의 주석은 화면에 나오지 않으니 세지 않는다(web/fonts/subset.py도 같은 식으로 뺀다)
+    missing = uncovered({**pages, **{p.name: re.sub(r"(^|\s)//.*", "", p.read_text(), flags=re.M) for p in (ROOT / "web").glob("*.js")}}, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
     if missing:
         print(f"글꼴에 없는 글자 {len(missing)}개: {''.join(missing)}\n  기기 글꼴로 보인다. README의 '글꼴'대로 다시 만들면 된다")
     print(f"dist/ 완성: 웨딩홀 {len(data['venues'])}곳, 페이지 {len(pages)}개")
