@@ -28,41 +28,48 @@ class Site(unittest.TestCase):
         self.assertEqual(sorted(pages), ["404.html", "hall/11.html", "hall/12.html", "hall/13.html", "index.html", "region/대전.html", "region/서울-강남외.html"])
 
     def test_main_page_counts_come_from_the_data(self):
-        main = build.site(self.data())["index.html"]
-        self.assertIn('3곳 중 <b id="pay-n">2</b>곳은', main)  # 보증 인원이 100명을 넘는 홀
+        pages = build.site(self.data())
+        main = pages["index.html"]
         self.assertIn("보증 인원 200명인 홀", main)  # 가장 흔한 보증 인원
+        self.assertIn("보증 인원 50명인 홀", pages["region/서울-강남외.html"])  # 지역 화면의 그림은 그 지역에서 가장 흔한 값으로 그린다
+        self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         self.assertIn("보증 인원 200명부터 · 2026-09-29 공개", main)  # 홀별 값에는 늘 공개일이 붙는다
         self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
         self.assertIn('href="region/서울-강남외.html"', main)
 
-    def test_map_links_only_regions_that_have_halls(self):
-        main = build.site(self.data())["index.html"]
-        self.assertIn('<a href="region/대전.html" data-step="1">', main)
-        self.assertIn('>제주</span>', main)
-        self.assertEqual(main.count('class="under"'), 3)  # 경기, 충청, 경상은 안쪽 도시를 덮지 않게 뒤에 둔다
+    def test_region_links_only_regions_that_have_halls(self):
+        pages = build.site(self.data())
+        main = pages["index.html"]
+        self.assertIn('<a href="region/대전.html" data-name="대전" data-region="대전">', main)
+        self.assertIn('<a href="../region/대전.html" data-name="대전" data-region="대전" aria-current="page">', pages["region/대전.html"])  # 지금 보는 지역을 알린다
         self.assertNotIn("region/제주도.html", main)
         self.assertIn("<title>서울 강남 외 웨딩홀 1곳", build.site(self.data())["region/서울-강남외.html"])  # 보이는 이름만 바꾸고 주소는 그대로 둔다
         self.assertIn('data-region="서울 강남 외 서울(강남외)"', main)  # 두 이름 모두로 찾는다
         data = self.data()
-        data["venues"][0]["region"] = "평양"  # 지도에 없는 지역이 조용히 빠지지 않게 멈춘다
+        data["venues"][0]["region"] = "평양"  # 이름을 정하지 않은 지역이 조용히 빠지지 않게 멈춘다
         with self.assertRaisesRegex(ValueError, "평양"):
             build.site(data)
 
     def test_pages_read_without_script_and_link_relatively(self):
         pages = build.site(self.data())
         hall, region = pages["hall/11.html"], pages["region/대전.html"]
-        for text in ("가 &amp; 나 홀", "<td>200명</td><td>78,000원</td>", "2026-09-29", "출처: 한국소비자원 참가격", "boardSeq=11&amp;a=1",
+        for text in ("가 &amp; 나 홀", "<span>200명</span><span>78,000원</span>", "2026-09-29", "출처: 한국소비자원 참가격", "boardSeq=11&amp;a=1",
                      "실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다", "출처: GenRank.com", "https://www.genrank.com/ko-kr/q/wedding--daejeon", "답변 <span id=\"answers\">24</span>개 중"):
             self.assertIn(text, hall)
         self.assertIn("<title>가 &amp; 나 홀 보증 인원과 유령 하객 밥값 | 유령 하객</title>", hall)
         self.assertIn('href="../hall/12.html"', region)
         self.assertIn("각 조건의 식대는 문서에서 확인하지 못했습니다", pages["hall/12.html"])
-        self.assertIn("문서에 적힌 보증 인원은 200~300명입니다", hall)  # 표에 없는 300명이 어디서 왔는지 알린다
-        self.assertIn('id="count" hidden', pages["region/서울-강남외.html"])  # 0곳이면 "0곳은 ~ 생깁니다"라고 쓰지 않는다
-        self.assertNotIn('id="count-none" hidden', pages["region/서울-강남외.html"])
+        self.assertIn('식대 미확인</b><span>최대 300명</span>', hall)  # 식대를 모르는 300명 조건이 있어 범위로 나온다는 것을 알린다
         for page in (hall, region):  # 하위 폴더에 올려도 깨지지 않게 사이트 안 링크는 모두 상대 경로다
             self.assertNotRegex(page, r'(href|src)="/')
+
+    def test_conditions_are_grouped_by_shared_words_without_rewriting(self):
+        offers = [{"room": r} for r in ("가홀 (기본 150명 조건)", "가홀 (기본 300명 조건)", "나홀")]
+        self.assertEqual(build.grouped(offers), [("가홀", [(0, "(기본 150명 조건)"), (1, "(기본 300명 조건)")]), ("", [(2, "나홀")])])
+        self.assertEqual(build.grouped([{"room": "봄"}, {"room": "봄 성수기"}]), [("", [(0, "봄"), (1, "봄 성수기")])])  # 이름이 통째로 겹치면 나누지 않는다
+        self.assertEqual(build.grouped([{"room": "봄 1월 비수기"}, {"room": "봄 1월 성수기"}]), [("봄 1월", [(0, "비수기"), (1, "성수기")])])
+        self.assertNotIn("2026-09-29 공개", build.site(self.data())["region/대전.html"].split('id="list"')[1].split("</ul>")[0])  # 목록에는 공개일을 적지 않는다
 
     def test_missing_page_uses_the_deploy_folder(self):
         self.assertIn('href="/ghost-guests/index.html"', build.site(self.data(), "/ghost-guests/")["404.html"])

@@ -20,22 +20,21 @@
 <link rel="preload" href="{{root}}fonts/ghost-guests-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{root}}fonts/ghost-guests-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{root}}style.css">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js"); addEventListener("load", () => window.ready || document.documentElement.classList.remove("js"))</script>
 </head>
 <body>
-<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="i-guest" viewBox="0 0 28 40"><path fill="#2c5877" d="M4.5 38V24.5c0-4 3-6.3 6.6-7h5.8c3.6.7 6.6 3 6.6 7V38z"/><path fill="#fff" d="m10.8 17.4 3.2 2.4 3.2-2.4v-1.8h-6.4z"/><ellipse cx="14" cy="10" rx="5.6" ry="6.4" fill="#33241d"/></symbol><symbol id="i-ghost" viewBox="0 0 28 40"><path fill="#fff" stroke="#a8341a" stroke-width="1.8" stroke-linejoin="round" d="M4.6 37V17C4.6 8.6 8.6 4 14 4s9.4 4.6 9.4 13v20l-3.1-3-3.1 3-3.2-3-3.2 3-3.1-3z"/><ellipse cx="10.9" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><ellipse cx="17.1" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><path d="M12 21.4q2 1.9 4 0" fill="none" stroke="#1d2530" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="i-maybe" viewBox="0 0 28 40"><path fill="none" stroke="#5a6270" stroke-width="1.6" stroke-dasharray="2.6 2.4" stroke-linejoin="round" d="M4.6 37V17C4.6 8.6 8.6 4 14 4s9.4 4.6 9.4 13v20l-3.1-3-3.1 3-3.2-3-3.2 3-3.1-3z"/><ellipse cx="10.9" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><ellipse cx="17.1" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><path d="M12 21.4q2 1.9 4 0" fill="none" stroke="#1d2530" stroke-width="1.3" stroke-linecap="round"/></symbol></svg>
+<svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="i-guest" viewBox="0 0 28 40"><path fill="#2c5877" d="M4.5 38V24.5c0-4 3-6.3 6.6-7h5.8c3.6.7 6.6 3 6.6 7V38z"/><path fill="#fff" d="m10.8 17.4 3.2 2.4 3.2-2.4v-1.8h-6.4z"/><ellipse cx="14" cy="10" rx="5.6" ry="6.4" fill="#33241d"/></symbol><symbol id="i-ghost" viewBox="0 0 28 40"><path fill="#fff" stroke="#a8341a" stroke-width="1.8" stroke-linejoin="round" d="M4.6 37V17C4.6 8.6 8.6 4 14 4s9.4 4.6 9.4 13v20l-3.1-3-3.1 3-3.2-3-3.2 3-3.1-3z"/><ellipse cx="10.9" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><ellipse cx="17.1" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><path d="M12 21.4q2 1.9 4 0" fill="none" stroke="#1d2530" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="i-maybe" viewBox="0 0 28 40"><path fill="none" stroke="#5a6270" stroke-width="1.6" stroke-dasharray="2.6 2.4" stroke-linejoin="round" d="M4.6 37V17C4.6 8.6 8.6 4 14 4s9.4 4.6 9.4 13v20l-3.1-3-3.1 3-3.2-3-3.2 3-3.1-3z"/><ellipse cx="10.9" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><ellipse cx="17.1" cy="16" rx="1.5" ry="2.3" fill="#1d2530"/><path d="M12 21.4q2 1.9 4 0" fill="none" stroke="#1d2530" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></symbol><symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m0 0L8 7m4-4 4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></symbol><symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></symbol><symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 5.9 5.9l1.5-2L21 14.4v3A2.6 2.6 0 0 1 18.2 20 15.6 15.6 0 0 1 4 5.8 2.6 2.6 0 0 1 6.6 3z"/></symbol><symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2z"/></symbol></svg>
 <!-- type: software
-     deal: nav nav-centre, close close-word, footer footer-columns, rhythm space, buttons tonal, palette linen-harbour, type geist (한글은 Pretendard에서 쓰는 글자만 담은 글꼴)
-     첫 화면은 글과 예식장 그림을 나란히 둔다. 움직이는 것은 예식장 그림 하나이고, 멈춤 단추가 있다 -->
+     deal: buttons tonal, palette linen-harbour, type geist (한글은 Pretendard에서 쓰는 글자만 담은 글꼴)
+     예식장 그림 옆 한 칸에 하객 수와 결과를 둔다. 움직이는 것은 예식장 그림 하나이고, 멈춤 단추가 있다 -->
 <header class="nav">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">본문으로 가기</a>
     <a class="nav__logo" href="{{root}}index.html"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path fill="#a8341a" d="M3.5 22V11C3.5 5.4 7 2 12 2s8.5 3.4 8.5 9v11l-2.85-2.5L14.8 22 12 19.5 9.2 22l-2.85-2.5z"/><ellipse cx="9" cy="10.5" rx="1.5" ry="2.1" fill="#fff"/><ellipse cx="15" cy="10.5" rx="1.5" ry="2.1" fill="#fff"/></svg>유령 하객</a>
     <nav class="nav__links" aria-label="주요 메뉴">
-      <a href="#regions">지역</a>
+      <a href="{{root}}index.html#search">예식장 찾기</a>
       <a href="#sources">출처</a>
     </nav>
-    <a class="nav__find" href="{{root}}index.html#search">예식장 찾기</a>
   </div>
 </header>
 <main id="top">
@@ -43,21 +42,16 @@
 </main>
 <footer class="closing">
   <div class="wrap">
-    <section id="regions" aria-labelledby="regions-h">
-      <h2 id="regions-h">지역에서 고르기</h2>
-      <p>한국소비자원 권역으로 묶었습니다.</p>
-      <ul class="regions">{{regions}}</ul>
-      {{names}}
-    </section>
-    <div class="closing__legal">
     <section id="sources" class="sources" aria-labelledby="sources-h">
-      <h3 id="sources-h">출처와 계산 기준</h3>
-      <p><strong>실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.</strong> 금액은 각 문서의 공개일 기준이며 계절, 시간, 계약 조건에 따라 달라질 수 있습니다. 유령 하객 밥값이 가장 적게 나오는 조건으로 계산했고 대관료는 넣지 않았습니다. 홀의 수용 인원은 확인하지 않았습니다.</p>
+      <h2 id="sources-h">출처와 계산 기준</h2>
+      <p><strong>실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.</strong></p>
       <p>출처: <a href="{{board}}">한국소비자원 참가격 중요정보 공개(예식장)</a>. 공개일은 홀마다 적었습니다.</p>
-      <p>출처: <a href="https://www.genrank.com">GenRank.com</a>, {{weeks}} 측정. 횟수는 AI 서비스 6곳의 답변에 이름이 나온 수이며 품질이나 판매 순위가 아닙니다.</p>
+      <p>출처: <a href="https://www.genrank.com">GenRank.com</a>, {{weeks}} 측정.</p>
+      <details>
+        <summary>계산 기준 보기</summary>
+        <p>금액은 각 문서의 공개일 기준이며 계절, 시간, 계약 조건에 따라 달라질 수 있습니다. 조건을 고르지 않으면 식대를 확인한 조건 가운데 유령 하객 밥값이 가장 적게 나오는 조건으로, 고르면 그 조건으로 계산합니다. 대관료는 넣지 않았습니다. 홀의 수용 인원은 확인하지 않았습니다. 횟수는 AI 서비스 6곳의 답변에 이름이 나온 수이며 품질이나 판매 순위가 아닙니다.</p>
+      </details>
     </section>
-    <p class="closing__name" aria-hidden="true">유령 하객</p>
-    </div>
   </div>
 </footer>
 <script type="module" src="{{root}}app.js"></script>

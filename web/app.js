@@ -1,18 +1,20 @@
-import { byFit, fit, won } from "./calc.js";
-import { byTotal, guestsFrom, median, search } from "./lib.js";
+import { fit, pick, won } from "./calc.js";
+import { byEmpty, byTotal, empties, guestsFrom, median, search } from "./lib.js";
 
 const $ = (id) => document.getElementById(id);
 const all = (css) => [...document.querySelectorAll(css)];
 const { venues } = $("data") ? JSON.parse($("data").textContent) : { venues: [] };
 const terms = $("terms") ? JSON.parse($("terms").textContent) : []; // 첫 화면의 중앙값을 세는 홀별 조건
 const url = new URL(location.href);
-const wide = matchMedia("(min-width: 1024px)");
 
 let n = guestsFrom(url.searchParams.get("guests"));
 let order = url.searchParams.get("sort") === "total" ? "total" : "fit";
-let picked = venues.length ? venues.reduce((a, b) => (b.ai.named > a.ai.named ? b : a)) : null;
-// 첫 화면의 이름 목록. 검색도, "몇 곳 중 몇 곳"도 여기서 센다
-const halls = all("#all li").map((li) => ({ li, name: li.querySelector("a").firstChild.textContent, region: li.dataset.region, place: li.dataset.place, from: Number(li.dataset.from) }));
+const picked = $("list") ? null : venues[0]; // 예식장 화면에서만 홀 하나를 본다. 첫 화면과 지역 화면의 그림은 가장 흔한 보증 인원으로 그린다
+// 예식장 화면에서 고른 홀과 조건의 번호. 고르지 않았으면 금액이 가장 적게 나오는 조건으로 계산한다
+// shortcut: 조건을 순서 번호로 가리킨다. 자료에서 조건 순서가 바뀌면 전에 공유한 주소가 다른 조건을 보인다. 그때는 이름으로 가리키게 바꾼다
+let chosen = all("[name=offer]").some((input) => input.value === url.searchParams.get("offer")) ? Number(url.searchParams.get("offer")) : null;
+// 첫 화면의 이름 목록과 지역 단추. 검색은 여기서 찾는다
+const halls = all("#all li").map((li) => ({ li, name: li.querySelector("a").firstChild.textContent, region: li.dataset.region, place: li.dataset.place }));
 const regions = all(".regions a").map((a) => ({ li: a.parentNode, name: a.dataset.name, region: a.dataset.region, place: "" }));
 
 const withGuests = (href) => {
@@ -28,88 +30,91 @@ if ($("seats")) import("./hall.js").then(({ openHall }) => {
   render();
 }).catch(() => {
   seatGuests = () => {};
-  $("seats").parentNode.hidden = true;
+  $("seats").closest("figure").hidden = true;
 });
 
-const headline = {
-  fits: (v) => ["유령 하객 없음", `문서에 적힌 보증 인원은 가장 많아도 ${v.to}명이라 하객 수를 넘지 않습니다. 홀의 수용 인원은 확인하지 않았습니다.`],
-  depends: (v, f) => [`유령 하객 0~${f.empty}명`, `보증 인원이 조건에 따라 ${v.from}명에서 ${v.to}명까지입니다. 보증 인원이 하객 수보다 많은 조건으로 계약하면 모자란 인원만큼 유령 하객 밥값을 내야 합니다.`],
-  pays: (v, f) => [`최소 ${won(f.cost)}`, `보증 인원 ${f.guarantee}명에서 하객 ${n}명을 뺀 유령 하객 ${f.empty}명의 밥값입니다. 1인 식대는 ${f.meal.toLocaleString("ko-KR")}원${f.room ? ` (${f.room})` : ""}입니다.`],
-  unknown: (v, f) => [`유령 하객 최소 ${f.empty}명`, `보증 인원이 ${v.from}명부터라 적어도 ${f.empty}명이 모자랍니다.`],
-};
-const lower = (_, n) => `하객이 ${n}명 정도인데요, 보증 인원을 ${n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?`;
+const span = (v) => (v.from === v.to ? `${v.from}명` : `${v.from}~${v.to}명`);
+const lower = (n) => `하객이 ${n}명 정도인데요, 보증 인원을 ${n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?`;
 const ask = {
-  fits: (_, n) => `하객이 ${n}명 정도인데요, 저희가 원하는 날짜에는 보증 인원이 몇 명인가요?`,
-  depends: (_, n) => `하객이 ${n}명 정도인데요, 보증 인원 ${n}명 이하로 예약할 수 있는 홀이나 시간대가 있나요?`,
+  fits: (n) => `하객이 ${n}명 정도인데요, 저희가 원하는 날짜에는 보증 인원이 몇 명인가요?`,
+  depends: (n) => `하객이 ${n}명 정도인데요, 보증 인원 ${n}명 이하로 예약할 수 있는 홀이나 시간대가 있나요?`,
   pays: lower,
   unknown: lower,
+  upto: lower,
 };
-const short = { fits: () => "유령 하객 없음", depends: (f) => `유령 하객 0~${f.empty}명`, pays: (f) => `최소 ${won(f.cost)}`, unknown: (f) => `유령 하객 최소 ${f.empty}명` };
-const seats = { fits: () => "유령 하객 없음", depends: (f) => `유령 하객 0~${f.empty}명`, pays: (f) => `유령 하객 ${f.empty}명`, unknown: (f) => `유령 하객 최소 ${f.empty}명` };
+// upto는 식대를 모르는 조건을 골랐을 때다. 문서에 적힌 가장 높은 보증 인원으로 세어 "최대"라고 적는다
+const short = { fits: () => "유령 하객 없음", depends: (f) => `유령 하객 0~${f.empty}명`, pays: (f) => `최소 ${won(f.cost)}`, unknown: (f) => `유령 하객 최소 ${f.empty}명`, upto: (f) => `유령 하객 최대 ${f.empty}명` };
+const seats = { ...short, pays: (f) => `유령 하객 ${f.empty}명` };
+// 막대 전체가 나타내는 보증 인원. 금액을 계산했으면 그 조건의 값이다
+const whole = { fits: span, depends: span, pays: (v, f) => `${f.guarantee}명${f.room ? ` (${f.room})` : ""}`, unknown: (v) => `${v.from}명부터`, upto: (v) => `최대 ${v.to}명` };
 
-// 첫 화면: 그림은 자료에서 가장 흔한 보증 인원으로 그리고, 금액은 유령 하객이 생기는 홀들의 중앙값을 적는다
+// 만 원 아래까지 적는다. 고른 조건 하나의 값은 "최소"가 아니라서 버리지 않는다
+const sum = (x) => (x % 10000 ? `${won(x).slice(0, -2)} ${(x % 10000).toLocaleString("ko-KR")}원` : won(x));
+
+// 막대의 길이를 온 하객과 유령 하객 수에 맞춘다. 막대 전체가 보증 인원이다
+function bar(el, f) {
+  el.dataset.kind = f.kind;
+  el.children[0].style.flexGrow = n;
+  el.children[1].style.flexGrow = f.kind === "fits" ? 0 : f.empty;
+}
+
+// 홀을 고르기 전: 그림은 자료에서 가장 흔한 보증 인원으로 그리고, 첫 화면의 금액은 유령 하객이 생기는 홀들의 중앙값을 적는다
 function renderExample() {
-  const guarantee = Number($("seats").closest("figure").dataset.guarantee), empty = Math.max(0, guarantee - n);
-  seatGuests(n, empty, empty ? "pays" : "fits");
+  const guarantee = Number($("seats").closest("figure").dataset.guarantee), empty = Math.max(0, guarantee - n), f = { kind: empty ? "pays" : "fits", empty };
+  seatGuests(n, empty, f.kind);
   $("seats").setAttribute("aria-label", `보증 인원 ${guarantee}명인 홀에 하객 ${n}명, 유령 하객 ${empty}명`);
+  for (const el of all(".gh")) el.textContent = `유령 하객 ${empty}명`;
+  if (!$("loss")) return; // 지역 화면에는 그림만 있다
   $("empty-n").textContent = empty;
+  bar($("bar"), f);
   const costs = terms.map((v) => fit(v, n)).filter((f) => f.kind === "pays").map((f) => f.cost), middle = median(costs);
-  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `식대를 확인한 ${costs.length}곳의 유령 하객 밥값 중앙값` : "유령 하객 밥값";
+  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `모든 조건에서 유령 하객이 생기고 식대를 확인한 ${costs.length}곳의 밥값 중앙값` : "유령 하객 밥값";
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
 }
 
 function renderHall() {
-  const f = fit(picked, n);
-  const [amount, why] = headline[f.kind](picked, f);
-  seatGuests(n, f.empty, f.kind);
-  $("seats").setAttribute("aria-label", `하객 ${n}명, ${f.kind === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
-  $("empties").textContent = seats[f.kind](f);
-  if ($("venue")) $("venue").textContent = picked.name;
-  $("amount").textContent = amount;
-  $("amount").className = f.kind;
-  $("why").textContent = `${why} ${f.total ? `온 하객까지 합한 식대는 식대를 확인한 조건 가운데 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
-  $("post").href = picked.post;
-  $("disclosed").textContent = picked.disclosed;
-  $("answers").textContent = picked.ai.answers;
-  $("named").textContent = picked.ai.named;
-  $("question").href = `https://www.genrank.com/ko-kr/q/${picked.ai.slug}`;
-  $("asked").textContent = picked.ai.question;
-  $("ask").textContent = ask[f.kind](picked, n);
+  const offer = picked.offers[chosen], rest = chosen === picked.offers.length, v = pick(picked, chosen), f = fit(v, n);
+  const kind = rest && f.kind === "unknown" ? "upto" : f.kind, look = kind === "upto" ? "depends" : kind; // look: 그림과 막대, 글자색에 쓰는 모양
+  seatGuests(n, f.empty, look);
+  $("seats").setAttribute("aria-label", `하객 ${n}명, ${look === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
+  for (const el of all(".gh")) el.textContent = seats[kind](f);
+  $("amount").textContent = short[kind](f);
+  $("amount").className = kind === "upto" ? "unknown" : look;
+  $("why").textContent = kind === "pays" ? `유령 하객 ${f.empty}명에 1인 식대 ${f.meal.toLocaleString("ko-KR")}원씩` : "";
+  bar($("bar"), { ...f, kind: look });
+  $("guar").textContent = whole[kind](v, f);
+  // 고르지 않았으면 식대를 확인한 조건들 가운데 가장 적은 값이고, 골랐으면 그 조건의 값이다
+  $("total").textContent = !f.total ? "문서에서 확인하지 못했습니다" : offer ? sum(f.total) : `확인한 식대 중 최소 ${won(f.total)}`;
+  $("cap").hidden = kind !== "fits";
+  $("ask").textContent = ask[kind](n);
   $("copied").textContent = "";
-  if ($("open")) $("open").href = withGuests(picked.href);
-  // 예식장 화면의 조건 표: 조건마다 유령 하객 수를 적고, 금액 계산에 쓴 조건을 표시한다
-  all("#offers tbody tr").forEach((row, i) => {
-    const offer = picked.offers[i];
-    row.lastElementChild.textContent = `${Math.max(0, offer.guarantee - n)}명`;
-    row.classList.toggle("used", f.kind === "pays" && offer.room === f.room && offer.guarantee === f.guarantee && offer.meal === f.meal);
-  });
+  // 줄마다 그 조건으로 계약했을 때의 값을 적고, 지금 계산에 쓴 조건을 고른 것으로 표시한다
+  for (const input of all("[name=offer]")) {
+    const o = picked.offers[input.value], empty = Math.max(0, (o ? o.guarantee : picked.to) - n), state = input.closest("label").lastElementChild;
+    state.textContent = !empty ? "유령 하객 없음" : o ? `최소 ${won(empty * o.meal)}` : `유령 하객 최대 ${empty}명`;
+    state.className = !empty ? "fits" : o ? "pays" : "unknown";
+    input.checked = chosen == null ? kind === "pays" && o?.room === f.room && o.guarantee === f.guarantee && o.meal === f.meal : Number(input.value) === chosen;
+  }
 }
 
+// 지역 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계
 function renderList() {
   for (const button of all("[data-sort]")) button.setAttribute("aria-pressed", button.dataset.sort === order);
-  $("list").replaceChildren(...(order === "total" ? byTotal : byFit)(venues, n).map(({ v, f }) => {
-    const li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("span"), meta = document.createElement("small"), state = document.createElement("strong");
+  const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : byEmpty(venues, n).map((v) => {
+    const [low, high] = empties(v, n);
+    return [v, `유령 하객 ${low === high ? low : `${low}~${high}`}명`, !high ? "fits" : low ? "pays" : ""];
+  });
+  $("list").replaceChildren(...halls.map(([v, text, color]) => {
+    const li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("span"), state = document.createElement("strong"), line = document.createElement("span"), [low, high] = empties(v, n);
     name.textContent = v.name;
-    const day = document.createElement("span");
-    day.className = "keep";
-    day.textContent = `${v.disclosed} 공개`;
-    meta.append(f.total ? `식대 합계 최소 ${won(f.total)}, ` : "식대 확인 필요, ", day);
-    name.append(meta);
-    state.textContent = short[f.kind](f);
-    state.className = f.kind;
+    state.textContent = text;
+    state.className = color;
+    // 막대 세 칸: 온 하객, 모든 조건에서 생기는 유령 하객, 조건에 따라 더 생기는 유령 하객
+    line.className = "bar bar--3";
+    for (const grow of [n, low, high - low]) line.appendChild(document.createElement("i")).style.flexGrow = grow;
     a.href = withGuests(v.href);
-    if (v === picked) a.setAttribute("aria-current", "true");
-    a.append(name, state);
-    // 누르면 옆(좁은 화면에서는 위)의 그림과 결과가 이 홀로 바뀐다. 새 탭으로 열면 그 홀의 주소로 간다
-    a.onclick = (e) => {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      picked = v;
-      render();
-      if (!wide.matches) $("hall").scrollIntoView({ block: "start" });
-      $("venue").focus({ preventScroll: true });
-    };
+    a.append(name, state, line);
     li.append(a);
     return li;
   }));
@@ -117,13 +122,6 @@ function renderList() {
 
 function render() {
   for (const el of all(".n")) el.textContent = n;
-  const lowest = venues.length ? venues.map((v) => v.from) : halls.map((h) => h.from);
-  if ($("pay-n")) {
-    const pays = lowest.filter((from) => from > n).length;
-    $("pay-n").textContent = pays;
-    $("count").hidden = !pays;
-    $("count-none").hidden = pays > 0;
-  }
   if (picked) renderHall();
   else if ($("seats")) renderExample();
   if ($("list")) renderList();
@@ -133,8 +131,10 @@ function render() {
 let later;
 function setGuests(value, typing) {
   n = value;
-  if ($("range")) $("range").value = n;
-  if ($("guests") && !typing) $("guests").value = n;
+  $("range").value = n;
+  $("range").style.setProperty("--at", `${((n - 30) / 270) * 100}%`); // 막대에서 채워진 길이
+  if (!typing) $("guests").value = n;
+  for (const button of all("[data-guests]")) button.setAttribute("aria-pressed", Number(button.dataset.guests) === n);
   url.searchParams.set("guests", n);
   clearTimeout(later);
   later = setTimeout(() => history.replaceState(null, "", url), 250);
@@ -146,10 +146,22 @@ if ($("range")) {
   $("range").oninput = () => setGuests(Number($("range").value));
   $("guests").oninput = () => {
     const typed = Number($("guests").value);
-    if (Number.isInteger(typed) && typed >= 30 && typed <= 400) setGuests(typed, true);
+    if (Number.isInteger(typed) && typed >= 30 && typed <= 300) setGuests(typed, true);
   };
   $("guests").onchange = () => setGuests(guestsFrom($("guests").value));
+  for (const button of all("[data-step]")) button.onclick = () => setGuests(guestsFrom(n + Number(button.dataset.step)));
+  for (const button of all("[data-guests]")) button.onclick = () => setGuests(Number(button.dataset.guests));
   setGuests(n);
+}
+
+for (const input of all("[name=offer]")) {
+  // 처음부터 골라져 보이는 줄을 눌러도 그 조건으로 정해지게 누름과 바뀜을 모두 받는다
+  input.onclick = input.onchange = () => {
+    chosen = Number(input.value);
+    url.searchParams.set("offer", chosen);
+    history.replaceState(null, "", url);
+    render();
+  };
 }
 
 for (const button of all("[data-sort]")) {
@@ -173,9 +185,9 @@ if ($("copy")) {
     }
   };
   // 휴대폰에서는 공유 창을 열고, 없으면 주소를 복사한다
-  if (navigator.share) $("share").textContent = "결과 공유";
+  if (navigator.share) $("share").lastElementChild.textContent = "결과 공유";
   $("share").onclick = async () => {
-    const link = withGuests(picked.href); // 지역 화면에서도 지금 보이는 홀의 주소를 보낸다
+    const link = url.href; // 하객 수와 고른 조건이 담긴 지금 주소
     try {
       if (navigator.share) await navigator.share({ title: `${picked.name} | 유령 하객`, url: link });
       else {
@@ -190,7 +202,6 @@ if ($("copy")) {
 
 if ($("q")) {
   const q = $("q");
-  $("found").parentNode.onmousedown = (e) => e.preventDefault(); // 누르는 순간 초점이 빠져 상자가 닫히면 Safari에서 링크가 눌리지 않는다
   q.oninput = () => {
     const word = q.value.trim(), areas = search(regions, word), found = [...areas, ...search(halls, word)];
     $("found").parentNode.hidden = !word;
@@ -218,3 +229,9 @@ if ($("q")) {
     $("found").querySelector("a")?.click();
   };
 }
+
+// 지금 보는 지역 단추가 줄 가운데에 오게 한다. 줄만 옆으로 밀고 화면은 움직이지 않는다
+const here = document.querySelector(".regions--row [aria-current]");
+if (here) here.closest("ul").scrollLeft = here.offsetLeft - here.closest("ul").offsetLeft - (here.closest("ul").clientWidth - here.offsetWidth) / 2;
+
+window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다

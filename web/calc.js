@@ -12,11 +12,11 @@ export function fit(venue, n) {
   return { kind: "pays", ...costs.reduce((a, b) => (b.cost < a.cost ? b : a)), total: mealTotal(venue, n) };
 }
 
-const ORDER = ["fits", "depends", "pays", "unknown"];
-export function byFit(venues, n) {
-  return venues
-    .map((v) => ({ v, f: fit(v, n) }))
-    .sort((a, b) => ORDER.indexOf(a.f.kind) - ORDER.indexOf(b.f.kind) || (a.f.cost ?? 0) - (b.f.cost ?? 0) || b.v.ai.named - a.v.ai.named);
+// 예식장 화면에서 고른 줄만 있는 홀로 바꾼다. 번호가 조건 수와 같으면 식대를 모르는 조건(문서의 가장 높은 보증 인원)이고, 고르지 않았으면 그대로다
+export function pick(venue, chosen) {
+  const offer = venue.offers[chosen];
+  if (offer) return { from: offer.guarantee, to: offer.guarantee, offers: [offer] };
+  return chosen === venue.offers.length ? { from: venue.to, to: venue.to, offers: [] } : venue;
 }
 
 // "최소"라고 적는 금액이라 올리지 않고 버린다
