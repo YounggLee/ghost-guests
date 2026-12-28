@@ -129,16 +129,16 @@ input[type="search"]:focus-visible { outline-offset: 0; border-color: var(--acti
 .map a[data-step="2"] { --fill: color-mix(in oklab, var(--guest) 36%, var(--bg)); }
 .map a[data-step="3"] { --fill: color-mix(in oklab, var(--guest) 88%, var(--bg)); --text: #fff; }
 .map a[data-step="4"] { --fill: color-mix(in oklab, var(--guest) 55%, var(--ink)); --text: #fff; }
-.map .under { z-index: 0; }
+.map a:is(:hover, :focus-visible) { z-index: 2; }
+.map .under.under { z-index: 0; } /* 경기 안의 서울처럼 다른 도시를 품은 곳은 앞으로 나오면 안 된다. 안쪽 도시를 덮어 누를 수 없게 된다 */
 .map svg { display: block; width: 100%; height: 100%; }
 .map path { fill: var(--fill); stroke: var(--bg); stroke-width: 3; stroke-linejoin: round; transition: fill 120ms var(--ease); }
 .map a[href] :is(path, span) { pointer-events: auto; cursor: pointer; }
 .map a span { position: absolute; transform: translate(-50%, -50%); font-size: 14px; font-weight: 500; line-height: 1.2; text-align: center; white-space: nowrap; }
-.map small { display: block; font-size: 13px; font-weight: 400; font-variant-numeric: tabular-nums; }
-.map a:focus-visible { --fill: var(--bg); --text: var(--ink); z-index: 2; outline: 0; }
+.map a:focus-visible { --fill: var(--bg); --text: var(--ink); outline: 0; }
 .map a:focus-visible path { stroke: var(--action); }
 @media (hover: hover) and (pointer: fine) {
-  .map a[href]:hover { --fill: var(--bg); --text: var(--ink); z-index: 2; }
+  .map a[href]:hover { --fill: var(--bg); --text: var(--ink); }
   .map a[href]:hover path { stroke: var(--action); }
 }
 
@@ -207,7 +207,6 @@ tr.used th::after { content: "계산에 쓴 조건"; display: block; font-size: 
 .regions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--s-4); margin-top: var(--s-3); }
 .regions li { border-bottom: 1px solid var(--line); }
 .regions a { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 52px; font-weight: 500; text-decoration: none; }
-.regions small { min-width: 2.75em; font-weight: 400; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
 .all { margin-top: var(--s-4); }
 .all summary { display: flex; align-items: center; min-height: 48px; font-weight: 500; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 .names { margin-top: var(--s-2); columns: 16em; column-gap: var(--s-6); }

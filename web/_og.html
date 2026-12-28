@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<!-- 공유 그림(og.jpg)의 원본. web/을 서버로 열고 1200x630, 움직임 줄이기를 켠 상태로 찍는다 -->
+<meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { width: 1200px; height: 630px; overflow: hidden; display: grid; grid-template-columns: 540px 1fr; }
+  div { padding: 0 0 0 72px; align-self: center; }
+  svg { width: 76px; height: 76px; margin-left: -8px; }
+  h1 { margin-top: 14px; font-size: 92px; line-height: 1.1; }
+  p { margin-top: 26px; font-size: 34px; line-height: 1.45; }
+  canvas { width: 660px; height: 630px; }
+</style>
+<div>
+  <svg viewBox="0 0 24 24"><path fill="#a8341a" d="M3.5 22V11C3.5 5.4 7 2 12 2s8.5 3.4 8.5 9v11l-2.85-2.5L14.8 22 12 19.5 9.2 22l-2.85-2.5z"/><ellipse cx="9" cy="10.5" rx="1.5" ry="2.1" fill="#fff"/><ellipse cx="15" cy="10.5" rx="1.5" ry="2.1" fill="#fff"/></svg>
+  <h1>유령 하객</h1>
+  <p>오지 않았는데<br>밥값은 내야 하는 하객,<br><b>우리 결혼식엔 몇 명일까요?</b></p>
+</div>
+<canvas id="c"></canvas>
+<script type="module">
+  import { openHall } from "./hall.js";
+  openHall(document.getElementById("c"))(50, 60, "pays");
+</script>
+</html>

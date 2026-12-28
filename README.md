@@ -57,6 +57,7 @@ GitHub Actions(`.github/workflows/site.yml`)가 월요일 아침마다 `update.p
 - `update.py`: 새 주 답변의 횟수를 자료에 더한다. `gr.py`: GenRank API를 읽는다
 - `web/calc.js`: 홀 하나가 하객 수에 맞는지 정하는 계산. `web/lib.js`: 검색, 정렬, 주소의 하객 수. `web/app.js`: 화면
 - `web/hall.js`: 예식장 그림. 그림 파일이나 라이브러리 없이 canvas로 그린다. 하객과 유령 하객 수는 계산 결과와 같고, 지폐 수는 금액과 관계없는 움직임이다. 기기에서 움직임 줄이기를 켰으면 멈춘 그림을 보여 준다
+- `web/og.jpg`: 링크를 공유할 때 보이는 그림. 원본은 `web/_og.html`이다
 - 테스트: `test.py`(빌드, 갱신, API), `web/calc.test.mjs`, `web/lib.test.mjs`
 
 ## 글꼴
