@@ -167,7 +167,7 @@ const WARM = glow("#ffd9a0"), COLD = glow("#8fc4ff");
 
 export function openHall(canvas, button) {
   const ctx = canvas.getContext("2d"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  let W = 0, H = 0, dpr = 1, goal = { guests: 0, empty: 0, kind: "pays" }, cam, back, seats = [], lamps = [], still, bits = [], last = 0, frameId = 0, seen = true, held = false, opened = false;
+  let W = 0, H = 0, dpr = 1, goal = { guests: 0, empty: 0, kind: "pays", sure: 0 }, cam, back, seats = [], lamps = [], still, bits = [], last = 0, frameId = 0, seen = true, held = false, opened = false;
 
   const at = (x, y, z) => [W / 2 + (cam.f * x) / z, cam.hy + (cam.f * (cam.h - y)) / z];
   const quad = (g, points, fill) => { g.fillStyle = fill; g.beginPath(); points.forEach((p) => g.lineTo(...at(...p))); g.fill(); };
@@ -188,7 +188,8 @@ export function openHall(canvas, button) {
       // 앞줄부터, 한 줄 안에서는 통로 쪽부터 앉는다
       const row = Math.floor(i / (side * 2)), k = i % (side * 2), s = k % 2 ? 1 : -1;
       const x = s * (AISLE + (Math.floor(k / 2) + 0.5) * PITCH), z = NEAR + cam.rows - 1 - row;
-      return { x, z, row, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: old[i]?.on ?? 0, to: old[i]?.to, wait: old[i]?.wait ?? 0, haunt: old[i]?.haunt ?? 0 };
+      // maybe: 조건에 따라 생길 수도 있는 자리. 그 앞의 sure개는 어느 조건이든 생기는 유령 하객이다
+      return { x, z, row, maybe: goal.kind === "depends" && i >= goal.guests + goal.sure, look: (i * 7 + ((i * i) % 11)) % GUESTS.length, ghost: (i * 5 + ((i * i) % 7)) % GHOSTS.length, p: (i * 2.4) % TAU, on: old[i]?.on ?? 0, to: old[i]?.to, wait: old[i]?.wait ?? 0, haunt: old[i]?.haunt ?? 0 };
     });
   }
 
@@ -303,17 +304,17 @@ export function openHall(canvas, button) {
   // 배경과 하객석. 앉고 일어나는 중이 아니면 한 장으로 굳혀 다시 쓴다
   function paintSeats(g) {
     g.drawImage(back, 0, 0, W, H);
-    const chair = goal.kind === "depends" ? MAYBE : EMPTY, perRow = cam.side * 2;
+    const perRow = cam.side * 2;
     for (let row = 0; row < cam.rows; row++) {
       const z = NEAR + cam.rows - 1 - row, q = cam.f / z, line = seats.slice(row * perRow, (row + 1) * perRow);
       for (const one of line) { // 바닥 그림자, 유령 하객 자리에는 푸른 빛
         const [x, y] = at(one.x, 0, z);
         g.fillStyle = "#070a1259"; g.beginPath(); g.ellipse(x, y - q * 0.03, q * 0.29, q * 0.11, 0, 0, TAU); g.fill();
-        if (one.to === 0 && goal.kind !== "depends") { g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34 * (1 - one.on); g.drawImage(COLD, x - q * 0.7, y - q * 1.3, q * 1.4, q * 1.5); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
+        if (one.to === 0 && !one.maybe) { g.globalCompositeOperation = "lighter"; g.globalAlpha = 0.34 * (1 - one.on); g.drawImage(COLD, x - q * 0.7, y - q * 1.3, q * 1.4, q * 1.5); g.globalAlpha = 1; g.globalCompositeOperation = "source-over"; }
       }
       for (const one of line) {
         const t = ease(one.on);
-        if (t < 1) stamp(g, chair, one.x, 0, z);
+        if (t < 1) stamp(g, one.maybe ? MAYBE : EMPTY, one.x, 0, z);
         if (t > 0) stamp(g, GUESTS[one.look], one.x, (1 - t) * 0.35, z, t);
       }
       if (row % 2 === 0) for (const d of [-1, 1]) { // 통로 꽃
@@ -329,12 +330,12 @@ export function openHall(canvas, button) {
 
   // 유령은 빈자리에서 떠올라 저마다 둥실거린다. 조건에 따라 생기는 유령은 더 흐리다
   function drawGhosts() {
-    const strong = goal.kind === "depends" ? 0.5 : 0.94, time = last / 1000;
+    const time = last / 1000;
     for (const one of seats) {
       if (!one.haunt) continue;
       const t = ease(one.haunt), q = cam.f / one.z, [x, y] = at(one.x, 0.1 - (1 - t) * 0.5 + Math.sin(time * 1.7 + one.p) * 0.045, one.z);
       ctx.save();
-      ctx.translate(x, y); ctx.rotate(Math.sin(time * 1.1 + one.p * 2) * 0.05); ctx.globalAlpha = t * strong;
+      ctx.translate(x, y); ctx.rotate(Math.sin(time * 1.1 + one.p * 2) * 0.05); ctx.globalAlpha = t * (one.maybe ? 0.5 : 0.94);
       ctx.drawImage(GHOSTS[one.ghost], (-q * SW) / 2, -q * SH, q * SW, q * SH);
       ctx.restore();
     }
@@ -444,9 +445,9 @@ export function openHall(canvas, button) {
     run();
   };
 
-  return (guests, empty, kind) => {
+  return (guests, empty, kind, sure = 0) => {
     const changed = kind !== goal.kind;
-    goal = { guests, empty, kind };
+    goal = { guests, empty, kind, sure };
     canvas.dataset.kind = kind;
     if (changed) bits = [];
     if (!W) size();

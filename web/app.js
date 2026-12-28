@@ -51,11 +51,12 @@ const whole = { fits: span, depends: span, pays: (v, f) => `${f.guarantee}명${f
 // 만 원 아래까지 적는다. 고른 조건 하나의 값은 "최소"가 아니라서 버리지 않는다
 const sum = (x) => (x % 10000 ? `${won(x).slice(0, -2)} ${(x % 10000).toLocaleString("ko-KR")}원` : won(x));
 
-// 막대의 길이를 온 하객과 유령 하객 수에 맞춘다. 막대 전체가 보증 인원이다
-function bar(el, f) {
+// 막대의 길이를 온 하객과 유령 하객 수에 맞춘다. 막대 전체가 보증 인원이다.
+// 칸이 셋이면 둘째는 어느 조건이든 생기는 유령 하객(sure), 셋째는 조건에 따라 더 생기는 유령 하객이다
+function bar(el, f, sure = 0) {
   el.dataset.kind = f.kind;
-  el.children[0].style.flexGrow = n;
-  el.children[1].style.flexGrow = f.kind === "fits" ? 0 : f.empty;
+  const ghosts = f.kind === "fits" ? [0, 0] : f.kind === "depends" ? [sure, f.empty - sure] : [f.empty, 0];
+  [n, ...ghosts].forEach((grow, i) => { if (el.children[i]) el.children[i].style.flexGrow = grow; });
 }
 
 // 홀을 고르기 전: 그림은 자료에서 가장 흔한 보증 인원으로 그리고, 첫 화면의 금액은 유령 하객이 생기는 홀들의 중앙값을 적는다
@@ -76,13 +77,14 @@ function renderExample() {
 function renderHall() {
   const offer = picked.offers[chosen], rest = chosen === picked.offers.length, v = pick(picked, chosen), f = fit(v, n);
   const kind = rest && f.kind === "unknown" ? "upto" : f.kind, look = kind === "upto" ? "depends" : kind; // look: 그림과 막대, 글자색에 쓰는 모양
-  seatGuests(n, f.empty, look);
+  const sure = kind === "upto" ? Math.max(0, picked.from - n) : 0; // 식대를 모르는 조건을 골라도 가장 낮은 보증 인원만큼은 반드시 생긴다
+  seatGuests(n, f.empty, look, sure);
   $("seats").setAttribute("aria-label", `하객 ${n}명, ${look === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
   for (const el of all(".gh")) el.textContent = seats[kind](f);
   $("amount").textContent = short[kind](f);
   $("amount").className = kind === "upto" ? "unknown" : look;
   $("why").textContent = kind === "pays" ? `유령 하객 ${f.empty}명에 1인 식대 ${f.meal.toLocaleString("ko-KR")}원씩` : "";
-  bar($("bar"), { ...f, kind: look });
+  bar($("bar"), { ...f, kind: look }, sure);
   $("guar").textContent = whole[kind](v, f);
   // 고르지 않았으면 식대를 확인한 조건들 가운데 가장 적은 값이고, 골랐으면 그 조건의 값이다
   $("total").textContent = !f.total ? "문서에서 확인하지 못했습니다" : offer ? sum(f.total) : `확인한 식대 중 최소 ${won(f.total)}`;
@@ -154,7 +156,7 @@ if ($("range")) {
   setGuests(n);
 }
 
-for (const input of all("[name=offer]")) {
+for (const input of all("[name=offer]").length > 1 ? all("[name=offer]") : []) { // 줄이 하나뿐이면 고를 것이 없다
   // 처음부터 골라져 보이는 줄을 눌러도 그 조건으로 정해지게 누름과 바뀜을 모두 받는다
   input.onclick = input.onchange = () => {
     chosen = Number(input.value);
@@ -184,12 +186,13 @@ if ($("copy")) {
       say("복사하지 못했습니다. 문장을 길게 눌러 복사해 주세요.");
     }
   };
-  // 휴대폰에서는 공유 창을 열고, 없으면 주소를 복사한다
-  if (navigator.share) $("share").lastElementChild.textContent = "결과 공유";
+  // 손가락으로 쓰는 기기에서는 공유 창을 열고, 그 밖에서는 주소를 복사한다. PC의 공유 창은 쓰임이 적고 눌러도 화면에 답이 없다
+  const sheet = navigator.share && matchMedia("(pointer: coarse)").matches;
+  if (sheet) $("share").lastElementChild.textContent = "결과 공유";
   $("share").onclick = async () => {
     const link = url.href; // 하객 수와 고른 조건이 담긴 지금 주소
     try {
-      if (navigator.share) await navigator.share({ title: `${picked.name} | 유령 하객`, url: link });
+      if (sheet) await navigator.share({ title: `${picked.name} | 유령 하객`, url: link });
       else {
         await navigator.clipboard.writeText(link);
         say("주소를 복사했습니다.");
