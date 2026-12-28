@@ -249,12 +249,18 @@ for (const tip of all("[popover]")) {
     const button = document.querySelector(`[popovertarget="${tip.id}"]`), from = (button.querySelector(".lab") ?? button).getBoundingClientRect(), middle = from.right - 9;
     const left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, middle - tip.offsetWidth / 2)), above = from.top - tip.offsetHeight - 10 >= 8;
     tip.style.left = `${left}px`;
-    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : from.bottom + 10}px`;
+    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : button.getBoundingClientRect().bottom + 10}px`; // 아래에 놓을 때는 단추 전체의 아래라, 금액을 가리지 않는다
     tip.style.setProperty("--tail", `${middle - left}px`);
     tip.classList.toggle("below", !above);
     tip.classList.add("placed");
   });
 }
-addEventListener("scroll", () => { if (Math.abs(scrollY - tipAt) > 8) document.querySelector(":popover-open")?.hidePopover(); }, { passive: true });
+if ("popover" in HTMLElement.prototype) { // 말풍선 기능이 없는 브라우저에서는 닫을 것도 없다
+  const shut = () => document.querySelector(":popover-open")?.hidePopover();
+  addEventListener("scroll", () => { if (Math.abs(scrollY - tipAt) > 8) shut(); }, { passive: true });
+  addEventListener("resize", shut); // 창 크기가 바뀌거나 기기를 돌리면 자리가 어긋난다
+  // 다른 곳을 누르면 닫는 일은 브라우저가 하지만, iOS 17.0~18.2의 Safari는 닫지 않아(WebKit 버그 267688) 직접 닫는다
+  addEventListener("pointerdown", (e) => { if (!e.target.closest("[popover], [popovertarget]")) shut(); });
+}
 
 window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다
