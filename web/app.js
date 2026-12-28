@@ -13,7 +13,7 @@ let order = url.searchParams.get("sort") === "total" ? "total" : "fit";
 let picked = venues.length ? venues.reduce((a, b) => (b.ai.named > a.ai.named ? b : a)) : null;
 // 첫 화면의 이름 목록. 검색도, "몇 곳 중 몇 곳"도 여기서 센다
 const halls = all("#all li").map((li) => ({ li, name: li.querySelector("a").firstChild.textContent, region: li.dataset.region, place: li.dataset.place, from: Number(li.dataset.from) }));
-const regions = all(".regions a").map((a) => ({ li: a.parentNode, name: a.dataset.name, region: "", place: "" }));
+const regions = all(".regions a").map((a) => ({ li: a.parentNode, name: a.dataset.name, region: a.dataset.region, place: "" }));
 
 const withGuests = (href) => {
   const to = new URL(href, location.href);
@@ -137,10 +137,8 @@ function setGuests(value, typing) {
   if ($("guests") && !typing) $("guests").value = n;
   url.searchParams.set("guests", n);
   clearTimeout(later);
-  later = setTimeout(() => {
-    history.replaceState(null, "", url);
-    for (const a of document.links) if (a.origin === location.origin && !a.getAttribute("href").startsWith("#")) a.href = withGuests(a.href);
-  }, 250);
+  later = setTimeout(() => history.replaceState(null, "", url), 250);
+  for (const a of document.links) if (a.origin === location.origin && !a.getAttribute("href").startsWith("#")) a.href = withGuests(a.href);
   render();
 }
 
@@ -218,9 +216,5 @@ if ($("q")) {
   $("search").onsubmit = (e) => {
     e.preventDefault();
     $("found").querySelector("a")?.click();
-  };
-  $("go").onsubmit = (e) => {
-    e.preventDefault();
-    location.href = withGuests($("region").value);
   };
 }

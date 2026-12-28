@@ -36,6 +36,18 @@ class Site(unittest.TestCase):
         self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
         self.assertIn('href="region/서울-강남외.html"', main)
 
+    def test_map_links_only_regions_that_have_halls(self):
+        main = build.site(self.data())["index.html"]
+        self.assertIn('<a href="region/대전.html" data-step="1">', main)
+        self.assertIn('제주 <small>0곳</small>', main)
+        self.assertNotIn("region/제주도.html", main)
+        self.assertIn("<title>서울 강남 외 웨딩홀 1곳", build.site(self.data())["region/서울-강남외.html"])  # 보이는 이름만 바꾸고 주소는 그대로 둔다
+        self.assertIn('data-region="서울 강남 외 서울(강남외)"', main)  # 두 이름 모두로 찾는다
+        data = self.data()
+        data["venues"][0]["region"] = "평양"  # 지도에 없는 지역이 조용히 빠지지 않게 멈춘다
+        with self.assertRaisesRegex(ValueError, "평양"):
+            build.site(data)
+
     def test_pages_read_without_script_and_link_relatively(self):
         pages = build.site(self.data())
         hall, region = pages["hall/11.html"], pages["region/대전.html"]
@@ -69,12 +81,6 @@ class Site(unittest.TestCase):
     def test_minimum_needs_the_price_of_the_lowest_guarantee(self):
         data = self.data()
         data["venues"][0]["from"] = 150  # 150명 조건의 식대를 모르면 200명 조건의 금액은 최소가 아니다
-        with self.assertRaises(ValueError):
-            build.site(data)
-
-    def test_two_regions_cannot_share_an_address(self):
-        data = self.data()
-        data["venues"][0]["region"] = "서울-강남외"
         with self.assertRaises(ValueError):
             build.site(data)
 
