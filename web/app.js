@@ -68,7 +68,7 @@ function renderHall() {
   if ($("venue")) $("venue").textContent = picked.name;
   $("amount").textContent = amount;
   $("amount").className = f.kind;
-  $("why").textContent = `${why} ${f.total ? `온 하객까지 합한 식대는 문서의 모든 조건 가운데 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
+  $("why").textContent = `${why} ${f.total ? `온 하객까지 합한 식대는 식대를 확인한 조건 가운데 최소 ${won(f.total)}입니다.` : "식대는 문서에서 확인하지 못했습니다."}`;
   $("post").href = picked.post;
   $("disclosed").textContent = picked.disclosed;
   $("answers").textContent = picked.ai.answers;

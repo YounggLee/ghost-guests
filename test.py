@@ -1,4 +1,4 @@
-import io, json, pathlib, tempfile, unittest, urllib.error
+import contextlib, io, json, pathlib, tempfile, unittest, urllib.error
 from unittest import mock
 
 import build, gr, update
@@ -40,6 +40,7 @@ class Site(unittest.TestCase):
         main = build.site(self.data())["index.html"]
         self.assertIn('<a href="region/대전.html" data-step="1">', main)
         self.assertIn('>제주</span>', main)
+        self.assertEqual(main.count('class="under"'), 3)  # 경기, 충청, 경상은 안쪽 도시를 덮지 않게 뒤에 둔다
         self.assertNotIn("region/제주도.html", main)
         self.assertIn("<title>서울 강남 외 웨딩홀 1곳", build.site(self.data())["region/서울-강남외.html"])  # 보이는 이름만 바꾸고 주소는 그대로 둔다
         self.assertIn('data-region="서울 강남 외 서울(강남외)"', main)  # 두 이름 모두로 찾는다
@@ -111,6 +112,34 @@ class Update(unittest.TestCase):
         for reply in (short, self.reply("가홀", week="2026-12-20"), self.reply("가홀", status="failed")):
             with self.assertRaises(ValueError):
                 update.add_week(self.data, "2026-12-27", reply)
+
+
+    def test_only_finished_weeks_after_the_last_one_are_new(self):
+        runs = [{"week_start": w, "status": s} for w, s in (("2027-01-10", "completed"), ("2027-01-03", "failed"), ("2027-01-03", "completed"), ("2027-01-17", "running"), ("2026-12-20", "completed"), ("2026-12-13", "completed"))]
+        self.assertEqual(update.new_weeks(self.data, runs), ["2027-01-03", "2027-01-10"])  # 이미 더한 12-20은 다시 나오지 않는다
+
+    def run_update(self, bad_week):
+        """두 주가 새로 나왔고 그중 한 주의 답변이 빠졌을 때 갱신을 돌린 뒤의 자료."""
+        def get(path, week=None, **_):
+            if path == "/runs":
+                return {"runs": [{"week_start": w, "status": "completed"} for w in ("2026-12-27", "2027-01-03")]}
+            return self.reply("가홀", week=week, status="failed" if week == bad_week else "ok")["q"]
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = pathlib.Path(tmp)
+            (folder / "data").mkdir()
+            (folder / "data" / "venues.json").write_text(json.dumps(self.data))
+            code = pathlib.Path(update.__file__).read_text()
+            with mock.patch.object(gr, "get", side_effect=get), contextlib.redirect_stdout(io.StringIO()):
+                try:
+                    exec(compile(code, "update.py", "exec"), {"__name__": "__main__", "__file__": str(folder / "update.py")})
+                    failed = False
+                except SystemExit:
+                    failed = True
+            return failed, json.loads((folder / "data" / "venues.json").read_text())["weeks"]
+
+    def test_broken_old_week_is_skipped_but_broken_newest_week_fails(self):
+        self.assertEqual(self.run_update("2026-12-27"), (False, ["2026-12-20", "2027-01-03"]))
+        self.assertEqual(self.run_update("2027-01-03"), (True, ["2026-12-20"]))
 
 
 class Api(unittest.TestCase):
