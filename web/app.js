@@ -56,7 +56,8 @@ const sum = (x) => (x % 10000 ? `${won(x).slice(0, -2)} ${(x % 10000).toLocaleSt
 function bar(el, f, sure = 0) {
   el.dataset.kind = f.kind;
   const ghosts = f.kind === "fits" ? [0, 0] : f.kind === "depends" ? [sure, f.empty - sure] : [f.empty, 0];
-  [n, ...ghosts].forEach((grow, i) => { if (el.children[i]) el.children[i].style.flexGrow = grow; });
+  // 칸이 둘뿐인 막대(첫 화면, 예전에 받아 둔 화면)에서는 두 값을 합쳐 유령 하객이 빠지지 않게 한다
+  (el.children.length === 3 ? [n, ...ghosts] : [n, ghosts[0] + ghosts[1]]).forEach((grow, i) => { el.children[i].style.flexGrow = grow; });
 }
 
 // 홀을 고르기 전: 그림은 자료에서 가장 흔한 보증 인원으로 그리고, 첫 화면의 금액은 유령 하객이 생기는 홀들의 중앙값을 적는다
@@ -77,9 +78,9 @@ function renderExample() {
 function renderHall() {
   const offer = picked.offers[chosen], rest = chosen === picked.offers.length, v = pick(picked, chosen), f = fit(v, n);
   const kind = rest && f.kind === "unknown" ? "upto" : f.kind, look = kind === "upto" ? "depends" : kind; // look: 그림과 막대, 글자색에 쓰는 모양
-  const sure = kind === "upto" ? Math.max(0, picked.from - n) : 0; // 식대를 모르는 조건을 골라도 가장 낮은 보증 인원만큼은 반드시 생긴다
+  const sure = kind === "upto" ? empties(picked, n)[0] : 0; // 식대를 모르는 조건을 골라도 가장 낮은 보증 인원만큼은 반드시 생긴다
   seatGuests(n, f.empty, look, sure);
-  $("seats").setAttribute("aria-label", `하객 ${n}명, ${look === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
+  $("seats").setAttribute("aria-label", sure ? `하객 ${n}명, 유령 하객 ${sure}명, 조건에 따라 최대 ${f.empty}명` : `하객 ${n}명, ${look === "depends" ? "조건에 따라 유령 하객 최대" : "유령 하객"} ${f.empty}명`);
   for (const el of all(".gh")) el.textContent = seats[kind](f);
   $("amount").textContent = short[kind](f);
   $("amount").className = kind === "upto" ? "unknown" : look;
@@ -156,7 +157,8 @@ if ($("range")) {
   setGuests(n);
 }
 
-for (const input of all("[name=offer]").length > 1 ? all("[name=offer]") : []) { // 줄이 하나뿐이면 고를 것이 없다
+if (all("[name=offer]").length === 1) all("[name=offer]")[0].disabled = true; // 줄이 하나뿐이면 고를 것이 없다. 키보드로도 닿지 않게 한다
+else for (const input of all("[name=offer]")) {
   // 처음부터 골라져 보이는 줄을 눌러도 그 조건으로 정해지게 누름과 바뀜을 모두 받는다
   input.onclick = input.onchange = () => {
     chosen = Number(input.value);
@@ -192,13 +194,12 @@ if ($("copy")) {
   $("share").onclick = async () => {
     const link = url.href; // 하객 수와 고른 조건이 담긴 지금 주소
     try {
-      if (sheet) await navigator.share({ title: `${picked.name} | 유령 하객`, url: link });
-      else {
-        await navigator.clipboard.writeText(link);
-        say("주소를 복사했습니다.");
-      }
-    } catch (e) {
-      if (e.name !== "AbortError") say(`복사하지 못했습니다. 이 주소를 보내 주세요: ${link}`);
+      // 공유 창을 닫은 것이 아니라 열리지 않은 것이면 주소를 복사한다
+      if (sheet) try { return await navigator.share({ title: `${picked.name} | 유령 하객`, url: link }); } catch (e) { if (e.name === "AbortError") return; }
+      await navigator.clipboard.writeText(link);
+      say("주소를 복사했습니다.");
+    } catch {
+      say(`복사하지 못했습니다. 이 주소를 보내 주세요: ${link}`);
     }
   };
 }

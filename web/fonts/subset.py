@@ -6,7 +6,7 @@
 원본: Pretendard 1.3.9 (github.com/orioncactus/pretendard), Geist 1.3.1 (github.com/vercel/geist-font). 둘 다 SIL OFL 1.1.
 Pretendard는 이름이 예약돼 있어(Reserved Font Name) 고친 글꼴에는 다른 이름(Ghost Guests Sans)을 붙인다.
 """
-import pathlib, sys
+import pathlib, re, sys
 
 from fontTools import subset
 from fontTools.ttLib import TTFont
@@ -17,7 +17,8 @@ ROOT = HERE.parent.parent
 regular, medium, geist = sys.argv[1:4]
 
 # 만든 화면과 스크립트가 써 넣는 글에 나오는 글자, 그리고 숫자와 로마자
-text = "".join(p.read_text() for p in [*(ROOT / "dist").rglob("*.html"), *(ROOT / "web").glob("*.js")])
+# 스크립트의 주석은 화면에 나오지 않으니 뺀다. 주석만 고쳐도 글꼴 파일이 바뀌던 것을 막는다
+text = "".join(p.read_text() for p in (ROOT / "dist").rglob("*.html")) + "".join(re.sub(r"(^|\s)//.*", "", p.read_text(), flags=re.M) for p in (ROOT / "web").glob("*.js"))
 hangul = "".join(sorted({c for c in text if ord(c) > 126 and not c.isspace()}))
 ascii_ = "".join(chr(c) for c in range(32, 127))
 

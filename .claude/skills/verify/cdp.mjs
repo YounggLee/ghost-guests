@@ -3,17 +3,22 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const KEYS = { Tab: 9, Enter: 13, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, " ": 32 };
+const KEYS = { Backspace: 8, Tab: 9, Enter: 13, Escape: 27, ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, " ": 32 };
 
-export async function open({ port, profile, width = 1440, height = 900 }) {
-  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=" + port, "--user-data-dir=" + profile, "--window-size=" + width + "," + height, "--hide-scrollbars", "--no-first-run", "about:blank"], { stdio: "ignore" });
-  let target;
+export async function open({ profile, width = 1440, height = 900 }) {
+  // 포트는 Chrome이 고르게 하고(0) 프로필 폴더에 적힌 값을 읽는다. 정한 포트를 쓰면 먼저 떠 있던 다른 Chrome의 탭에 붙을 수 있다
+  fs.rmSync(profile + "/DevToolsActivePort", { force: true });
+  const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", "--user-data-dir=" + profile, "--window-size=" + width + "," + height, "--hide-scrollbars", "--no-first-run", "about:blank"], { stdio: "ignore" });
+  process.on("exit", () => chrome.kill()); // 중간에 죽어도 Chrome을 남기지 않는다
+  let port, target;
+  for (let i = 0; i < 80 && !port; i++) { await sleep(250); try { port = fs.readFileSync(profile + "/DevToolsActivePort", "utf8").split("\n")[0]; } catch {} }
   for (let i = 0; i < 80 && !target; i++) { await sleep(250); try { target = (await (await fetch("http://127.0.0.1:" + port + "/json/list")).json()).find((t) => t.type === "page"); } catch {} }
   if (!target) { chrome.kill(); throw new Error("chrome did not start"); }
   const ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0;
   const wait = new Map(), handlers = [], errors = [];
+  ws.onclose = () => { for (const w of wait.values()) w.reject(new Error("chrome closed")); wait.clear(); }; // 답을 끝없이 기다리지 않는다
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (d.id) { const w = wait.get(d.id); if (w) { wait.delete(d.id); d.error ? w.reject(new Error(d.error.message)) : w.resolve(d.result); } }

@@ -449,10 +449,12 @@ export function openHall(canvas, button) {
     const changed = kind !== goal.kind;
     goal = { guests, empty, kind, sure };
     canvas.dataset.kind = kind;
+    canvas.toggleAttribute("data-sure", kind === "depends" && sure > 0); // 또렷한 유령과 흐린 유령이 같이 있으면 범례도 둘 다 보인다
     if (changed) bits = [];
     if (!W) size();
     if (!W) return;
     lay();
+    canvas.dataset.maybe = seats.filter((one) => one.maybe).length; // 흐리게 그린 자리 수. 화면 검증이 읽는다
     // 처음에는 앞줄부터 차례로 앉고, 그 뒤로는 새로 바뀐 자리만 조금씩 어긋나게 움직인다. 막대를 계속 밀어도 먼저 바뀐 자리는 기다린 시간을 잃지 않는다
     let k = 0;
     seats.forEach((one, i) => { const to = i < guests ? 1 : 0; if (one.to === to) return; one.to = to; one.wait = one.on === to ? 0 : opened ? Math.min(0.5, k++ * 0.012) : 0.25 + one.row * 0.09 + Math.random() * 0.12; });

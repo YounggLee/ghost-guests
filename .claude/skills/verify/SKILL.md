@@ -19,7 +19,7 @@ Node 22 이상과 Chrome만 있으면 된다. `cdp.mjs`가 CDP로 실제 마우�
 ```bash
 cd .claude/skills/verify && OUT=$(mktemp -d) && mkdir $OUT/shots
 git show a7b9cbc:web/lib.js > $OUT/old-lib.js         # 파일이 섞였을 때를 흉내 낼 예전 lib.js(byEmpty가 없던 때)
-node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 47단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
+node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 48단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
 node sweep.mjs "<주소>" $OUT 0 2 & node sweep.mjs "<주소>" $OUT 1 2 & wait   # 모든 지역·예식장 화면, 약 2분
 ```
 
@@ -41,3 +41,5 @@ node sweep.mjs "<주소>" $OUT 0 2 & node sweep.mjs "<주소>" $OUT 1 2 & wait  
 - 캐시된 스크립트는 Fetch 가로채기를 건너뛴다. `Network.setCacheDisabled`를 먼저 켠다
 - `#all a`에는 출처 링크가 하나 섞여 있다. 예식장 링크는 `#all .names a`다
 - 예외는 `flows.mjs`의 한 단계에서만 정상이다: "예전 lib.js가 섞였을 때"의 SyntaxError, "없는 주소"의 404
+- "없는 주소" 단계는 배포된 주소에서만 확인된다. 로컬 서버(`http.server`)는 사이트의 404 화면을 쓰지 않아 건너뛴다
+- 실패가 하나라도 있으면 두 스크립트 모두 0이 아닌 값으로 끝난다

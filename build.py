@@ -202,7 +202,8 @@ if __name__ == "__main__":
     for path, text in pages.items():
         (out / path).parent.mkdir(parents=True, exist_ok=True)
         (out / path).write_text(text)
-    missing = uncovered({**pages, **{p.name: p.read_text() for p in (ROOT / "web").glob("*.js")}}, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
+    # 스크립트의 주석은 화면에 나오지 않으니 세지 않는다(web/fonts/subset.py도 같은 식으로 뺀다)
+    missing = uncovered({**pages, **{p.name: re.sub(r"(^|\s)//.*", "", p.read_text(), flags=re.M) for p in (ROOT / "web").glob("*.js")}}, (ROOT / "web" / "fonts" / "glyphs.txt").read_text())
     if missing:
         print(f"글꼴에 없는 글자 {len(missing)}개: {''.join(missing)}\n  기기 글꼴로 보인다. README의 '글꼴'대로 다시 만들면 된다")
     print(f"dist/ 완성: 웨딩홀 {len(data['venues'])}곳, 페이지 {len(pages)}개")
