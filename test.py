@@ -39,7 +39,7 @@ class Site(unittest.TestCase):
     def test_map_links_only_regions_that_have_halls(self):
         main = build.site(self.data())["index.html"]
         self.assertIn('<a href="region/대전.html" data-step="1">', main)
-        self.assertIn('제주 <small>0곳</small>', main)
+        self.assertIn('>제주</span>', main)
         self.assertNotIn("region/제주도.html", main)
         self.assertIn("<title>서울 강남 외 웨딩홀 1곳", build.site(self.data())["region/서울-강남외.html"])  # 보이는 이름만 바꾸고 주소는 그대로 둔다
         self.assertIn('data-region="서울 강남 외 서울(강남외)"', main)  # 두 이름 모두로 찾는다

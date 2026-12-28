@@ -3,6 +3,7 @@ import collections, html, json, pathlib, re, shutil, statistics, sys
 
 ROOT = pathlib.Path(__file__).parent
 BOARD = "https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140"
+SITE = "https://youngglee.github.io/ghost-guests/"  # 공유 그림(og:image)은 전체 주소여야 보인다
 esc = html.escape
 
 
@@ -74,7 +75,7 @@ def korea(venues):
         href = f' href="region/{slug(region)}.html"' if n else ""
         under = ' class="under"' if region in ("경기도", "충청.세종", "경상도") else ""  # 안에 다른 도시가 들어 있는 곳
         return (f'<li><a{href}{under} data-step="{(n > 0) + (n > 5) + (n > 10) + (n >= 20)}"><svg viewBox="0 0 280 470" aria-hidden="true"><path d="{shape}"/></svg>'
-                f'<span style="left:{x / 2.8:.1f}%;top:{y / 4.7:.1f}%">{name} <small>{n}곳</small></span></a></li>')
+                f'<span style="left:{x / 2.8:.1f}%;top:{y / 4.7:.1f}%">{name}</span></a></li>')
     return "".join(f'<ul aria-label="{group}">{"".join(area(*a) for a in areas)}</ul>' for group, areas in KOREA.items())
 
 
@@ -84,9 +85,10 @@ def shared(data, root):
     weeks = data["weeks"]
     return {
         "root": root,
+        "site": SITE,
         "board": esc(BOARD),
         "weeks": f"{weeks[0]} 주부터 {weeks[-1]} 주까지" if weeks else "측정 주 없음",
-        "regions": "".join(f'<li><a href="{root}region/{slug(r)}.html" data-name="{NAMES[r]}" data-region="{esc(r)}">{NAMES[r]} <small>{count[r]}곳</small></a></li>' for r in NAMES if count[r])
+        "regions": "".join(f'<li><a href="{root}region/{slug(r)}.html" data-name="{NAMES[r]}" data-region="{esc(r)}">{NAMES[r]}</a></li>' for r in NAMES if count[r])
         or "<li>아직 확인한 예식장이 없습니다.</li>",
     }
 
