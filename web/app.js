@@ -70,7 +70,7 @@ function renderExample() {
   $("empty-n").textContent = empty;
   bar($("bar"), f);
   const costs = terms.map((v) => fit(v, n)).filter((f) => f.kind === "pays").map((f) => f.cost), middle = median(costs);
-  $("loss-of").textContent = costs.length === 1 ? "유령 하객 밥값 (해당하는 홀 1곳)" : costs.length ? `모든 조건에서 유령 하객이 생기고 식대를 확인한 ${costs.length}곳의 밥값 중앙값` : "유령 하객 밥값";
+  $("loss-of").textContent = `모든 조건에서 유령 하객이 생기고 식대를 확인한 ${costs.length === 1 ? "홀이 1곳뿐입니다" : costs.length ? `${costs.length}곳의 값입니다` : "홀이 없습니다"}.`;
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
 }
@@ -237,5 +237,24 @@ if ($("q")) {
 // 지금 보는 지역 단추가 줄 가운데에 오게 한다. 줄만 옆으로 밀고 화면은 움직이지 않는다
 const here = document.querySelector(".regions--row [aria-current]");
 if (here) here.closest("ul").scrollLeft = here.offsetLeft - here.closest("ul").offsetLeft - (here.closest("ul").clientWidth - here.offsetWidth) / 2;
+
+// 말풍선: 누른 자리 바로 위에 놓고(자리가 없으면 아래), 화면을 밀면 닫는다. 다른 곳을 누르거나 Esc를 누르면 브라우저가 닫는다
+let tipAt = 0; // 말풍선이 뜰 때의 화면 위치. 누르면서 살짝 밀린 것으로는 닫지 않는다
+for (const tip of all("[popover]")) {
+  tip.addEventListener("beforetoggle", () => { tipAt = scrollY; });
+  tip.addEventListener("toggle", (e) => {
+    tip.classList.remove("placed");
+    if (e.newState !== "open") return;
+    // 꼬리는 물음표를 가리킨다. 물음표는 이름표(금액 단추에서는 .lab)의 오른쪽 끝에 있고 너비가 18px이다
+    const button = document.querySelector(`[popovertarget="${tip.id}"]`), from = (button.querySelector(".lab") ?? button).getBoundingClientRect(), middle = from.right - 9;
+    const left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, middle - tip.offsetWidth / 2)), above = from.top - tip.offsetHeight - 10 >= 8;
+    tip.style.left = `${left}px`;
+    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : from.bottom + 10}px`;
+    tip.style.setProperty("--tail", `${middle - left}px`);
+    tip.classList.toggle("below", !above);
+    tip.classList.add("placed");
+  });
+}
+addEventListener("scroll", () => { if (Math.abs(scrollY - tipAt) > 8) document.querySelector(":popover-open")?.hidePopover(); }, { passive: true });
 
 window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다
