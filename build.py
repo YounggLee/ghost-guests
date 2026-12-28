@@ -87,7 +87,7 @@ def shared(data, root):
         "root": root,
         "site": SITE,
         "board": esc(BOARD),
-        "weeks": f"{weeks[0]} 주부터 {weeks[-1]} 주까지" if weeks else "측정 주 없음",
+        "weeks": f"{weeks[0]} 주부터 {weeks[-1]} 주까지 {len(weeks)}번" if weeks else "측정 주 없음",
         "regions": "".join(f'<li><a href="{root}region/{slug(r)}.html" data-name="{NAMES[r]}" data-region="{esc(r)}">{NAMES[r]}</a></li>' for r in NAMES if count[r])
         or "<li>아직 확인한 예식장이 없습니다.</li>",
     }

@@ -27,13 +27,23 @@ def add_week(data, week, results):
     return {**data, "weeks": data["weeks"] + [week], "venues": venues}
 
 
+def new_weeks(data, runs):
+    """측정이 끝났고 아직 더하지 않은 주. 횟수는 쌓기만 하므로 이미 더한 주가 다시 나오면 안 된다."""
+    done, running = ({r["week_start"] for r in runs if r["status"] == s} for s in ("completed", "running"))
+    return sorted(w for w in done - running if w > data["weeks"][-1])
+
+
 if __name__ == "__main__":
     data = json.loads(FILE.read_text())
-    runs = gr.get("/runs", fresh=True, scope="regional", weeks=26)["runs"]
-    weeks = sorted({r["week_start"] for r in runs if r["status"] == "completed"} - {r["week_start"] for r in runs if r["status"] != "completed"})
-    for week in [w for w in weeks if w > data["weeks"][-1]]:
-        slugs = sorted({v["ai"]["slug"] for v in data["venues"]})
-        data = add_week(data, week, {s: gr.get(f"/questions/{s}/results", week=week) for s in slugs})
-        print(f"{week} 주를 더했다")
+    weeks = new_weeks(data, gr.get("/runs", fresh=True, scope="regional", weeks=26)["runs"])
+    slugs = sorted({v["ai"]["slug"] for v in data["venues"]})
+    for week in weeks:
+        try:
+            data = add_week(data, week, {s: gr.get(f"/questions/{s}/results", fresh=True, week=week) for s in slugs})
+            print(f"{week} 주를 더했다")
+        except ValueError as e:  # 끝내 채워지지 않는 주 하나 때문에 뒤의 주까지 멈추지 않게 건너뛴다
+            print("건너뜀:", e)
+    if weeks and data["weeks"][-1] != weeks[-1]:
+        raise SystemExit(f"가장 새 주 {weeks[-1]}를 더하지 못해 자료를 그대로 둔다")
     FILE.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     print("마지막 주:", data["weeks"][-1])
