@@ -1,9 +1,9 @@
 import { fit } from "./calc.js";
 
-// 주소에 담긴 하객 수를 30~400 사이 정수로 맞춘다. 비었거나 숫자가 아니면 100명으로 본다
+// 주소에 담긴 하객 수를 30~300 사이 정수로 맞춘다. 비었거나 숫자가 아니면 100명으로 본다
 export function guestsFrom(raw) {
   const n = Math.round(Number(raw));
-  return raw == null || String(raw).trim() === "" || !Number.isFinite(n) ? 100 : Math.min(400, Math.max(30, n));
+  return raw == null || String(raw).trim() === "" || !Number.isFinite(n) ? 100 : Math.min(300, Math.max(30, n));
 }
 
 // 띄어쓰기, 괄호, 점, 대소문자가 달라도 같은 말로 본다
@@ -23,6 +23,17 @@ export function search(places, query) {
 export function median(values) {
   const v = [...values].sort((a, b) => a - b);
   return v.length ? (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2 : null;
+}
+
+// 문서에 적힌 보증 인원 범위로 센 유령 하객 수: [모든 조건에서 생기는 수, 가장 많을 때의 수]
+export const empties = (venue, n) => [Math.max(0, venue.from - n), Math.max(0, venue.to - n)];
+
+// 유령 하객이 적은 순. 같으면 가장 많을 때가 적은 홀, 그다음 AI 답변에 많이 나온 홀
+export function byEmpty(venues, n) {
+  return [...venues].sort((a, b) => {
+    const [low, high] = empties(a, n), [low2, high2] = empties(b, n);
+    return low - low2 || high - high2 || b.ai.named - a.ai.named;
+  });
 }
 
 // 온 하객의 식대까지 합한 값이 적은 순. 식대를 모르는 홀은 뒤에 둔다

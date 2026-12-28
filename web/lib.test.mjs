@@ -1,8 +1,8 @@
 import assert from "node:assert";
-import { byTotal, guestsFrom, median, norm, search } from "./lib.js";
+import { byEmpty, byTotal, empties, guestsFrom, median, norm, search } from "./lib.js";
 
 // 주소의 하객 수
-assert.deepEqual(["120", "5", "9999", "120.6", "abc", "", null, " "].map(guestsFrom), [120, 30, 400, 121, 100, 100, 100, 100]);
+assert.deepEqual(["120", "5", "9999", "120.6", "abc", "", null, " "].map(guestsFrom), [120, 30, 300, 121, 100, 100, 100, 100]);
 
 // 검색
 const places = [
@@ -27,6 +27,11 @@ const hall = (name, guarantee, meal) => ({ name, from: guarantee, to: guarantee,
 const sorted = byTotal([hall("모름", 50, 0), hall("비쌈", 100, 90000), hall("쌈", 200, 40000)], 100);
 assert.deepEqual(sorted.map((x) => x.v.name), ["쌈", "비쌈", "모름"]);
 assert.deepEqual(sorted.map((x) => x.f.total), [8_000_000, 9_000_000, null]);
+
+// 유령 하객 수는 문서의 보증 인원 범위로 세고, 적은 순으로 놓는다
+const range = (name, from, to, named = 1) => ({ name, from, to, ai: { named } });
+assert.deepEqual([empties(range("", 150, 250), 100), empties(range("", 150, 250), 200), empties(range("", 150, 250), 300)], [[50, 150], [0, 50], [0, 0]]);
+assert.deepEqual(byEmpty([range("늘 생김", 200, 300), range("넓음", 50, 300), range("좁음", 50, 150), range("많이 나옴", 50, 150, 9), range("없음", 50, 100)], 100).map((v) => v.name), ["없음", "많이 나옴", "좁음", "넓음", "늘 생김"]);
 
 // 중앙값: 짝수 개면 가운데 두 값의 평균, 없으면 null
 assert.deepEqual([median([3, 1, 2]), median([4, 1, 2, 10]), median([])], [2, 3, null]);

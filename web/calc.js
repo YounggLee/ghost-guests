@@ -12,12 +12,5 @@ export function fit(venue, n) {
   return { kind: "pays", ...costs.reduce((a, b) => (b.cost < a.cost ? b : a)), total: mealTotal(venue, n) };
 }
 
-const ORDER = ["fits", "depends", "pays", "unknown"];
-export function byFit(venues, n) {
-  return venues
-    .map((v) => ({ v, f: fit(v, n) }))
-    .sort((a, b) => ORDER.indexOf(a.f.kind) - ORDER.indexOf(b.f.kind) || (a.f.cost ?? 0) - (b.f.cost ?? 0) || b.v.ai.named - a.v.ai.named);
-}
-
 // "최소"라고 적는 금액이라 올리지 않고 버린다
 export const won = (x) => `${Math.floor(x / 10000).toLocaleString("ko-KR")}만 원`;
