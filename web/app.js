@@ -178,19 +178,10 @@ for (const button of all("[data-sort]")) {
   };
 }
 
-if ($("copy")) {
+if ($("share")) {
   const say = (text) => { $("copied").textContent = text; };
-  $("copy").onclick = async () => {
-    try {
-      await navigator.clipboard.writeText($("ask").textContent);
-      say("복사했습니다.");
-    } catch {
-      say("복사하지 못했습니다. 문장을 길게 눌러 복사해 주세요.");
-    }
-  };
   // 손가락으로 쓰는 기기에서는 공유 창을 열고, 그 밖에서는 주소를 복사한다. PC의 공유 창은 쓰임이 적고 눌러도 화면에 답이 없다
   const sheet = navigator.share && matchMedia("(pointer: coarse)").matches;
-  if (sheet) $("share").lastElementChild.textContent = "결과 공유";
   $("share").onclick = async () => {
     const link = url.href; // 하객 수와 고른 조건이 담긴 지금 주소
     try {

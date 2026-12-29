@@ -24,15 +24,14 @@
       </section>
       <dl class="facts">
         <div class="js-only"><dt>온 하객까지 합한 식대</dt><dd id="total"></dd></div>
-        <div><dt>AI 답변에 나온 횟수</dt><dd>답변 <span id="answers">{{answers}}</span>개 중 <span id="named">{{named}}</span>개<span class="meter"><i style="width:{{share}}%"></i></span></dd></div>
       </dl>
+      <a class="aiq" href="https://www.genrank.com/ko-kr/q/{{slug}}"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><span class="aiq__q">AI에게 “{{question}}”라고 물었더니</span><b>답변 <span id="answers">{{answers}}</span>개 중 <span id="named">{{named}}</span>개에 이 예식장 이름이 나왔습니다</b><span class="meter"><i style="width:{{share}}%"></i></span><small>출처: GenRank.com, {{weeks}} 측정</small></span></a>
       <div class="act js-only">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화해서 물어볼 말</h2>
         <blockquote id="ask"></blockquote>
-        <p class="btn-row"><button id="copy" class="btn btn--primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg>문장 복사</button> <button id="share" class="btn btn--secondary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg><span>주소 복사</span></button></p>
-        <p id="copied" role="status"></p>
       </div>
-      <a class="aiq" href="https://www.genrank.com/ko-kr/q/{{slug}}"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><b>AI에게 한 질문: “{{question}}”</b><small>출처: GenRank.com, {{weeks}} 측정</small></span></a>
+      <p class="btn-row js-only"><button id="share" class="btn btn--primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button></p>
+      <p id="copied" role="status"></p>
       <p class="source"><a href="{{post}}">출처: 한국소비자원 참가격, 홀이 공개한 문서 <span class="keep">({{disclosed}} 공개)</span></a><br>실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.<span id="cap" hidden> 홀의 수용 인원은 확인하지 않았습니다.</span></p>
     </div>
   </div>
