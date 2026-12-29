@@ -269,6 +269,8 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .aiq > span { flex: 1; min-width: 0; }
 .aiq b, .aiq small, .aiq__q { display: block; }
 .aiq .meter { margin: var(--s-2) 0; }
+.act blockquote { margin-bottom: 0; }
+.panel > .btn-row { margin-top: 0; }
 .aiq small { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
   .aiq:hover { transform: translateY(-2px); border-color: var(--line-strong); }
