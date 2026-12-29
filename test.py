@@ -55,7 +55,7 @@ class Site(unittest.TestCase):
         pages = build.site(self.data())
         hall, region = pages["hall/11.html"], pages["region/대전.html"]
         for text in ("가 &amp; 나 홀", "<span>200명</span><span>78,000원</span>", "2026-09-29", "출처: 한국소비자원 참가격", "boardSeq=11&amp;a=1",
-                     "실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다", "출처: GenRank.com", "https://www.genrank.com/ko-kr/q/wedding--daejeon", "답변 <span id=\"answers\">24</span>개 중"):
+                     "실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다", "출처: GenRank.com", "https://www.genrank.com/ko-kr/q/wedding--daejeon", "AI에게 “대전 웨딩홀 추천해 줘”라고 물었더니", "답변 <span id=\"answers\">24</span>개 중"):
             self.assertIn(text, hall)
         self.assertIn("<title>가 &amp; 나 홀 보증 인원과 유령 하객 밥값 | 유령 하객</title>", hall)
         self.assertIn('href="../hall/12.html"', region)

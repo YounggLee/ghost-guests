@@ -263,12 +263,14 @@ html:not(.js) .offers__h, html:not(.js) .offers label { grid-template-columns: m
 .act { padding: var(--s-4); border-radius: var(--r-lg); background: var(--surface); }
 .act h2 { display: flex; align-items: center; gap: var(--s-2); }
 blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(--r-lg) var(--r-lg) var(--r-lg); background: var(--card); font-size: 17px; line-height: 1.5; text-wrap: pretty; }
-.act .btn-row { margin-top: 0; }
 #copied { margin-top: var(--s-2); font-size: 14px; }
 #copied:empty { display: none; }
 .aiq { display: flex; align-items: flex-start; gap: var(--s-3); padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); text-decoration: none; transition: transform 150ms var(--ease), border-color 150ms var(--ease); }
 .aiq > span { flex: 1; min-width: 0; }
-.aiq b, .aiq small { display: block; }
+.aiq b, .aiq small, .aiq__q { display: block; }
+.aiq .meter { margin: var(--s-2) 0; }
+.act blockquote { margin-bottom: 0; }
+.panel > .btn-row { margin-top: 0; }
 .aiq small { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
   .aiq:hover { transform: translateY(-2px); border-color: var(--line-strong); }
