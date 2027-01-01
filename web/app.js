@@ -23,15 +23,23 @@ const withGuests = (href) => {
   return to.href;
 };
 
+const hide = (id, on) => { if ($(id)) $(id).hidden = on; }; // 예전에 받아 둔 화면에는 없는 줄일 수 있다
+
 // 그림은 따로 불러온다. 그림이 안 되는 기기에서도 계산과 검색은 되어야 한다
 let seatGuests = () => {};
-if ($("seats")) import("./hall.js").then(({ openHall }) => {
-  seatGuests = openHall($("seats"), $("pause"));
-  render();
-}).catch(() => {
-  seatGuests = () => {};
-  $("seats").closest("figure").hidden = true;
-});
+if ($("seats")) {
+  const wait = setTimeout(() => hide("wait", false), 3000); // 그림이 3초 넘게 늦으면 빈 상자에 알린다
+  import("./hall.js").then(({ openHall }) => {
+    seatGuests = openHall($("seats"), $("pause"));
+    render();
+  }).catch(() => {
+    seatGuests = () => {};
+    $("seats").closest("figure").hidden = true;
+  }).finally(() => {
+    clearTimeout(wait);
+    hide("wait", true);
+  });
+}
 
 const span = (v) => (v.from === v.to ? `${v.from}명` : `${v.from}~${v.to}명`);
 const lower = (n) => `하객이 ${n}명 정도인데요, 보증 인원을 ${n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?`;
@@ -73,6 +81,11 @@ function renderExample() {
   $("loss-of").textContent = `모든 조건에서 유령 하객이 생기고 식대를 확인한 ${costs.length === 1 ? "홀이 1곳뿐입니다" : costs.length ? `${costs.length}곳의 값입니다` : "홀이 없습니다"}.`;
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
+  if (!$("free-n")) return;
+  // 찾은 것: 어느 조건으로도 유령 하객이 없는 홀의 수. 말풍선에는 답변에 이름이 나온 횟수로 본 같은 사실을 적는다(build.py의 free_of와 같은 말)
+  const said = (halls) => halls.reduce((sum, v) => sum + v.named, 0).toLocaleString("ko-KR");
+  $("free-n").textContent = terms.filter((v) => v.to <= n).length;
+  $("what-free").textContent = `AI 답변에 이름이 나온 ${said(terms)}번 중 ${said(terms.filter((v) => v.from > n))}번은 어느 조건으로도 유령 하객이 생기는 홀이었습니다.`;
 }
 
 function renderHall() {
@@ -104,6 +117,7 @@ function renderHall() {
 // 지역 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계
 function renderList() {
   for (const button of all("[data-sort]")) button.setAttribute("aria-pressed", button.dataset.sort === order);
+  if ($("free-n")) $("free-n").textContent = venues.filter((v) => v.to <= n).length;
   const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : byEmpty(venues, n).map((v) => {
     const [low, high] = empties(v, n);
     return [v, `유령 하객 ${low === high ? low : `${low}~${high}`}명`, !high ? "fits" : low ? "pays" : ""];
@@ -253,5 +267,8 @@ if ("popover" in HTMLElement.prototype) { // 말풍선 기능이 없는 브라�
   // 다른 곳을 누르면 닫는 일은 브라우저가 하지만, iOS 17.0~18.2의 Safari는 닫지 않아(WebKit 버그 267688) 직접 닫는다
   addEventListener("pointerdown", (e) => { if (!e.target.closest("[popover], [popovertarget]")) shut(); });
 }
+
+// 매주 갱신이 밀렸으면 출처 옆에 알린다. 새 주는 늦어도 그 주의 열흘째(수요일)에 더해지므로 11일이 지났으면 밀린 것이다
+if ($("stale") && Date.now() - Date.parse($("stale").dataset.last) > 11 * 864e5) $("stale").hidden = false;
 
 window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다

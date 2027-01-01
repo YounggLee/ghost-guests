@@ -19,7 +19,7 @@ Node 22 이상과 Chrome만 있으면 된다. `cdp.mjs`가 CDP로 실제 마우�
 ```bash
 cd .claude/skills/verify && OUT=$(mktemp -d) && mkdir $OUT/shots
 git show a7b9cbc:web/lib.js > $OUT/old-lib.js         # 파일이 섞였을 때를 흉내 낼 예전 lib.js(byEmpty가 없던 때)
-node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 49단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
+node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 52단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
 node sweep.mjs "<주소>" $OUT 0 2 & node sweep.mjs "<주소>" $OUT 1 2 & wait   # 모든 지역·예식장 화면, 약 2분
 ```
 
