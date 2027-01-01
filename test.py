@@ -34,6 +34,8 @@ class Site(unittest.TestCase):
         self.assertIn("보증 인원 50명인 홀", pages["region/서울-강남외.html"])  # 지역 화면의 그림은 그 지역에서 가장 흔한 값으로 그린다
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
+        self.assertRegex(main, r'유령 하객 없는 홀 <b id="free-n">\d+</b>곳')  # 찾은 것은 스크립트 없이도 읽힌다
+        self.assertRegex(main, r"AI 답변에 이름이 나온 [\d,]+번 중 [\d,]+번은")
         self.assertIn("보증 인원 200명부터 · 2026-09-29 공개", main)  # 홀별 값에는 늘 공개일이 붙는다
         self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
         self.assertIn('href="region/서울-강남외.html"', main)
@@ -61,6 +63,13 @@ class Site(unittest.TestCase):
         self.assertIn('href="../hall/12.html"', region)
         self.assertIn("각 조건의 식대는 문서에서 확인하지 못했습니다", pages["hall/12.html"])
         self.assertIn('식대 미확인</b><span>최대 300명</span>', hall)  # 식대를 모르는 300명 조건이 있어 범위로 나온다는 것을 알린다
+        # GenRank 표시는 그 자료가 나온 페이지로 이어진다: 예식장은 질문, 지역은 그 지역의 질문들, 첫 화면은 웨딩홀 카테고리
+        self.assertEqual(hall.count('href="https://www.genrank.com/ko-kr/q/wedding--daejeon"'), 2)
+        self.assertIn('<a href="https://www.genrank.com/ko-kr/q/wedding--daejeon">대전</a>', region)
+        self.assertIn('href="https://www.genrank.com/ko-kr/c/services-events-wedding"', pages["index.html"])
+        for page in pages.values():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다
+            for text in ('id="late"', 'id="failed"', 'id="stale" data-last="'):
+                self.assertIn(text, page)
         for page in (hall, region):  # 하위 폴더에 올려도 깨지지 않게 사이트 안 링크는 모두 상대 경로다
             self.assertNotRegex(page, r'(href|src)="/')
 

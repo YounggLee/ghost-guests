@@ -4,6 +4,9 @@ import collections, html, json, pathlib, re, shutil, statistics, sys
 ROOT = pathlib.Path(__file__).parent
 BOARD = "https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140"
 SITE = "https://youngglee.github.io/ghost-guests/"  # 공유 그림(og:image)은 전체 주소여야 보인다
+# 자료가 나온 GenRank.com 페이지: 웨딩홀 카테고리와 질문. 화면의 GenRank 표시는 모두 이 둘 중 하나로 이어진다
+CATEGORY = "https://www.genrank.com/ko-kr/c/services-events-wedding"
+QUESTION = "https://www.genrank.com/ko-kr/q/"
 esc = html.escape
 
 
@@ -88,8 +91,8 @@ def choices(venue):
     return f'<div class="offers">{out}</div>'
 
 
-def shared(data, root, here=None):
-    """모든 페이지가 쓰는 값. root는 그 페이지에서 사이트 맨 위로 가는 길, here는 지금 보는 지역이다."""
+def shared(data, root, here=None, genrank=CATEGORY):
+    """모든 페이지가 쓰는 값. root는 그 페이지에서 사이트 맨 위로 가는 길, here는 지금 보는 지역, genrank는 그 화면의 자료가 나온 GenRank.com 페이지다."""
     venues, weeks = data["venues"], data["weeks"]
     count = collections.Counter(v["region"] for v in venues)
     pool = [v for v in venues if v["region"] == here] or venues  # 지역 화면의 그림은 그 지역 홀들로 정한다
@@ -100,6 +103,8 @@ def shared(data, root, here=None):
         "site": SITE,
         "board": esc(BOARD),
         "weeks": f"{weeks[0]} 주부터 {weeks[-1]} 주까지 {len(weeks)}번" if weeks else "측정 주 없음",
+        "last": weeks[-1] if weeks else "",  # 마지막 측정 주. app.js가 오늘과 견줘 갱신이 밀렸는지 알린다
+        "genrank": esc(genrank),
         "regions": "".join(f'<li><a href="{root}region/{slug(r)}.html" data-name="{NAMES[r]}" data-region="{esc(r)}"{current if r == here else ""}>{NAMES[r]}</a></li>' for r in NAMES if count[r])
         or "<li>아직 확인한 예식장이 없습니다.</li>",
         # 예식장 그림: 홀을 고르기 전에는 가장 흔한 보증 인원으로 그린다
@@ -118,14 +123,18 @@ def page(template, data, root=""):
         href = f"{root}hall/{seq(v)}.html" if seq(v) else v["post"]
         return (f'<li data-region="{NAMES[v["region"]]} {esc(v["region"])}" data-place="{esc(place)}">'
                 f'<a href="{esc(href)}">{esc(v["name"])} <small>{NAMES[v["region"]]} · 보증 인원 {v["from"]}명부터 · {esc(v["disclosed"])} 공개</small></a></li>')
+    said = lambda halls: sum(v.get("ai", {}).get("named", 0) for v in halls)  # AI 답변에 이름이 나온 횟수
     return fill(template, {
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
+        # 찾은 것: 어느 조건으로도 유령 하객이 없는 홀의 수와, 답변에 나온 횟수로 본 같은 사실. app.js의 renderExample과 같은 말이어야 한다
+        "free": sum(v["to"] <= 100 for v in venues),
+        "free_of": f"AI 답변에 이름이 나온 {said(venues):,}번 중 {said(v for v in venues if v['from'] > 100):,}번은 어느 조건으로도 유령 하객이 생기는 홀이었습니다.",
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
-        "terms": blob([{"from": v["from"], "to": v["to"], "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v["offers"]]} for v in venues if v.get("offers")]),
+        "terms": blob([{"from": v["from"], "to": v["to"], "named": said([v]), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
         "empty": max(0, common["mode"] - 100),
     })
 
@@ -141,8 +150,8 @@ def site(data, base="/"):
     if new := {v["region"] for v in venues} - NAMES.keys():
         raise ValueError(f"build.py의 NAMES에 없는 지역: {', '.join(sorted(new))}")
 
-    def shell(root, title, description, main):
-        return fill(tpl["_shell"], {**shared(data, root), "title": esc(title), "description": esc(description), "main": main})
+    def shell(root, title, description, main, genrank=CATEGORY):
+        return fill(tpl["_shell"], {**shared(data, root, genrank=genrank), "title": esc(title), "description": esc(description), "main": main})
 
     pages = {
         "index.html": shell("", "유령 하객: 우리 하객 수에 맞는 웨딩홀", "AI 답변에 나온 웨딩홀이 우리 하객 수에 맞는지 봅니다. 오지 않았는데 밥값은 내야 하는 유령 하객이 몇 명인지, 그 밥값이 얼마인지 홀이 공개한 문서로 계산합니다.",
@@ -159,7 +168,10 @@ def site(data, base="/"):
         region_href = f"../region/{slug(region)}.html"
         rows = "".join(f'<li><a href="{v["href"]}"><span>{esc(v["name"])}</span><strong>보증 인원 {span(v)}</strong></a></li>' for v in halls)
         days = sorted({v["disclosed"] for v in halls})  # 목록에는 공개일을 줄마다 적지 않고 범위만 알린다
-        main = fill(tpl["_region"], {**shared(data, "../", region), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls}), "count": len(halls), "region": name})
+        # 이 지역의 홀이 나온 질문들. 동네 이름을 눌러 그 질문의 GenRank.com 페이지로 간다
+        asked = {v["ai"]["slug"]: v["ai"]["question"].split(" 웨딩홀")[0] for v in halls if "ai" in v}
+        links = ", ".join(f'<a href="{QUESTION}{esc(s)}">{esc(place)}</a>' for s, place in asked.items())
+        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls}), "count": len(halls), "region": name})
         pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 수 | 유령 하객",
             f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main)
         for v in halls:
@@ -178,13 +190,13 @@ def site(data, base="/"):
                 "pick_why": "<p>같은 홀이라도 시기나 계약 조건에 따라 보증 인원과 식대가 다릅니다.</p>" if same_hall else "",
                 "disclosed": esc(v["disclosed"]), "post": esc(v["post"]), "region": name, "region_href": region_href, "count": len(halls),
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
-                "slug": esc(ai["slug"]), "question": esc(ai["question"]),
+                "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]),
             })
             path = f"hall/{seq(v)}.html"
             if not seq(v) or path in pages:
                 raise ValueError(f"{v['name']}: 참가격 게시글 번호(boardSeq)가 없거나 겹친다")
             pages[path] = shell("../", f"{v['name']} 보증 인원과 유령 하객 밥값 | 유령 하객",
-                f"{v['name']}({name})의 보증 인원 {span(v)}{about[0]} 홀이 공개한 문서({v['disclosed']} 공개)로 보여 줍니다. {about[1]}", main)
+                f"{v['name']}({name})의 보증 인원 {span(v)}{about[0]} 홀이 공개한 문서({v['disclosed']} 공개)로 보여 줍니다. {about[1]}", main, QUESTION + ai["slug"])
     return pages
 
 

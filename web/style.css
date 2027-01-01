@@ -64,7 +64,7 @@ blockquote { text-wrap: pretty; }
 .nav__logo { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; margin-right: auto; font: var(--display-weight) 18px/1 var(--font-display); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
 .mark { width: 26px; height: 26px; }
 .nav__links { display: flex; gap: var(--s-2); }
-.nav__links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s-2); font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration-color: transparent; }
+.nav__links a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 var(--s-2); font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration-color: transparent; }
 .nav__links a:last-child { padding-right: 0; }
 .nav__links a:hover { text-decoration-color: currentColor; }
 .skip-link { position: absolute; left: 0; top: 50%; z-index: 2; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -81,6 +81,12 @@ blockquote { text-wrap: pretty; }
 .panel { display: grid; gap: 20px; align-content: start; min-width: 0; }
 .panel h1 { font-size: clamp(20px, .57vw + 17.8px, 26px); line-height: 1.3; letter-spacing: -0.025em; }
 .origin { margin: 0; font-size: 14px; line-height: 1.4; }
+/* 안 될 때만 보이는 한 줄: 계산기가 늦거나 오지 못했을 때 */
+.notice { margin: 0; padding: var(--s-2) var(--gut); background: var(--surface); font-size: 14px; text-align: center; }
+.notice button { min-height: 44px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+/* 늦는 동안에는 눌러도 먹지 않는다. 칸 자체는 그대로 둔다: 휴대폰에서는 아래에 붙어 있어 흐리면 뒤가 비치고, 누름을 흘리면 뒤의 링크가 눌린다 */
+body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
+.fact { justify-self: start; margin: 0; font-size: 14px; }
 .source { font-size: 14px; line-height: 1.5; }
 
 /* 하객 수: 큰 숫자와 더하고 빼는 단추, 막대, 바로 고르는 숫자 */
@@ -134,6 +140,7 @@ blockquote { text-wrap: pretty; }
 #pause[aria-pressed="true"]::after { width: 0; height: 0; margin-left: 3px; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent #fff; }
 #pause:focus-visible { outline-color: #fff; outline-offset: -4px; border-radius: 50%; }
 .tag, .legend > span { margin: 0; min-height: 32px; padding: 0 var(--s-3); border-radius: 99px; background: #0c101acc; color: #fff; font-size: 14px; font-weight: 500; line-height: 32px; }
+.wait { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; padding: 0 var(--s-3); border-radius: 99px; background: #0c101acc; color: #fff; font-size: 14px; line-height: 32px; white-space: nowrap; }
 .tag { position: absolute; left: var(--s-3); top: var(--s-3); max-width: calc(100% - 76px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .legend { position: absolute; left: var(--s-3); right: var(--s-3); bottom: var(--s-3); display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; pointer-events: none; }
 .legend > span { display: inline-flex; align-items: center; gap: var(--s-2); padding-left: var(--s-2); }

@@ -16,6 +16,8 @@
         <p id="what-ghost" class="tip" popover>오지 않았는데 밥값은 내야 하는 하객</p>
         <p id="what-whole" class="tip" popover>하객이 적게 와도 이 인원만큼 식대를 내야 합니다. 최소 {{mode}}명으로 적은 홀이 가장 많습니다.</p>
       </div>
+      <button class="what fact" type="button" popovertarget="what-free"><span>AI 답변에 나온 {{total}}곳 중 유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span></button>
+      <p id="what-free" class="tip" popover>{{free_of}}</p>
       <div class="where">
         <p id="regions">지역 고르기</p>
         <form class="find js-only" id="search" role="search">
@@ -30,7 +32,7 @@
         <ul class="regions">{{regions}}</ul>
         {{names}}
       </div>
-      <p class="origin">AI 답변에 나온 웨딩홀 중 공식 문서를 확인한 {{total}}곳 · 출처: GenRank.com, 한국소비자원</p>
+      <p class="origin">AI 답변에 나온 웨딩홀 중 공식 문서를 확인한 {{total}}곳 · 출처: <a href="{{genrank}}">GenRank.com</a>({{weeks}} 측정), 한국소비자원</p>
     </div>
   </div>
 </section>
