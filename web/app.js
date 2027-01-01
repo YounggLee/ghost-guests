@@ -271,4 +271,5 @@ if ("popover" in HTMLElement.prototype) { // 말풍선 기능이 없는 브라�
 // 매주 갱신이 밀렸으면 출처 옆에 알린다. 새 주는 늦어도 그 주의 열흘째(수요일)에 더해지므로 11일이 지났으면 밀린 것이다
 if ($("stale") && Date.now() - Date.parse($("stale").dataset.last) > 11 * 864e5) $("stale").hidden = false;
 
+hide("late", true); // 글꼴처럼 늦게 오는 것이 남아 있어도 계산기가 준비됐으면 바로 지운다
 window.ready = true; // 여기까지 오지 못하면(파일이 섞였거나 오류) 틀이 스크립트 없는 화면으로 되돌린다

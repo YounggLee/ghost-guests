@@ -84,8 +84,8 @@ blockquote { text-wrap: pretty; }
 /* 안 될 때만 보이는 한 줄: 계산기가 늦거나 오지 못했을 때 */
 .notice { margin: 0; padding: var(--s-2) var(--gut); background: var(--surface); font-size: 14px; text-align: center; }
 .notice button { min-height: 44px; margin-left: var(--s-2); padding: 0 var(--s-2); border: 0; background: none; color: inherit; font: inherit; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-body:has(#late:not([hidden])) .guests { pointer-events: none; } /* 늦는 동안에는 눌러도 먹지 않는다 */
-body:has(#late:not([hidden])) .guests > * { opacity: .5; } /* 칸 자체는 흐리지 않는다. 휴대폰에서는 아래에 붙어 있어 뒤가 비친다 */
+/* 늦는 동안에는 눌러도 먹지 않는다. 칸 자체는 그대로 둔다: 휴대폰에서는 아래에 붙어 있어 흐리면 뒤가 비치고, 누름을 흘리면 뒤의 링크가 눌린다 */
+body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 .fact { justify-self: start; margin: 0; font-size: 14px; }
 .source { font-size: 14px; line-height: 1.5; }
 

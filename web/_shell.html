@@ -23,7 +23,7 @@
 <script>
 document.documentElement.classList.add("js");
 { // 계산기(app.js)가 3초 안에 준비되지 않으면 느리다고 알린다. 끝내 오지 못하면 스크립트 없는 화면으로 되돌리고 그렇다고 알린다
-  const show = (id, on) => { const line = document.getElementById(id); if (line) line.hidden = !on; };
+  const show = (id, on) => { const line = document.getElementById(id); if (line && document.querySelector(".guests")) line.hidden = !on; }; // 계산기가 없는 화면(없는 주소, 빈 자료)에서는 알릴 것이 없다
   const slow = setTimeout(() => window.ready || show("late", true), 3000);
   addEventListener("load", () => { clearTimeout(slow); show("late", false); if (!window.ready) { document.documentElement.classList.remove("js"); show("failed", true); } });
 }
