@@ -146,7 +146,7 @@ node --input-type=module -e 'import{readFileSync}from"fs";const v=JSON.parse(rea
 
 | 폭 | 배치 | `style.css`의 자리 |
 |---|---|---|
-| 639 이하(휴대폰) | 한 칸. 그림이 화면 끝까지 닿고, 머리는 화면에 붙지 않는다 | `@media (max-width: 639px)` |
+| 639 이하(휴대폰) | 한 칸. 그림이 화면 끝까지 닿고 낮아진다(가로 1.6 대 세로 1). 첫 화면에 제목, 찾은 것, 유령 하객 밥값, 지역 단추까지 보이게, 그림의 범례와 겹치는 막대와 낱말 풀이는 지역 고르기 아래로 내린다. 머리는 화면에 붙지 않는다 | `@media (max-width: 639px)` |
 | 899 이하 | 하객 수 칸이 화면 아래에 한 줄로 붙어 엄지로 닿는다(홈 막대 자리만큼 띄움). 단추는 44px | `@media (max-width: 899px)`의 `.guests` |
 | 900 이상(PC) | 두 칸. 그림은 왼쪽에 붙어 있고 오른쪽 칸만 올라간다 | `@media (min-width: 900px)`의 `.calc__grid`, `.hall` |
 | 조건 표의 칸 폭 440 이하 | 홀 이름이 윗줄로 올라가고 보증 인원·식대·금액이 아랫줄에 놓인다 | `@container (max-width: 440px)` |
@@ -185,4 +185,4 @@ python3 build.py && python3 web/fonts/subset.py Pretendard-Regular.otf Pretendar
 - 출처: 한국소비자원 [참가격 중요정보 공개(예식장)](https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140). 홀마다 공개일을 적었다
 - `data/venues.json`: 화면에 나오는 값만 담았다. 홀 이름, 지역, 보증 인원, 식대, 공개일, 게시글 주소, 그 홀이 나온 질문과 횟수(`named`/`answers`, 가장 새 주 한 주의 값 `last`)다. 답변 원문은 없다
 
-조사, 코드, 디자인에 Claude Code를 썼다. 디자인은 [taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1의 절차와 검사를 따랐고, 그 스킬의 파일은 싣지 않았다.
+조사, 코드, 디자인에 Claude Code를 썼다. 색과 글꼴, 간격의 값은 [taste-skill](https://github.com/Leonxlnx/taste-skill) 2.5.1에서 뽑은 것(색 linen-harbour, 글꼴 Geist)이고, 그 스킬의 파일은 싣지 않았다. 배치는 그 스킬의 검사를 통과하지 않는다: 그 검사는 구획마다 한 화면을 쓰는 회사 소개 페이지를 전제로 하고, 이 사이트는 그림 옆 한 칸에 계산기를 두는 배치를 골랐다.

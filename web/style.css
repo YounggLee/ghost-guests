@@ -248,7 +248,7 @@ input[type="search"]:focus-visible { outline: 0; border-color: var(--action); bo
 
 /* 예식장 화면: 결과, 조건, 물어볼 말, AI 답변 */
 .crumb { margin: 0; }
-.backlink { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4) 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 99px; background: var(--card); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color 120ms var(--ease); }
+.backlink { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; font-size: 15px; font-weight: 500; text-decoration: none; } /* 단추가 아니라 글 링크다. 단추 모양은 채운 것과 테두리 두 가지뿐 */
 .backlink .ic { transition: transform 150ms var(--ease); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s-2); margin: 0; }
 .facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); font-size: 14px; }
@@ -309,7 +309,7 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .aiq small { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {
   .aiq:hover { transform: translateY(-2px); border-color: var(--line-strong); }
-  .backlink:hover { background: var(--surface); }
+  .backlink:hover { color: var(--action); }
   .backlink:hover .ic { transform: translateX(-3px); }
 }
 
@@ -325,7 +325,12 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .lead { margin-top: var(--s-3); max-width: 62ch; }
 
 @media (max-width: 639px) {
-  .room { margin-inline: calc(-1 * var(--gut)); border-radius: 0; }
+  /* 휴대폰 첫 화면에 지역 단추까지 보이게: 그림을 낮추고, 그림의 범례와 겹치는 막대와 낱말 풀이는 지역 고르기 아래로 내린다 */
+  .room { margin-inline: calc(-1 * var(--gut)); border-radius: 0; aspect-ratio: 1.6; }
+  #hero .panel > .split { order: 1; } /* 첫 화면에서만. 예식장 화면의 막대는 금액 바로 아래에 있어야 한다 */
+  .saved:has(#saved-none:not([hidden])) { order: 2; }
+  .finding { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); align-items: baseline; }
+  .finding > .what, .finding > small { grid-column: 1 / -1; }
   .tag { left: var(--gut); }
   .legend { left: var(--gut); right: var(--gut); }
   .panel h1 { margin-top: calc(-1 * var(--s-2)); }

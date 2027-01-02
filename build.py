@@ -156,6 +156,7 @@ def shared(data, root, here=None, genrank=CATEGORY):
         "board": esc(BOARD),
         "weeks": f"{weeks[0]} 주부터 {weeks[-1]} 주까지 {len(weeks)}번" if weeks else "측정 주 없음",
         "last": weeks[-1] if weeks else "",  # 마지막 측정 주. app.js가 오늘과 견줘 갱신이 밀렸는지 알린다
+        "until": f"{weeks[-1]} 주까지 {len(weeks)}번" if weeks else "측정 주 없음",  # 첫 화면 맨 위에 한 줄로 들어가는 짧은 꼴
         "genrank": esc(genrank),
         "regions": "".join(f'<li><a href="{root}region/{slug(r)}.html" data-name="{NAMES[r]}" data-region="{esc(r)}"{current if r == here else ""}>{NAMES[r]}</a></li>' for r in NAMES if count[r])
         or "<li>아직 확인한 예식장이 없습니다.</li>",
