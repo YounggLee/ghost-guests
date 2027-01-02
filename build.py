@@ -250,7 +250,7 @@ def site(data, base="/"):
                 # 스크립트가 돌기 전에도 읽히게 하객 100명 기준의 물어볼 말과 식대 합계를 넣어 둔다
                 "ask": ask(first["kind"], 100), "total": f"확인한 식대 중 최소 {won(first['total'])}" if first["total"] else "문서에서 확인하지 못했습니다",
                 # 가장 새 주 한 주의 값. 매주 바뀐다
-                "recent": f'<span class="aiq__q">{data["weeks"][-1]} 주에는 {ai["last"][1]}개 중 {ai["last"][0]}개</span>' if ai.get("last") else "",
+                "recent": f'<span class="aiq__q">{data["weeks"][-1]} 주에는 {ai["last"][1]}개\u00a0중\u00a0{ai["last"][0]}개</span>' if ai.get("last") else "",
                 "also": f'<p class="also"><a href="../{qpath(ai["slug"])}">같은 질문에 나온 다른 홀 {others}곳</a></p>' if others else "",
                 # 결과를 보고 바로 할 일: 지도에서 전화번호를 찾아 건다
                 "go": "" if v["name"] in UNLISTED else f'<a class="btn btn--primary" href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>지도에서 전화·위치 보기<span class="sr"> (새 창)</span></a> ',

@@ -116,6 +116,7 @@ function renderExample() {
   // 저장한 곳이 없으면 무엇이 나오는 자리인지 한 줄로 알린다. 저장이 막힌 브라우저에서는 자리째 숨긴다. 예전에 받아 둔 화면에는 안내 줄이 없다
   if ($("saved-none")) { $("saved").hidden = !canKeep; $("saved-none").hidden = list.length > 0; }
   else $("saved").hidden = !list.length;
+  hide("saved-src", !list.length); // 줄마다의 AI 답변 횟수가 있을 때만 그 출처를 보인다
   $("saved-list").replaceChildren(...list.map(([hall, saved]) => {
     // 자료가 바뀌어 없는 조건 번호가 남았으면 고르지 않은 것으로 본다. 예식장 화면도 그렇게 연다
     const rest = hall.to > Math.max(0, ...hall.offers.map((o) => o.guarantee)), offer = saved != null && (saved < hall.offers.length || (rest && saved === hall.offers.length)) ? saved : null;
@@ -123,7 +124,7 @@ function renderExample() {
     const to = new URL(`hall/${hall.seq}.html`, location.href);
     if (offer != null) to.searchParams.set("offer", offer);
     // 다시 열 때마다 달라지는 값: 가장 새 주 한 주의 AI 답변에 이름이 나온 수
-    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high, hall.last && `${$("stale")?.dataset.last || "최근"} 주 AI 답변 ${hall.last[1]}개 중 ${hall.last[0]}개`);
+    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high, hall.last && `${$("stale")?.dataset.last || "최근"} 주 AI 답변 ${hall.last[1]}개\u00a0중\u00a0${hall.last[0]}개`);
   }));
 }
 

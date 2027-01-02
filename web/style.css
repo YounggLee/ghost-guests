@@ -305,9 +305,7 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .saved:has(#saved-none:not([hidden])) { order: 1; }
 .origin { order: 2; }
 .saved[hidden] { display: none; }
-#saved-none, .saved small { margin: 0; font-size: 14px; color: var(--muted); }
-#saved-list:empty + small { display: none; }
-.btn[aria-pressed="true"] { background: var(--surface); }
+#saved-none, .saved small { margin: 0; font-size: 14px; color: var(--muted); }.btn[aria-pressed="true"] { background: var(--surface); }
 .btn[aria-pressed="true"] .ic { fill: currentColor; } /* 저장한 홀은 책갈피를 채워 보인다 */
 .panel > .btn-row { margin-top: 0; }
 .aiq small { color: var(--muted); }
