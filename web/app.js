@@ -123,7 +123,7 @@ function renderExample() {
     const to = new URL(`hall/${hall.seq}.html`, location.href);
     if (offer != null) to.searchParams.set("offer", offer);
     // 다시 열 때마다 달라지는 값: 가장 새 주 한 주의 AI 답변에 이름이 나온 수
-    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high, hall.last && `최근 주 AI 답변 ${hall.last[1]}개 중 ${hall.last[0]}개`);
+    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high, hall.last && `${$("stale")?.dataset.last || "최근"} 주 AI 답변 ${hall.last[1]}개 중 ${hall.last[0]}개`);
   }));
 }
 
@@ -191,6 +191,7 @@ function renderHall() {
 // 지역과 질문 화면의 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계, AI 답변순이면 답변에 나온 수
 function renderList() {
   for (const button of all("[data-sort]")) button.setAttribute("aria-pressed", button.dataset.sort === order);
+  hide("ai-src", order !== "ai"); // 줄마다 AI 답변 횟수가 보일 때만 그 출처와 측정 주를 목록 위에 둔다
   if ($("free-n")) $("free-n").textContent = venues.filter((v) => v.to <= n).length; // 지역 화면의 "이 가운데 유령 하객 없는 곳"
   // AI 답변순은 그 홀이 나온 질문의 답변에 이름이 많이 나온 순이다(GenRank 답변 횟수)
   const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : order === "ai" ? [...venues].sort((a, b) => b.ai.named / (b.ai.answers || 1) - a.ai.named / (a.ai.answers || 1)).map((v) => [v, `답변 ${v.ai.answers}개 중 ${v.ai.named}개`, ""]) : byEmpty(venues, n).map((v) => {

@@ -15,6 +15,8 @@
           </div>
         </div>
         <ul class="shades js-only" aria-label="막대 읽는 법"><li><i></i>온 하객</li><li><i></i>유령 하객</li><li><i></i>조건에 따라 더</li></ul>
+        <!-- AI 답변순으로 볼 때 줄마다의 횟수 바로 위에 출처와 측정 주를 둔다. 다른 순서에서는 보이지 않는다(app.js) -->
+        <p id="ai-src" class="src"{{src_hidden}}>답변 횟수 출처: <a href="{{genrank}}">GenRank.com</a>, {{weeks}} 측정</p>
         <ul id="list" class="rows" data-base="{{sort}}">{{rows}}</ul>
       </div>
       <p class="source">보증 인원과 금액은 각 홀이 문서를 공개한 날({{dates}}) 기준이고, 공개일은 홀을 누르면 나옵니다. 식대 합계는 식대를 확인한 조건 가운데 가장 적은 값입니다. 출처: <a href="{{board}}">한국소비자원 참가격</a>. 실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.</p>
