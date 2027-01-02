@@ -96,10 +96,21 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  // 찾은 것: 어느 조건으로도 유령 하객이 없는 홀의 수. 말풍선에는 답변에 이름이 나온 횟수로 본 같은 사실을 적는다(build.py의 free_of와 같은 말)
-  const said = (halls) => halls.reduce((sum, v) => sum + v.named, 0).toLocaleString("ko-KR");
-  $("free-n").textContent = terms.filter((v) => v.to <= n).length;
-  $("what-free").textContent = `AI 답변에 이름이 나온 ${said(terms)}번 중 ${said(terms.filter((v) => v.from > n))}번은 어느 조건으로도 유령 하객이 생기는 홀이었습니다.`;
+  if ($("paid-n")) {
+    // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
+    const group = (halls) => {
+      const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
+      return { halls: halls.length, named: named.toLocaleString("ko-KR"), answers: answers.toLocaleString("ko-KR"), rate: answers ? Math.round((100 * named) / answers) : null };
+    };
+    const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
+    for (const [id, g] of [["paid", paid], ["free", free]]) {
+      $(`${id}-n`).textContent = g.halls;
+      $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
+      $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
+    }
+    $("what-free").textContent = `유령 하객이 생기는 홀 ${paid.halls}곳은 답변 ${paid.answers}개 중 ${paid.named}개에, 없는 홀 ${free.halls}곳은 답변 ${free.answers}개 중 ${free.named}개에 이름이 나왔습니다. 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 비율 줄이 없다. 홀 수만 다시 센다
+  if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
   const list = Object.entries(kept.saved).map(([seq, offer]) => [terms.find((v) => v.seq === seq), offer]).filter(([v]) => v);
@@ -112,6 +123,19 @@ function renderExample() {
     if (offer != null) to.searchParams.set("offer", offer);
     return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high);
   }));
+}
+
+// 첫 화면에서 바로 답을 본다: 지금 하객 수로 유령 하객이 없는 홀을 찾기 결과 자리에 늘어놓는다
+let listed = false;
+function listFree() {
+  const ok = new Set(terms.filter((v) => v.to <= n).map((v) => v.seq));
+  const found = halls.filter((h) => ok.has(new URL(h.li.querySelector("a").href).pathname.match(/(\d+)\.html$/)?.[1]));
+  listed = true;
+  $("q").value = "";
+  $("found").parentNode.hidden = false;
+  $("found").replaceChildren(...found.map((place) => place.li.cloneNode(true)));
+  $("found-n").textContent = `하객 ${n}명에게 유령 하객 없는 홀 ${found.length}곳 · 출처: 한국소비자원 참가격`;
+  $("none").hidden = true;
 }
 
 // 목록의 한 줄: 이름, 숫자 하나, 막대 세 칸(온 하객, 모든 조건에서 생기는 유령 하객, 조건에 따라 더 생기는 유령 하객)
@@ -164,7 +188,7 @@ function renderHall() {
 // 지역 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계
 function renderList() {
   for (const button of all("[data-sort]")) button.setAttribute("aria-pressed", button.dataset.sort === order);
-  if ($("free-n")) $("free-n").textContent = venues.filter((v) => v.to <= n).length;
+  if ($("free-n")) $("free-n").textContent = venues.filter((v) => v.to <= n).length; // 지역 화면의 "이 가운데 유령 하객 없는 곳"
   const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : byEmpty(venues, n).map((v) => {
     const [low, high] = empties(v, n);
     return [v, `유령 하객 ${low === high ? low : `${low}~${high}`}명`, !high ? "fits" : low ? "pays" : ""];
@@ -264,7 +288,10 @@ if ($("share")) {
 
 if ($("q")) {
   const q = $("q");
+  if ($("free")) $("free").disabled = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 꺼 둔다
+  if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
   q.oninput = () => {
+    listed = false;
     const word = q.value.trim(), areas = search(regions, word), found = [...areas, ...search(halls, word)];
     $("found").parentNode.hidden = !word;
     $("found").replaceChildren(...found.map((place) => place.li.cloneNode(true)));
