@@ -22,7 +22,7 @@ const keep = (change) => {
 };
 
 let n = guestsFrom(url.searchParams.get("guests") ?? kept.guests); // 주소에 하객 수가 없으면 지난번 값으로 연다
-const base = $("list")?.dataset.sort === "ai" ? "ai" : "fit"; // 질문 화면은 AI 답변순으로, 지역 화면은 유령 하객순으로 연다
+const base = $("list")?.dataset.base === "ai" ? "ai" : "fit"; // 질문 화면은 AI 답변순으로, 지역 화면은 유령 하객순으로 연다
 let order = ["fit", "total", "ai"].includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : base;
 const picked = $("list") ? null : venues[0]; // 예식장 화면에서만 홀 하나를 본다. 첫 화면과 지역 화면의 그림은 가장 흔한 보증 인원으로 그린다
 // 예식장 화면에서 고른 홀과 조건의 번호. 고르지 않았으면 금액이 가장 적게 나오는 조건으로 계산한다
@@ -293,7 +293,8 @@ if ($("share")) {
 if ($("q")) {
   const q = $("q");
   if ($("free")) $("free").disabled = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 꺼 둔다
-  if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
+  // 목록은 이 단추보다 앞(지역 고르기 칸)에 생긴다. 키보드와 화면 읽기가 바로 이어 읽게 첫 줄로 옮긴다
+  if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); $("found").querySelector("a")?.focus({ preventScroll: true }); };
   q.oninput = () => {
     listed = false;
     const word = q.value.trim(), areas = search(regions, word), found = [...areas, ...search(halls, word)];

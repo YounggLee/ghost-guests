@@ -226,7 +226,7 @@ def site(data, base="/"):
         # 이 지역의 홀이 나온 질문들. 동네 이름을 눌러 그 질문의 GenRank.com 페이지로 간다
         asked = {v["ai"]["slug"]: v["ai"]["question"].split(" 웨딩홀")[0] for v in halls if "ai" in v}
         links = ", ".join(f'<a href="{QUESTION}{esc(s)}">{esc(place)}</a>' for s, place in asked.items())
-        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "head": f"{name} 웨딩홀 {len(halls)}곳", "fact": "이 가운데", "sort": "fit", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls}), "count": len(halls), "region": name})
+        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "head": f"{name} 웨딩홀 {len(halls)}곳", "fact": "이 가운데", "sort": "fit", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
         pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 수 | 유령 하객",
             f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main, path=f"region/{slug(region)}.html", og=picture)
         for v in halls:

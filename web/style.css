@@ -188,7 +188,7 @@ button.rate:enabled > b { text-decoration: underline; text-decoration-color: var
 .bar--big { height: 18px; gap: 3px; }
 .key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 14px; }
 .key svg { width: 14px; height: 20px; margin-right: 6px; vertical-align: -4px; }
-/* 좁은 화면에서는 세 낱말이 한 줄에 놓이게 물음표 대신 점선 밑줄로 누를 수 있음을 알린다 */
+/* 휴대폰 폭(390)에서 세 낱말이 한 줄에 놓이게 물음표 대신 점선 밑줄로 누를 수 있음을 알린다 */
 @media (max-width: 480px) {
   .key { gap: 0 10px; font-size: 13px; }
   .key svg { margin-right: 4px; }

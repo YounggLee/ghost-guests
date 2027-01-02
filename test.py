@@ -35,7 +35,7 @@ class Site(unittest.TestCase):
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         # 찾은 것은 스크립트 없이도 읽힌다: 전체 3곳 중 하객 100명에 유령 하객이 없는 홀은 라홀 1곳
-        self.assertIn('<span>전체 3곳 중</span><span class="meter"><i id="free-bar" style="width:33%"></i></span><b><span id="free-n">1</span>곳</b>', main)
+        self.assertIn('전체 3곳 중</span><span class="meter"><i id="free-bar" style="width:33%"></i></span><b><span id="free-n">1</span>곳</b>', main)
         self.assertIn("하객 100명이면 그 0곳 중 0곳, 전체 3곳 중 1곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.", main)
         # 자주 나온 홀은 답변 10개 중 8개 이상에 이름이 나온 홀이다: 24/30은 들고 23/30은 들지 않는다. 막대는 그 무리에서 유령 하객이 없는 홀의 비율(반올림은 화면의 Math.round와 같게)
         halls = [{"from": 200, "to": 200, "ai": {"named": 24, "answers": 30}}, {"from": 50, "to": 100, "ai": {"named": 30, "answers": 30}}, {"from": 50, "to": 50, "ai": {"named": 23, "answers": 30}}, {"from": 80, "to": 150, "ai": {"named": 0, "answers": 0}}] + [{"from": 300, "to": 300, "ai": {"named": 1, "answers": 30}}] * 4
@@ -73,11 +73,11 @@ class Site(unittest.TestCase):
         self.assertIn('href="../hall/12.html"', region)
         # 질문마다 열리는 화면: 그 질문의 답변에 나온 홀을 많이 나온 순으로, 답변에 나온 수와 함께. 예식장 화면에서 이어진다
         asked = pages["q/daejeon.html"]
-        for text in ("<title>“대전 웨딩홀 추천해 줘” AI 답변에 나온 웨딩홀 | 유령 하객</title>", "공식 문서를 확인한 3곳 가운데 유령 하객 없는 곳 <b id=\"free-n\">1</b>곳", 'data-sort="ai"', "<strong>답변 24개 중 8개</strong>",
+        for text in ("<title>“대전 웨딩홀 추천해 줘” AI 답변에 나온 웨딩홀 | 유령 하객</title>", "공식 문서를 확인한 3곳 가운데 유령 하객 없는 곳 <b id=\"free-n\">1</b>곳", 'id="list" class="rows" data-base="ai"', "<strong>답변 24개 중 8개</strong>",
                      'href="https://www.genrank.com/ko-kr/q/wedding--daejeon"', 'href="../hall/13.html"', 'data-sort="ai" aria-pressed="false">AI 답변순</button>'):
             self.assertIn(text, asked)
         self.assertIn('<a href="../q/daejeon.html">같은 질문에 나온 다른 홀 2곳</a>', hall)
-        self.assertIn('data-sort="fit">', region)
+        self.assertIn('id="list" class="rows" data-base="fit"', region)  # 순서 단추와 같은 속성(data-sort)을 쓰면 목록이 단추로 잡힌다
         # 공유 그림은 지역마다 다르고, 예식장 화면은 그 지역의 그림을 쓴다. 찍어 둔 그림이 없는 화면은 모두가 쓰는 그림
         self.assertIn('property="og:image" content="https://youngglee.github.io/ghost-guests/og/%EB%8C%80%EC%A0%84.jpg"', region)
         self.assertIn('property="og:image" content="https://youngglee.github.io/ghost-guests/og/%EB%8C%80%EC%A0%84.jpg"', hall)
