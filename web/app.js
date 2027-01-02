@@ -96,25 +96,25 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  if ($("paid-n")) {
-    // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
-    const group = (halls) => {
-      const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
-      return { halls: halls.length, named: named.toLocaleString("ko-KR"), answers: answers.toLocaleString("ko-KR"), rate: answers ? Math.round((100 * named) / answers) : null };
-    };
-    const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
-    for (const [id, g] of [["paid", paid], ["free", free]]) {
-      $(`${id}-n`).textContent = g.halls;
-      $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
-      $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
-    }
-    $("what-free").textContent = `유령 하객이 생기는 홀 ${paid.halls}곳은 답변 ${paid.answers}개 중 ${paid.named}개에, 없는 홀 ${free.halls}곳은 답변 ${free.answers}개 중 ${free.named}개에 이름이 나왔습니다. 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
-  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 비율 줄이 없다. 홀 수만 다시 센다
+  if ($("top-paid")) {
+    // 찾은 것: 질문마다 AI 답변에 가장 많이 나온 홀(문서를 확인한 홀 가운데) 중 유령 하객이 생기는 홀의 수(build.py의 tops와 같은 값, 같은 말)
+    const best = new Map();
+    for (const v of terms) if (v.q && (!best.has(v.q) || v.named > best.get(v.q).named)) best.set(v.q, v);
+    const top = [...best.values()], paid = top.filter((v) => v.from > n).length, free = top.filter((v) => v.to <= n).length, none = terms.filter((v) => v.to <= n).length;
+    const share = (part, whole) => (whole ? Math.round((100 * part) / whole) : 0);
+    $("top-all").textContent = top.length;
+    $("top-paid").textContent = paid;
+    $("top-bar").style.width = `${share(paid, top.length)}%`;
+    $("free-n").textContent = none;
+    $("free-bar").style.width = `${share(none, terms.length)}%`;
+    $("what-free").textContent = `질문 ${top.length}개마다 공식 문서를 확인한 홀 가운데 AI 답변에 가장 많이 나온 홀을 봤습니다. ${paid}곳은 어느 조건으로도 유령 하객이 생기고, ${free}곳은 생기지 않고, ${top.length - paid - free}곳은 조건에 따라 다릅니다.`;
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 이 줄들이 없다. 홀 수만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
   const list = Object.entries(kept.saved).map(([seq, offer]) => [terms.find((v) => v.seq === seq), offer]).filter(([v]) => v);
-  $("saved").hidden = !list.length;
+  if ($("saved-none")) $("saved-none").hidden = list.length > 0; // 저장한 곳이 없으면 무엇이 나오는 자리인지 한 줄로 알린다
+  else $("saved").hidden = !list.length; // 예전에 받아 둔 화면
   $("saved-list").replaceChildren(...list.map(([hall, saved]) => {
     // 자료가 바뀌어 없는 조건 번호가 남았으면 고르지 않은 것으로 본다. 예식장 화면도 그렇게 연다
     const rest = hall.to > Math.max(0, ...hall.offers.map((o) => o.guarantee)), offer = saved != null && (saved < hall.offers.length || (rest && saved === hall.offers.length)) ? saved : null;

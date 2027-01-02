@@ -16,18 +16,19 @@
         <p id="what-ghost" class="tip" popover>오지 않았는데 밥값은 내야 하는 하객</p>
         <p id="what-whole" class="tip" popover>하객이 적게 와도 이 인원만큼 식대를 내야 합니다. 최소 {{mode}}명으로 적은 홀이 가장 많습니다.</p>
       </div>
-      <!-- 찾은 것: 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(GenRank 답변 횟수 ÷ 답변 수). 하객 수에 맞춰 app.js가 다시 센다.
+      <!-- 찾은 것: 질문마다 AI 답변에 가장 많이 나온 홀(GenRank 답변 횟수) 가운데 유령 하객이 생기는 홀의 수. 하객 수에 맞춰 app.js가 다시 센다.
            아랫줄을 누르면 지금 하객 수로 유령 하객이 없는 홀의 목록이 나온다 -->
       <div class="rates">
-        <button class="what" type="button" popovertarget="what-free"><span>AI 답변에 이름이 나온 비율</span></button>
+        <button class="what" type="button" popovertarget="what-free"><span>질문마다 AI 답변에 가장 많이 나온 홀</span></button>
         <p id="what-free" class="tip" popover>{{free_of}}</p>
-        <p class="rate pays"><span>유령 하객 생기는 홀 <b id="paid-n">{{paid}}</b>곳</span><span class="meter"><i id="paid-bar" style="width:{{paid_width}}%"></i></span><b id="paid-rate">{{paid_rate}}</b></p>
-        <button class="rate fits" id="free" type="button" disabled><span>유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span><span class="meter"><i id="free-bar" style="width:{{free_width}}%"></i></span><b id="free-rate">{{free_rate}}</b></button>
+        <p class="rate pays"><span>유령 하객 생기는 홀</span><span class="meter"><i id="top-bar" style="width:{{top_rate}}%"></i></span><span><b id="top-all">{{top_all}}</b>곳 중 <b id="top-paid">{{top_paid}}</b>곳</span></p>
+        <button class="rate fits" id="free" type="button" disabled><span>전체에서 유령 하객 없는 홀</span><span class="meter"><i id="free-bar" style="width:{{free_rate}}%"></i></span><span>{{total}}곳 중 <b id="free-n">{{free}}</b>곳</span></button>
         <small>출처: <a href="{{genrank}}">GenRank.com</a>, {{weeks}} 측정</small>
       </div>
       <!-- 다시 여는 때: 예식장 화면에서 [저장]한 홀이 여기에 지금 하객 수로 나란히 나온다(app.js의 kept, 기기의 localStorage). 저장한 홀이 없으면 숨는다 -->
-      <section id="saved" class="saved" aria-labelledby="saved-h" hidden>
+      <section id="saved" class="saved js-only" aria-labelledby="saved-h">
         <p id="saved-h">저장한 예식장</p>
+        <p id="saved-none">예식장 화면에서 저장한 곳이 여기에 나옵니다.</p>
         <ul id="saved-list" class="rows"></ul>
       </section>
       <div class="where">

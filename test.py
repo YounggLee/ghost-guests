@@ -34,11 +34,13 @@ class Site(unittest.TestCase):
         self.assertIn("보증 인원 50명인 홀", pages["region/서울-강남외.html"])  # 지역 화면의 그림은 그 지역에서 가장 흔한 값으로 그린다
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
-        # 찾은 것은 스크립트 없이도 읽힌다: 가홀(100명)과 다홀(150명)은 하객 100명에서 하나는 없는 홀, 하나는 생기는 홀이다
-        self.assertRegex(main, r'유령 하객 없는 홀 <b id="free-n">\d+</b>곳')
-        self.assertRegex(main, r"유령 하객이 생기는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에, 없는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에 이름이 나왔습니다")
-        self.assertEqual(build.rates([{"from": 200, "to": 200, "ai": {"named": 15, "answers": 30}}, {"from": 50, "to": 100, "ai": {"named": 1, "answers": 8}}, {"from": 80, "to": 150, "ai": {"named": 30, "answers": 30}}], 100)[:2],
-                         ({"halls": 1, "named": 15, "answers": 30, "rate": "50%", "width": 50}, {"halls": 1, "named": 1, "answers": 8, "rate": "13%", "width": 13}))  # 12.5%는 올린다(화면의 Math.round와 같게)
+        # 찾은 것은 스크립트 없이도 읽힌다: 질문마다 가장 많이 나온 홀 가운데 유령 하객이 생기는 홀의 수
+        self.assertRegex(main, r'유령 하객 생기는 홀</span>.*<b id="top-all">\d+</b>곳 중 <b id="top-paid">\d+</b>곳')
+        self.assertRegex(main, r'유령 하객 없는 홀</span>.*곳 중 <b id="free-n">\d+</b>곳')
+        halls = [{"from": 200, "to": 200, "ai": {"slug": "a", "named": 15}}, {"from": 50, "to": 100, "ai": {"slug": "a", "named": 20}}, {"from": 80, "to": 150, "ai": {"slug": "b", "named": 30}}, {"from": 300, "to": 300, "ai": {"slug": "c", "named": 1}}, {"from": 50, "to": 50, "ai": {"slug": "c", "named": 1}}]
+        top = build.tops(halls, 100)  # 질문 a는 100명에 맞는 홀, b는 조건에 따라 다른 홀, c는 횟수가 같아 먼저 나온 300명 홀이 가장 많이 나온 홀이다
+        self.assertEqual({k: top[k] for k in ("all", "paid", "rate", "free", "free_rate")}, {"all": 3, "paid": 1, "rate": 33, "free": 2, "free_rate": 40})
+        self.assertIn("1곳은 어느 조건으로도 유령 하객이 생기고, 1곳은 생기지 않고, 1곳은 조건에 따라 다릅니다", top["of"])
         # 예식장 화면의 첫 HTML에도 하객 100명 기준의 물어볼 말과 줄마다의 값이 들어 있다(web/calc.js와 같은 판정)
         self.assertEqual([build.fit(v, 100)["kind"] for v in ({"from": 50, "to": 100, "offers": []}, {"from": 80, "to": 150, "offers": []}, {"from": 150, "to": 150, "offers": []}, {"from": 150, "to": 200, "offers": [{"guarantee": 150, "meal": 1}]})], ["fits", "depends", "unknown", "pays"])
         self.assertIn("https://youngglee.github.io/ghost-guests/hall/11.html", pages["sitemap.xml"])
@@ -75,7 +77,7 @@ class Site(unittest.TestCase):
         self.assertIn('href="https://www.genrank.com/ko-kr/c/services-events-wedding"', pages["index.html"])
         # 다시 찾아올 이유: 예식장 화면의 저장 단추와 첫 화면의 저장한 예식장 자리. 이어서 하기: 전화번호를 찾을 지도 검색
         self.assertIn('id="save" class="btn btn--secondary" type="button" aria-pressed="false" data-seq="11" hidden', hall)
-        self.assertIn('<section id="saved" class="saved" aria-labelledby="saved-h" hidden>', pages["index.html"])
+        self.assertIn('<section id="saved" class="saved js-only" aria-labelledby="saved-h">', pages["index.html"])
         self.assertIn('"seq": "11"', pages["index.html"])
         self.assertIn('href="https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20', hall)
         for path, page in pages.items():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다
