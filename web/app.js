@@ -22,7 +22,8 @@ const keep = (change) => {
 };
 
 let n = guestsFrom(url.searchParams.get("guests") ?? kept.guests); // 주소에 하객 수가 없으면 지난번 값으로 연다
-let order = url.searchParams.get("sort") === "total" ? "total" : "fit";
+const base = $("list")?.dataset.sort === "ai" ? "ai" : "fit"; // 질문 화면은 AI 답변순으로, 지역 화면은 유령 하객순으로 연다
+let order = ["fit", "total", "ai"].includes(url.searchParams.get("sort")) ? url.searchParams.get("sort") : base;
 const picked = $("list") ? null : venues[0]; // 예식장 화면에서만 홀 하나를 본다. 첫 화면과 지역 화면의 그림은 가장 흔한 보증 인원으로 그린다
 // 예식장 화면에서 고른 홀과 조건의 번호. 고르지 않았으면 금액이 가장 적게 나오는 조건으로 계산한다
 // shortcut: 조건을 순서 번호로 가리킨다. 자료에서 조건 순서가 바뀌면 전에 공유한 주소가 다른 조건을 보인다. 그때는 이름으로 가리키게 바꾼다
@@ -80,7 +81,8 @@ function bar(el, f, sure = 0) {
   el.dataset.kind = f.kind;
   const ghosts = f.kind === "fits" ? [0, 0] : f.kind === "depends" ? [sure, f.empty - sure] : [f.empty, 0];
   // 칸이 둘뿐인 막대(첫 화면, 예전에 받아 둔 화면)에서는 두 값을 합쳐 유령 하객이 빠지지 않게 한다
-  (el.children.length === 3 ? [n, ...ghosts] : [n, ghosts[0] + ghosts[1]]).forEach((grow, i) => { el.children[i].style.flexGrow = grow; });
+  // 0명인 칸은 숨긴다. 칸 사이 틈만 남아 막대 끝이 비어 보이지 않게
+  (el.children.length === 3 ? [n, ...ghosts] : [n, ghosts[0] + ghosts[1]]).forEach((grow, i) => { el.children[i].style.flexGrow = grow; el.children[i].hidden = !grow; });
 }
 
 // 홀을 고르기 전: 그림은 자료에서 가장 흔한 보증 인원으로 그리고, 첫 화면의 금액은 유령 하객이 생기는 홀들의 중앙값을 적는다
@@ -97,20 +99,16 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  if ($("paid-n")) {
-    // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
-    const group = (halls) => {
-      const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
-      return { halls: halls.length, rate: answers ? Math.round((100 * named) / answers) : null };
-    };
-    const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
-    for (const [id, g] of [["paid", paid], ["free", free]]) {
-      $(`${id}-n`).textContent = g.halls;
-      $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
-      $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
+  if ($("often-n")) {
+    // 찾은 것: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 지금 하객 수에 유령 하객이 없는 홀을 전체와 견준다(build.py의 often과 같은 값, 같은 말)
+    const top = terms.filter((v) => v.answers && v.named * 5 >= v.answers * 4), free = (halls) => halls.filter((v) => v.to <= n).length;
+    for (const [count, bar, halls] of [["often-free", "often-bar", top], ["free-n", "free-bar", terms]]) {
+      $(count).textContent = free(halls);
+      $(bar).style.width = `${halls.length ? Math.round((100 * free(halls)) / halls.length) : 0}%`;
     }
-    $("what-free").textContent = `${paid.halls ? `유령 하객이 생기는 홀 ${paid.halls}곳은 한 곳당 평균 답변의 ${paid.rate}%에` : "유령 하객이 생기는 홀은 없고"}, ${free.halls ? `없는 홀 ${free.halls}곳은 평균 ${free.rate}%에 이름이 나왔습니다.` : "없는 홀도 없습니다."} 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
-  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 비율 줄이 없다. 홀 수만 다시 센다
+    $("often-n").textContent = top.length;
+    $("what-free").textContent = `답변 10개 중 8개 이상에 이름이 나온 홀을 자주 나온 홀로 셌습니다. 하객 ${n}명이면 그 ${top.length}곳 중 ${free(top)}곳, 전체 ${terms.length}곳 중 ${free(terms)}곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.`;
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면은 줄의 모양이 다르다. 홀 수만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
@@ -124,7 +122,8 @@ function renderExample() {
     const { v, f, kind } = judge(hall, offer), high = empties(v, n)[1], low = kind === "upto" ? empties(hall, n)[0] : empties(v, n)[0]; // 식대를 모르는 조건은 가장 낮은 보증 인원만큼만 확실하다
     const to = new URL(`hall/${hall.seq}.html`, location.href);
     if (offer != null) to.searchParams.set("offer", offer);
-    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high);
+    // 다시 열 때마다 달라지는 값: 가장 새 주 한 주의 AI 답변에 이름이 나온 수
+    return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high, hall.last && `최근 주 AI 답변 ${hall.last[1]}개 중 ${hall.last[0]}개`);
   }));
 }
 
@@ -141,14 +140,15 @@ function listFree() {
   $("none").hidden = true;
 }
 
-// 목록의 한 줄: 이름, 숫자 하나, 막대 세 칸(온 하객, 모든 조건에서 생기는 유령 하객, 조건에 따라 더 생기는 유령 하객)
-function row(title, href, text, color, low, high) {
+// 목록의 한 줄: 이름(아래에 덧붙이는 말 note), 숫자 하나, 막대 세 칸(온 하객, 모든 조건에서 생기는 유령 하객, 조건에 따라 더 생기는 유령 하객)
+function row(title, href, text, color, low, high, note) {
   const li = document.createElement("li"), a = document.createElement("a"), name = document.createElement("span"), state = document.createElement("strong"), line = document.createElement("span");
   name.textContent = title;
   state.textContent = text;
   state.className = color;
   line.className = "bar bar--3";
-  for (const grow of [n, low, high - low]) line.appendChild(document.createElement("i")).style.flexGrow = grow;
+  if (note) name.appendChild(document.createElement("small")).textContent = note;
+  for (const grow of [n, low, high - low]) Object.assign(line.appendChild(document.createElement("i")), { hidden: !grow }).style.flexGrow = grow;
   a.href = href;
   a.append(name, state, line);
   li.append(a);
@@ -188,11 +188,12 @@ function renderHall() {
   }
 }
 
-// 지역 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계
+// 지역과 질문 화면의 목록. 한 줄에 숫자 하나: 유령 하객순이면 유령 하객 수(문서의 보증 인원 범위로 센 값), 식대 합계순이면 합계, AI 답변순이면 답변에 나온 수
 function renderList() {
   for (const button of all("[data-sort]")) button.setAttribute("aria-pressed", button.dataset.sort === order);
   if ($("free-n")) $("free-n").textContent = venues.filter((v) => v.to <= n).length; // 지역 화면의 "이 가운데 유령 하객 없는 곳"
-  const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : byEmpty(venues, n).map((v) => {
+  // AI 답변순은 그 홀이 나온 질문의 답변에 이름이 많이 나온 순이다(GenRank 답변 횟수)
+  const halls = order === "total" ? byTotal(venues, n).map(({ v, f }) => [v, f.total ? `최소 ${won(f.total)}` : "식대 확인 필요", ""]) : order === "ai" ? [...venues].sort((a, b) => b.ai.named / (b.ai.answers || 1) - a.ai.named / (a.ai.answers || 1)).map((v) => [v, `답변 ${v.ai.answers}개 중 ${v.ai.named}개`, ""]) : byEmpty(venues, n).map((v) => {
     const [low, high] = empties(v, n);
     return [v, `유령 하객 ${low === high ? low : `${low}~${high}`}명`, !high ? "fits" : low ? "pays" : ""];
   });
@@ -250,8 +251,8 @@ else for (const input of all("[name=offer]")) {
 for (const button of all("[data-sort]")) {
   button.onclick = () => {
     order = button.dataset.sort;
-    if (order === "total") url.searchParams.set("sort", "total");
-    else url.searchParams.delete("sort");
+    if (order === base) url.searchParams.delete("sort");
+    else url.searchParams.set("sort", order);
     history.replaceState(null, "", url);
     render();
   };

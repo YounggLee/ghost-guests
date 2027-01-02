@@ -87,17 +87,16 @@ blockquote { text-wrap: pretty; }
 /* 늦는 동안에는 눌러도 먹지 않는다. 칸 자체는 그대로 둔다: 휴대폰에서는 아래에 붙어 있어 흐리면 뒤가 비치고, 누름을 흘리면 뒤의 링크가 눌린다 */
 body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 .fact { justify-self: start; margin: 0; font-size: 14px; }
-/* 찾은 것: 두 줄의 막대로 견준다 */
+/* 찾은 것: 두 줄의 막대로 견준다. 막대는 그 무리에서 유령 하객이 없는 홀의 비율이다 */
 .rates { display: grid; gap: 2px; font-size: 14px; }
 .rates .what { justify-self: start; }
 .rates small { color: var(--muted); }
-.rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 30%) 40px; align-items: center; gap: var(--s-3); margin: 0; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 24%) 48px; align-items: center; gap: var(--s-3); margin: 0; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
 .rate .meter { margin: 0; }
-.rate.pays .meter i { background: var(--cost); }
-.rate.fits .meter i { background: var(--guest); }
-.rate > b { text-align: right; font-variant-numeric: tabular-nums; }
+.rate .meter i { background: var(--guest); }
+.rate > b { text-align: right; font-variant-numeric: tabular-nums; color: var(--guest-ink); }
 button.rate:enabled { cursor: pointer; }
-button.rate:enabled > span:first-child { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+button.rate:enabled > b { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
 @media (pointer: coarse) { button.rate { min-height: 44px; } }
 .source { font-size: 14px; line-height: 1.5; }
 
@@ -189,6 +188,13 @@ button.rate:enabled > span:first-child { text-decoration: underline; text-decora
 .bar--big { height: 18px; gap: 3px; }
 .key { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-4); list-style: none; margin: var(--s-3) 0 0; padding: 0; font-size: 14px; }
 .key svg { width: 14px; height: 20px; margin-right: 6px; vertical-align: -4px; }
+/* 좁은 화면에서는 세 낱말이 한 줄에 놓이게 물음표 대신 점선 밑줄로 누를 수 있음을 알린다 */
+@media (max-width: 480px) {
+  .key { gap: 0 10px; font-size: 13px; }
+  .key svg { margin-right: 4px; }
+  .key .what::after { display: none; }
+  .key .what > span { text-decoration: underline dotted var(--line-strong); text-underline-offset: 5px; }
+}
 .key .whole::before { content: ""; display: inline-block; margin-right: 6px; width: 18px; height: 10px; border: solid var(--muted); border-width: 0 2px; background: linear-gradient(var(--muted), var(--muted)) center / 100% 2px no-repeat; }
 
 /* 지역 고르기: 찾기와 지역 단추 */
@@ -232,6 +238,7 @@ input[type="search"]:focus-visible { outline: 0; border-color: var(--action); bo
 .rows li { border-bottom: 1px solid var(--line); }
 .rows a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--s-2) var(--s-4); min-height: 56px; padding: var(--s-3) 0; text-decoration: none; }
 .rows a > span:first-child { font-weight: 500; }
+.rows a > span:first-child small { display: block; font-weight: 400; color: var(--muted); }
 .rows strong { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .rows .bar { grid-column: 1 / -1; }
 #found a, .names a { display: block; min-height: 56px; padding: var(--s-2) 0; font-weight: 500; text-decoration: none; }
@@ -244,9 +251,9 @@ input[type="search"]:focus-visible { outline: 0; border-color: var(--action); bo
 .backlink { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4) 0 var(--s-3); border: 1px solid var(--line-strong); border-radius: 99px; background: var(--card); font-size: 15px; font-weight: 500; text-decoration: none; transition: background-color 120ms var(--ease); }
 .backlink .ic { transition: transform 150ms var(--ease); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: var(--s-2); margin: 0; }
-.facts div { padding: var(--s-3) var(--s-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); }
-.facts dt { font-size: 14px; color: var(--muted); }
-.facts dd { margin: 2px 0 0; font-weight: 500; }
+.facts div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--s-3); font-size: 14px; }
+.facts dt { color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; }
 .meter { display: block; height: 6px; margin-top: var(--s-2); border-radius: 99px; overflow: hidden; background: var(--surface); }
 .meter i { display: block; height: 100%; border-radius: 99px; background: var(--ink); }
 /* 홀과 조건 고르기: 표의 한 줄이 조건 하나이고, 고른 줄로 위의 금액을 계산한다. 칸이 좁으면 이름을 윗줄로 올린다 */
@@ -290,9 +297,12 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .aiq b, .aiq small, .aiq__q { display: block; }
 .aiq .meter { margin: var(--s-2) 0; }
 .act blockquote { margin-bottom: 0; }
-.go { margin: calc(-1 * var(--s-2)) 0; font-size: 14px; }
-.go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.also { margin: calc(-1 * var(--s-2)) 0; font-size: 14px; }
+.also a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .saved { display: grid; gap: var(--s-1); }
+/* 저장한 곳이 없어 안내만 보일 때는 찾은 것 아래, 출처 줄 위로 내린다. 저장한 곳이 있으면 지역 고르기 위에 있다 */
+.saved:has(#saved-none:not([hidden])) { order: 1; }
+.origin { order: 2; }
 .saved[hidden] { display: none; }
 #saved-none { margin: 0; font-size: 14px; color: var(--muted); }
 .btn[aria-pressed="true"] { background: var(--surface); }

@@ -19,7 +19,7 @@ Node 22 이상과 Chrome만 있으면 된다. `cdp.mjs`가 CDP로 실제 마우�
 ```bash
 cd .claude/skills/verify && OUT=$(mktemp -d) && mkdir $OUT/shots
 git show a7b9cbc:web/lib.js > $OUT/old-lib.js         # 파일이 섞였을 때를 흉내 낼 예전 lib.js(byEmpty가 없던 때)
-node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 57단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
+node flows.mjs "<주소, 끝에 />" $OUT $OUT/old-lib.js   # 60단계, 약 2분. 결과는 $OUT/flows.json, 그림은 $OUT/shots
 node sweep.mjs "<주소>" $OUT 0 2 & node sweep.mjs "<주소>" $OUT 1 2 & wait   # 모든 지역·예식장 화면, 약 2분
 ```
 
@@ -29,8 +29,8 @@ node sweep.mjs "<주소>" $OUT 0 2 & node sweep.mjs "<주소>" $OUT 1 2 & wait  
 
 - 하객 수: +/-, 바로 고르는 숫자, 막대 키보드, 숫자 입력, 범위 밖 값
 - 검색: 한글 조합 입력, 화살표, Esc, Enter
-- 지역: 탭 두 개, 하객 수를 바꿨을 때 줄 순서, 주소의 `guests`와 `sort`
-- 예식장: 처음부터 골라져 보이는 줄 누르기, 다른 줄, 키보드 화살표, 식대 미확인 줄, `offer`가 이상한 주소
+- 지역과 질문(`q/`): 탭 세 개, 하객 수를 바꿨을 때 줄 순서, 주소의 `guests`와 `sort`
+- 예식장: 지도 단추와 같은 질문에 나온 다른 홀, 처음부터 골라져 보이는 줄 누르기, 다른 줄, 키보드 화살표, 식대 미확인 줄, `offer`가 이상한 주소
 - 휴대폰 390과 320 폭: 옆으로 넘침, 그림과 머리가 따라 올라가는지, 아래 하객 수 막대
 - 버티는지: 스크립트 끔, 예전 lib.js가 섞임, hall.js 막힘, 움직임 줄이기, 없는 주소
 
