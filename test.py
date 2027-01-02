@@ -67,6 +67,11 @@ class Site(unittest.TestCase):
         self.assertEqual(hall.count('href="https://www.genrank.com/ko-kr/q/wedding--daejeon"'), 2)
         self.assertIn('<a href="https://www.genrank.com/ko-kr/q/wedding--daejeon">대전</a>', region)
         self.assertIn('href="https://www.genrank.com/ko-kr/c/services-events-wedding"', pages["index.html"])
+        # 다시 찾아올 이유: 예식장 화면의 저장 단추와 첫 화면의 저장한 예식장 자리. 이어서 하기: 전화번호를 찾을 지도 검색
+        self.assertIn('id="save" class="btn btn--secondary" type="button" aria-pressed="false" data-seq="11" hidden', hall)
+        self.assertIn('<section id="saved" class="saved" aria-labelledby="saved-h" hidden>', pages["index.html"])
+        self.assertIn('"seq": "11"', pages["index.html"])
+        self.assertIn('href="https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20', hall)
         for page in pages.values():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다
             for text in ('id="late"', 'id="failed"', 'id="stale" data-last="'):
                 self.assertIn(text, page)

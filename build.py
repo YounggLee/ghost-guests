@@ -1,5 +1,5 @@
 """data/venues.json과 web/으로 dist/를 만든다. 하위 폴더에 올릴 때는 그 경로를 준다: python3 build.py /ghost-guests/"""
-import collections, html, json, pathlib, re, shutil, statistics, sys
+import collections, html, json, pathlib, re, shutil, statistics, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
 BOARD = "https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140"
@@ -7,6 +7,11 @@ SITE = "https://youngglee.github.io/ghost-guests/"  # 공유 그림(og:image)은
 # 자료가 나온 GenRank.com 페이지: 웨딩홀 카테고리와 질문. 화면의 GenRank 표시는 모두 이 둘 중 하나로 이어진다
 CATEGORY = "https://www.genrank.com/ko-kr/c/services-events-wedding"
 QUESTION = "https://www.genrank.com/ko-kr/q/"
+# 카카오맵의 장소 검색 링크. 전화번호는 자료에 없어, 찾을 곳으로 잇는다. 찾는 말은 홀 이름이고, 이름이 짧으면 질문의 동네 이름을 앞에 붙인다.
+# 2027-01-02에 146곳을 모두 열어 봤다: 동네 이름을 붙이면 나오지 않는 곳(PLAIN)은 이름만 넣고, 이름으로는 나오지 않는 곳(UNLISTED)은 링크를 달지 않는다
+LOOKUP = "https://map.kakao.com/link/search/"
+PLAIN = {"라붐웨딩홀", "라온웨딩홀", "더링크호텔"}
+UNLISTED = {"보코 서울 강남 웨딩홀", "세코 컨벤션 웨딩", "그랜드머큐어앰배서더창원 웨딩"}
 esc = html.escape
 
 
@@ -91,6 +96,13 @@ def choices(venue):
     return f'<div class="offers">{out}</div>'
 
 
+def lookup(venue):
+    """지도에서 찾을 말."""
+    name, place = venue["name"], venue["ai"]["question"].split(" 웨딩홀")[0]
+    short = len(name.replace(" ", "")) <= 5 and place not in name and name not in PLAIN
+    return f"{place} {name}" if short else name
+
+
 def shared(data, root, here=None, genrank=CATEGORY):
     """모든 페이지가 쓰는 값. root는 그 페이지에서 사이트 맨 위로 가는 길, here는 지금 보는 지역, genrank는 그 화면의 자료가 나온 GenRank.com 페이지다."""
     venues, weeks = data["venues"], data["weeks"]
@@ -134,7 +146,7 @@ def page(template, data, root=""):
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
-        "terms": blob([{"from": v["from"], "to": v["to"], "named": said([v]), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
+        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": said([v]), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
         "empty": max(0, common["mode"] - 100),
     })
 
@@ -190,7 +202,8 @@ def site(data, base="/"):
                 "pick_why": "<p>같은 홀이라도 시기나 계약 조건에 따라 보증 인원과 식대가 다릅니다.</p>" if same_hall else "",
                 "disclosed": esc(v["disclosed"]), "post": esc(v["post"]), "region": name, "region_href": region_href, "count": len(halls),
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
-                "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]),
+                "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]), "seq": seq(v),
+                "go": "" if v["name"] in UNLISTED else f'<p class="go"><a href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener">지도에서 찾기<span class="sr"> (새 창)</span></a></p>',
             })
             path = f"hall/{seq(v)}.html"
             if not seq(v) or path in pages:

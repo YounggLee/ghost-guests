@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { byEmpty, byTotal, empties, guestsFrom, median, norm, search } from "./lib.js";
+import { byEmpty, byTotal, empties, guestsFrom, median, norm, search, stored } from "./lib.js";
 
 // 주소의 하객 수
 assert.deepEqual(["120", "5", "9999", "120.6", "abc", "", null, " "].map(guestsFrom), [120, 30, 300, 121, 100, 100, 100, 100]);
@@ -37,3 +37,7 @@ assert.deepEqual(byEmpty([range("늘 생김", 200, 300), range("넓음", 50, 300
 
 // 중앙값: 짝수 개면 가운데 두 값의 평균, 없으면 null
 assert.deepEqual([median([3, 1, 2]), median([4, 1, 2, 10]), median([])], [2, 3, null]);
+
+// 기기에 남긴 값: 없거나 깨졌으면 빈 값, 하객 수는 30~300으로 맞추고, 번호가 아닌 홀과 이상한 조건 번호는 버린다
+assert.deepEqual([stored(null), stored("{oops"), stored("3")], [{ guests: null, saved: {} }, { guests: null, saved: {} }, { guests: null, saved: {} }]);
+assert.deepEqual(stored(JSON.stringify({ guests: 999, saved: { 38357: 2, 38298: null, "x": 1, 38391: -1, 38400: "2" } })), { guests: 300, saved: { 38298: null, 38357: 2, 38391: null, 38400: null } });

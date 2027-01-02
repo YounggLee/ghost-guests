@@ -18,6 +18,10 @@
       </div>
       <button class="what fact" type="button" popovertarget="what-free"><span>AI 답변에 나온 {{total}}곳 중 유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span></button>
       <p id="what-free" class="tip" popover>{{free_of}}</p>
+      <section id="saved" class="saved" aria-labelledby="saved-h" hidden>
+        <p id="saved-h">저장한 예식장</p>
+        <ul id="saved-list" class="rows"></ul>
+      </section>
       <div class="where">
         <p id="regions">지역 고르기</p>
         <form class="find js-only" id="search" role="search">
