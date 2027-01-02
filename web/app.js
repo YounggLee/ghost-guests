@@ -9,7 +9,8 @@ const url = new URL(location.href);
 
 // 다시 열었을 때 이어 보게 기기에 남기는 것: 마지막 하객 수와 저장한 예식장. 저장이 막힌 브라우저에서는 남기지 않고 넘어간다
 const KEY = "ghost-guests";
-const read = () => stored((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
+let canKeep = true; // 이 브라우저가 기기 저장을 막았는가
+const read = () => stored((() => { try { return localStorage.getItem(KEY); } catch { canKeep = false; return null; } })());
 let kept = read();
 // 쓰기 직전에 다시 읽어 바꿀 것만 바꾼다. 다른 탭이나 뒤로 가기로 되살아난 화면이 예전 값으로 덮어쓰지 않게 한다. 쓰지 못했으면 false
 const keep = (change) => {
@@ -100,7 +101,7 @@ function renderExample() {
     // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
     const group = (halls) => {
       const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
-      return { halls: halls.length, named: named.toLocaleString("ko-KR"), answers: answers.toLocaleString("ko-KR"), rate: answers ? Math.round((100 * named) / answers) : null };
+      return { halls: halls.length, rate: answers ? Math.round((100 * named) / answers) : null };
     };
     const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
     for (const [id, g] of [["paid", paid], ["free", free]]) {
@@ -108,13 +109,15 @@ function renderExample() {
       $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
       $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
     }
-    $("what-free").textContent = `유령 하객이 생기는 홀 ${paid.halls}곳은 답변 ${paid.answers}개 중 ${paid.named}개에, 없는 홀 ${free.halls}곳은 답변 ${free.answers}개 중 ${free.named}개에 이름이 나왔습니다. 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
+    $("what-free").textContent = `${paid.halls ? `유령 하객이 생기는 홀 ${paid.halls}곳은 한 곳당 평균 답변의 ${paid.rate}%에` : "유령 하객이 생기는 홀은 없고"}, ${free.halls ? `없는 홀 ${free.halls}곳은 평균 ${free.rate}%에 이름이 나왔습니다.` : "없는 홀도 없습니다."} 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
   } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 비율 줄이 없다. 홀 수만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
   const list = Object.entries(kept.saved).map(([seq, offer]) => [terms.find((v) => v.seq === seq), offer]).filter(([v]) => v);
-  $("saved").hidden = !list.length;
+  // 저장한 곳이 없으면 무엇이 나오는 자리인지 한 줄로 알린다. 저장이 막힌 브라우저에서는 자리째 숨긴다. 예전에 받아 둔 화면에는 안내 줄이 없다
+  if ($("saved-none")) { $("saved").hidden = !canKeep; $("saved-none").hidden = list.length > 0; }
+  else $("saved").hidden = !list.length;
   $("saved-list").replaceChildren(...list.map(([hall, saved]) => {
     // 자료가 바뀌어 없는 조건 번호가 남았으면 고르지 않은 것으로 본다. 예식장 화면도 그렇게 연다
     const rest = hall.to > Math.max(0, ...hall.offers.map((o) => o.guarantee)), offer = saved != null && (saved < hall.offers.length || (rest && saved === hall.offers.length)) ? saved : null;

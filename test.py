@@ -36,7 +36,8 @@ class Site(unittest.TestCase):
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         # 찾은 것은 스크립트 없이도 읽힌다: 가홀(100명)과 다홀(150명)은 하객 100명에서 하나는 없는 홀, 하나는 생기는 홀이다
         self.assertRegex(main, r'유령 하객 없는 홀 <b id="free-n">\d+</b>곳')
-        self.assertRegex(main, r"유령 하객이 생기는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에, 없는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에 이름이 나왔습니다")
+        self.assertRegex(main, r"유령 하객이 생기는 홀 \d+곳은 한 곳당 평균 답변의 \d+%에, 없는 홀 \d+곳은 평균 \d+%에 이름이 나왔습니다")
+        self.assertIn("유령 하객이 생기는 홀은 없고, 없는 홀 1곳은 평균 50%에", build.rates([{"from": 50, "to": 50, "ai": {"named": 15, "answers": 30}}], 100)[2])
         self.assertEqual(build.rates([{"from": 200, "to": 200, "ai": {"named": 15, "answers": 30}}, {"from": 50, "to": 100, "ai": {"named": 1, "answers": 8}}, {"from": 80, "to": 150, "ai": {"named": 30, "answers": 30}}], 100)[:2],
                          ({"halls": 1, "named": 15, "answers": 30, "rate": "50%", "width": 50}, {"halls": 1, "named": 1, "answers": 8, "rate": "13%", "width": 13}))  # 12.5%는 올린다(화면의 Math.round와 같게)
         # 예식장 화면의 첫 HTML에도 하객 100명 기준의 물어볼 말과 줄마다의 값이 들어 있다(web/calc.js와 같은 판정)
@@ -75,7 +76,7 @@ class Site(unittest.TestCase):
         self.assertIn('href="https://www.genrank.com/ko-kr/c/services-events-wedding"', pages["index.html"])
         # 다시 찾아올 이유: 예식장 화면의 저장 단추와 첫 화면의 저장한 예식장 자리. 이어서 하기: 전화번호를 찾을 지도 검색
         self.assertIn('id="save" class="btn btn--secondary" type="button" aria-pressed="false" data-seq="11" hidden', hall)
-        self.assertIn('<section id="saved" class="saved" aria-labelledby="saved-h" hidden>', pages["index.html"])
+        self.assertIn('<section id="saved" class="saved js-only" aria-labelledby="saved-h">', pages["index.html"])
         self.assertIn('"seq": "11"', pages["index.html"])
         self.assertIn('href="https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20', hall)
         for path, page in pages.items():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다

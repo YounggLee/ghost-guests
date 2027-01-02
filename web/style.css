@@ -294,6 +294,7 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .saved { display: grid; gap: var(--s-1); }
 .saved[hidden] { display: none; }
+#saved-none { margin: 0; font-size: 14px; color: var(--muted); }
 .btn[aria-pressed="true"] { background: var(--surface); }
 .btn[aria-pressed="true"] .ic { fill: currentColor; } /* 저장한 홀은 책갈피를 채워 보인다 */
 .panel > .btn-row { margin-top: 0; }

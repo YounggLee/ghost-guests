@@ -25,9 +25,10 @@
         <button class="rate fits" id="free" type="button" disabled><span>유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span><span class="meter"><i id="free-bar" style="width:{{free_width}}%"></i></span><b id="free-rate">{{free_rate}}</b></button>
         <small>출처: <a href="{{genrank}}">GenRank.com</a>, {{weeks}} 측정</small>
       </div>
-      <!-- 다시 여는 때: 예식장 화면에서 [저장]한 홀이 여기에 지금 하객 수로 나란히 나온다(app.js의 kept, 기기의 localStorage). 저장한 홀이 없으면 숨는다 -->
-      <section id="saved" class="saved" aria-labelledby="saved-h" hidden>
+      <!-- 다시 여는 때: 예식장 화면에서 [저장]한 홀이 여기에 지금 하객 수로 나란히 나온다(app.js의 kept, 기기의 localStorage). 저장한 홀이 없으면 안내 한 줄을 보인다 -->
+      <section id="saved" class="saved js-only" aria-labelledby="saved-h">
         <p id="saved-h">저장한 예식장</p>
+        <p id="saved-none" hidden>예식장 화면에서 저장한 곳이 여기에 나옵니다.</p>
         <ul id="saved-list" class="rows"></ul>
       </section>
       <div class="where">

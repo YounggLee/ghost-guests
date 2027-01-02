@@ -126,8 +126,10 @@ def rates(venues, n):
         named, answers = (sum(v.get("ai", {}).get(k, 0) for v in halls) for k in ("named", "answers"))
         return {"halls": len(halls), "named": named, "answers": answers, "rate": f"{int(100 * named / answers + .5)}%" if answers else "-", "width": int(100 * named / answers + .5) if answers else 0}
     paid, free = group(v for v in venues if v["from"] > n), group(v for v in venues if v["to"] <= n)
-    of = (f"유령 하객이 생기는 홀 {paid['halls']}곳은 답변 {paid['answers']:,}개 중 {paid['named']:,}개에, 없는 홀 {free['halls']}곳은 답변 {free['answers']:,}개 중 {free['named']:,}개에 이름이 나왔습니다. "
-          f"조건에 따라 달라지는 {len(venues) - paid['halls'] - free['halls']}곳은 뺐습니다.")
+    # 홀마다 자기 질문의 답변으로 센 비율의 평균이다. 홀마다의 답변 수를 더한 값은 실제 답변 수가 아니라서 적지 않는다
+    of = ((f"유령 하객이 생기는 홀 {paid['halls']}곳은 한 곳당 평균 답변의 {paid['rate']}에" if paid["halls"] else "유령 하객이 생기는 홀은 없고") + ", "
+          + (f"없는 홀 {free['halls']}곳은 평균 {free['rate']}에 이름이 나왔습니다." if free["halls"] else "없는 홀도 없습니다.")
+          + f" 조건에 따라 달라지는 {len(venues) - paid['halls'] - free['halls']}곳은 뺐습니다.")
     return paid, free, of
 
 
