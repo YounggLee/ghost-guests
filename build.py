@@ -119,18 +119,22 @@ def ask(kind, n):
     return f"하객이 {n}명 정도인데요, 보증 인원을 {n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?"
 
 
-def rates(venues, n):
-    """찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율. app.js의 renderExample과 같은 값이어야 한다."""
+def often(venues, n):
+    """찾은 것: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 하객 n명에 유령 하객이 없는 홀이 몇 곳인지 전체와 견준다.
+    app.js의 renderExample과 같은 값, 같은 말이어야 한다."""
     def group(halls):
         halls = list(halls)
-        named, answers = (sum(v.get("ai", {}).get(k, 0) for v in halls) for k in ("named", "answers"))
-        return {"halls": len(halls), "named": named, "answers": answers, "rate": f"{int(100 * named / answers + .5)}%" if answers else "-", "width": int(100 * named / answers + .5) if answers else 0}
-    paid, free = group(v for v in venues if v["from"] > n), group(v for v in venues if v["to"] <= n)
-    # 홀마다 자기 질문의 답변으로 센 비율의 평균이다. 홀마다의 답변 수를 더한 값은 실제 답변 수가 아니라서 적지 않는다
-    of = ((f"유령 하객이 생기는 홀 {paid['halls']}곳은 한 곳당 평균 답변의 {paid['rate']}에" if paid["halls"] else "유령 하객이 생기는 홀은 없고") + ", "
-          + (f"없는 홀 {free['halls']}곳은 평균 {free['rate']}에 이름이 나왔습니다." if free["halls"] else "없는 홀도 없습니다.")
-          + f" 조건에 따라 달라지는 {len(venues) - paid['halls'] - free['halls']}곳은 뺐습니다.")
-    return paid, free, of
+        free = sum(v["to"] <= n for v in halls)
+        return {"halls": len(halls), "free": free, "width": int(100 * free / len(halls) + .5) if halls else 0}
+    top, whole = group(v for v in venues if 0 < v["ai"]["answers"] * 4 <= v["ai"]["named"] * 5), group(venues)
+    of = (f"답변 10개 중 8개 이상에 이름이 나온 홀을 자주 나온 홀로 셌습니다. 하객 {n}명이면 그 {top['halls']}곳 중 {top['free']}곳, "
+          f"전체 {whole['halls']}곳 중 {whole['free']}곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.")
+    return top, whole, of
+
+
+def qpath(s):
+    """질문 화면의 주소. slug의 마지막 부분(지역)만 쓴다: services-events-wedding--seoul-mapo → q/seoul-mapo.html"""
+    return f"q/{s.split('--')[-1]}.html"
 
 
 def lookup(venue):
@@ -172,23 +176,23 @@ def page(template, data, root=""):
         href = f"{root}hall/{seq(v)}.html" if seq(v) else v["post"]
         return (f'<li data-region="{NAMES[v["region"]]} {esc(v["region"])}" data-place="{esc(place)}">'
                 f'<a href="{esc(href)}">{esc(v["name"])} <small>{NAMES[v["region"]]} · 보증 인원 {v["from"]}명부터 · {esc(v["disclosed"])} 공개</small></a></li>')
-    paid, free, free_of = rates(venues, 100)
+    top, whole, free_of = often(venues, 100)
     return fill(template, {
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
-        "paid": paid["halls"], "paid_rate": paid["rate"], "paid_width": paid["width"],
-        "free": free["halls"], "free_rate": free["rate"], "free_width": free["width"], "free_of": free_of,
+        "often": top["halls"], "often_free": top["free"], "often_width": top["width"],
+        "free": whole["free"], "free_width": whole["width"], "free_of": free_of,
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
-        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": v.get("ai", {}).get("named", 0), "answers": v.get("ai", {}).get("answers", 0), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
+        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": v["ai"]["named"], "answers": v["ai"]["answers"], "last": v["ai"].get("last"), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
         "empty": max(0, common["mode"] - 100),
     })
 
 
 def site(data, base="/"):
-    """주소마다 HTML을 만들어 돌려준다. 예식장 주소는 hall/<boardSeq>.html, 지역 주소는 region/<지역 이름>.html이다."""
+    """주소마다 HTML을 만들어 돌려준다. 예식장 주소는 hall/<boardSeq>.html, 지역 주소는 region/<지역 이름>.html, 질문 주소는 q/<질문의 지역>.html이다."""
     base = base.rstrip("/") + "/"
     tpl = {p.stem: p.read_text() for p in (ROOT / "web").glob("_*.html")}
     for name in tpl:  # 여러 화면이 같이 쓰는 조각(하객 수, 예식장 그림, 이름 목록)을 끼운다
@@ -198,9 +202,9 @@ def site(data, base="/"):
     if new := {v["region"] for v in venues} - NAMES.keys():
         raise ValueError(f"build.py의 NAMES에 없는 지역: {', '.join(sorted(new))}")
 
-    def shell(root, title, description, main, genrank=CATEGORY, path=""):
-        # path는 사이트 안의 주소. 하객 수가 붙은 주소(?guests=)도 검색엔진에는 이 한 주소로 알린다
-        return fill(tpl["_shell"], {**shared(data, root, genrank=genrank), "title": esc(title), "description": esc(description), "main": main, "url": esc(SITE + urllib.parse.quote(path))})
+    def shell(root, title, description, main, genrank=CATEGORY, path="", og="og.jpg"):
+        # path는 사이트 안의 주소. 하객 수가 붙은 주소(?guests=)도 검색엔진에는 이 한 주소로 알린다. og는 그 화면의 공유 그림
+        return fill(tpl["_shell"], {**shared(data, root, genrank=genrank), "title": esc(title), "description": esc(description), "main": main, "url": esc(SITE + urllib.parse.quote(path)), "og": esc(urllib.parse.quote(og))})
 
     pages = {
         "index.html": shell("", "유령 하객: 우리 하객 수에 맞는 웨딩홀", "AI 답변에 나온 웨딩홀이 우리 하객 수에 맞는지 봅니다. 오지 않았는데 밥값은 내야 하는 유령 하객이 몇 명인지, 그 밥값이 얼마인지 홀이 공개한 문서로 계산합니다.",
@@ -215,14 +219,16 @@ def site(data, base="/"):
     for region, halls in by_region.items():
         name = NAMES[region]
         region_href = f"../region/{slug(region)}.html"
+        picture = f"og/{slug(region)}.jpg"  # 지역마다 찍어 둔 공유 그림(.claude/skills/verify/og.mjs). 없으면 모두가 쓰는 그림
+        picture = picture if (ROOT / "web" / picture).exists() else "og.jpg"
         rows = "".join(f'<li><a href="{v["href"]}"><span>{esc(v["name"])}</span><strong>보증 인원 {span(v)}</strong></a></li>' for v in halls)
         days = sorted({v["disclosed"] for v in halls})  # 목록에는 공개일을 줄마다 적지 않고 범위만 알린다
         # 이 지역의 홀이 나온 질문들. 동네 이름을 눌러 그 질문의 GenRank.com 페이지로 간다
         asked = {v["ai"]["slug"]: v["ai"]["question"].split(" 웨딩홀")[0] for v in halls if "ai" in v}
         links = ", ".join(f'<a href="{QUESTION}{esc(s)}">{esc(place)}</a>' for s, place in asked.items())
-        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls}), "count": len(halls), "region": name})
+        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "head": f"{name} 웨딩홀 {len(halls)}곳", "fact": "이 가운데", "sort": "fit", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
         pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 수 | 유령 하객",
-            f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main, path=f"region/{slug(region)}.html")
+            f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main, path=f"region/{slug(region)}.html", og=picture)
         for v in halls:
             offers = v["offers"]
             if offers:
@@ -232,6 +238,7 @@ def site(data, base="/"):
             same_hall = any(title for title, _ in grouped(offers))  # 한 홀에 조건이 여럿이면 왜 다른지 알린다
             about = ("과 1인 식대를", "하객 수를 넣으면 유령 하객 밥값을 계산합니다.") if offers else ("을", "식대는 확인하지 못해 금액은 계산하지 않습니다.")
             ai, first = v["ai"], fit(v, 100)
+            others = sum(o["ai"]["slug"] == ai["slug"] for o in venues) - 1  # 같은 질문의 답변에 나온 다른 홀
             main = fill(tpl["_hall"], {
                 **shared(data, "../"), "tag": esc(v["name"]), "example": "", "name": esc(v["name"]), "span": span(v), "offers": table, "data": blob({"venues": [v]}),
                 # 제목의 "고르기"는 스크립트가 있을 때만 보인다. 없으면 고를 수 없다
@@ -242,13 +249,34 @@ def site(data, base="/"):
                 "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]), "seq": seq(v),
                 # 스크립트가 돌기 전에도 읽히게 하객 100명 기준의 물어볼 말과 식대 합계를 넣어 둔다
                 "ask": ask(first["kind"], 100), "total": f"확인한 식대 중 최소 {won(first['total'])}" if first["total"] else "문서에서 확인하지 못했습니다",
-                "go": "" if v["name"] in UNLISTED else f'<p class="go"><a href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener">지도에서 전화·위치 보기<span class="sr"> (새 창)</span></a></p>',
+                # 가장 새 주 한 주의 값. 매주 바뀐다
+                "recent": f'<span class="aiq__q">최근 주에는 {ai["last"][1]}개 중 {ai["last"][0]}개</span>' if ai.get("last") else "",
+                "also": f'<p class="also"><a href="../{qpath(ai["slug"])}">같은 질문에 나온 다른 홀 {others}곳</a></p>' if others else "",
+                # 결과를 보고 바로 할 일: 지도에서 전화번호를 찾아 건다
+                "go": "" if v["name"] in UNLISTED else f'<a class="btn btn--primary" href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>지도에서 전화·위치 보기<span class="sr"> (새 창)</span></a> ',
             })
             path = f"hall/{seq(v)}.html"
             if not seq(v) or path in pages:
                 raise ValueError(f"{v['name']}: 참가격 게시글 번호(boardSeq)가 없거나 겹친다")
             pages[path] = shell("../", f"{v['name']} 보증 인원과 유령 하객 밥값 | 유령 하객",
-                f"{v['name']}({name})의 보증 인원 {span(v)}{about[0]} 홀이 공개한 문서({v['disclosed']} 공개)로 보여 줍니다. {about[1]}", main, QUESTION + ai["slug"], path)
+                f"{v['name']}({name})의 보증 인원 {span(v)}{about[0]} 홀이 공개한 문서({v['disclosed']} 공개)로 보여 줍니다. {about[1]}", main, QUESTION + ai["slug"], path, picture)
+    # 질문마다 열리는 화면: 그 질문의 AI 답변에 이름이 나온 홀을 많이 나온 순으로. 지역 화면과 같은 틀을 쓴다
+    by_question = collections.defaultdict(list)
+    for halls in by_region.values():
+        for v in halls:
+            by_question[v["ai"]["slug"]].append(v)
+    for s, halls in by_question.items():
+        halls.sort(key=lambda v: -v["ai"]["named"] / (v["ai"]["answers"] or 1))
+        question, path = halls[0]["ai"]["question"], qpath(s)
+        if path in pages:
+            raise ValueError(f"{s}: 질문 화면의 주소가 겹친다")
+        rows = "".join(f'<li><a href="{v["href"]}"><span>{esc(v["name"])}</span><strong>답변 {v["ai"]["answers"]}개 중 {v["ai"]["named"]}개</strong></a></li>' for v in halls)
+        days = sorted({v["disclosed"] for v in halls})
+        main = fill(tpl["_region"], {**shared(data, "../", genrank=QUESTION + s), "asked": f'<a href="{QUESTION}{esc(s)}">{esc(question.split(" 웨딩홀")[0])}</a> ',
+                                     "head": f"“{esc(question)}” AI 답변에 나온 홀", "fact": f"공식 문서를 확인한 {len(halls)}곳 가운데", "sort": "ai", "free": sum(v["to"] <= 100 for v in halls), "rows": rows,
+                                     "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
+        pages[path] = shell("../", f"“{question}” AI 답변에 나온 웨딩홀 | 유령 하객",
+            f"AI에게 “{question}”라고 물었을 때 답변에 이름이 나온 웨딩홀 가운데 공식 문서를 확인한 {len(halls)}곳입니다. 답변에 나온 횟수와 보증 인원, 하객 수에 따른 유령 하객 수를 보여 줍니다.", main, QUESTION + s, path)
     # 검색엔진에 알릴 주소 목록. 없는 주소 화면은 뺀다
     pages["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f"<url><loc>{esc(SITE + urllib.parse.quote('' if p == 'index.html' else p))}</loc></url>\n" for p in pages if p != "404.html") + "</urlset>\n")
@@ -264,7 +292,7 @@ if __name__ == "__main__":
     out = ROOT / "dist"
     data = json.loads((ROOT / "data" / "venues.json").read_text())
     pages = site(data, sys.argv[1] if len(sys.argv) > 1 else "/")  # 자료가 깨졌으면 여기서 멈춰 지난 dist를 남긴다
-    for old in ("region", "hall"):  # 자료에서 빠진 홀의 페이지가 남지 않게 한다
+    for old in ("region", "hall", "q"):  # 자료에서 빠진 홀의 페이지가 남지 않게 한다
         shutil.rmtree(out / old, ignore_errors=True)
     shutil.copytree(ROOT / "web", out, dirs_exist_ok=True, ignore=shutil.ignore_patterns("*.test.mjs", "_*", "*.py", "glyphs.txt"))
     for path, text in pages.items():
