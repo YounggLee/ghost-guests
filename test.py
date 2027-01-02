@@ -25,7 +25,7 @@ class Site(unittest.TestCase):
 
     def test_every_hall_and_region_gets_its_own_address(self):
         pages = build.site(self.data())
-        self.assertEqual(sorted(pages), ["404.html", "hall/11.html", "hall/12.html", "hall/13.html", "index.html", "region/대전.html", "region/서울-강남외.html"])
+        self.assertEqual(sorted(pages), ["404.html", "hall/11.html", "hall/12.html", "hall/13.html", "index.html", "region/대전.html", "region/서울-강남외.html", "sitemap.xml"])
 
     def test_main_page_counts_come_from_the_data(self):
         pages = build.site(self.data())
@@ -34,8 +34,14 @@ class Site(unittest.TestCase):
         self.assertIn("보증 인원 50명인 홀", pages["region/서울-강남외.html"])  # 지역 화면의 그림은 그 지역에서 가장 흔한 값으로 그린다
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
-        self.assertRegex(main, r'유령 하객 없는 홀 <b id="free-n">\d+</b>곳')  # 찾은 것은 스크립트 없이도 읽힌다
-        self.assertRegex(main, r"AI 답변에 이름이 나온 [\d,]+번 중 [\d,]+번은")
+        # 찾은 것은 스크립트 없이도 읽힌다: 가홀(100명)과 다홀(150명)은 하객 100명에서 하나는 없는 홀, 하나는 생기는 홀이다
+        self.assertRegex(main, r'유령 하객 없는 홀 <b id="free-n">\d+</b>곳')
+        self.assertRegex(main, r"유령 하객이 생기는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에, 없는 홀 \d+곳은 답변 [\d,]+개 중 [\d,]+개에 이름이 나왔습니다")
+        self.assertEqual(build.rates([{"from": 200, "to": 200, "ai": {"named": 15, "answers": 30}}, {"from": 50, "to": 100, "ai": {"named": 1, "answers": 8}}, {"from": 80, "to": 150, "ai": {"named": 30, "answers": 30}}], 100)[:2],
+                         ({"halls": 1, "named": 15, "answers": 30, "rate": "50%", "width": 50}, {"halls": 1, "named": 1, "answers": 8, "rate": "13%", "width": 13}))  # 12.5%는 올린다(화면의 Math.round와 같게)
+        # 예식장 화면의 첫 HTML에도 하객 100명 기준의 물어볼 말과 줄마다의 값이 들어 있다(web/calc.js와 같은 판정)
+        self.assertEqual([build.fit(v, 100)["kind"] for v in ({"from": 50, "to": 100, "offers": []}, {"from": 80, "to": 150, "offers": []}, {"from": 150, "to": 150, "offers": []}, {"from": 150, "to": 200, "offers": [{"guarantee": 150, "meal": 1}]})], ["fits", "depends", "unknown", "pays"])
+        self.assertIn("https://youngglee.github.io/ghost-guests/hall/11.html", pages["sitemap.xml"])
         self.assertIn("보증 인원 200명부터 · 2026-09-29 공개", main)  # 홀별 값에는 늘 공개일이 붙는다
         self.assertIn('data-place="대전"', main)  # 질문 속 동네 이름으로도 찾는다
         self.assertIn('href="region/서울-강남외.html"', main)
@@ -72,7 +78,9 @@ class Site(unittest.TestCase):
         self.assertIn('<section id="saved" class="saved" aria-labelledby="saved-h" hidden>', pages["index.html"])
         self.assertIn('"seq": "11"', pages["index.html"])
         self.assertIn('href="https://map.kakao.com/link/search/%EB%8C%80%EC%A0%84%20', hall)
-        for page in pages.values():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다
+        for path, page in pages.items():  # 안 될 때 알리는 줄과 마지막 측정 주는 모든 화면의 첫 HTML에 있다
+            if path == "sitemap.xml":
+                continue
             for text in ('id="late"', 'id="failed"', 'id="stale" data-last="'):
                 self.assertIn(text, page)
         for page in (hall, region):  # 하위 폴더에 올려도 깨지지 않게 사이트 안 링크는 모두 상대 경로다
@@ -91,7 +99,7 @@ class Site(unittest.TestCase):
 
     def test_empty_data_still_builds_a_page_that_says_so(self):
         pages = build.site({"weeks": [], "venues": []})
-        self.assertEqual(sorted(pages), ["404.html", "index.html"])
+        self.assertEqual(sorted(pages), ["404.html", "index.html", "sitemap.xml"])
         self.assertIn("지금은 보여 줄 예식장이 없습니다", pages["index.html"])
 
     def test_two_halls_cannot_share_an_address(self):

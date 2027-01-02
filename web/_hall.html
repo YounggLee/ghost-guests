@@ -23,12 +23,12 @@
         {{offers}}
       </section>
       <dl class="facts js-only">
-        <div><dt>온 하객까지 합한 식대</dt><dd id="total"></dd></div>
+        <div><dt>온 하객까지 합한 식대</dt><dd id="total">{{total}}</dd></div>
       </dl>
       <a class="aiq" href="{{genrank}}"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><span><span class="aiq__q">AI에게 “{{question}}”라고 물었더니</span><b>답변 <span id="answers">{{answers}}</span>개 중 <span id="named">{{named}}</span>개에 이 예식장 이름이 나왔습니다</b><span class="meter"><i style="width:{{share}}%"></i></span><small>출처: GenRank.com “{{question}}” 질문, {{weeks}} 측정</small></span></a>
       <div class="act js-only">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화해서 물어볼 말</h2>
-        <blockquote id="ask"></blockquote>
+        <blockquote id="ask">{{ask}}</blockquote>
       </div>
       {{go}}
       <p class="btn-row js-only"><button id="share" class="btn btn--primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button> <button id="save" class="btn btn--secondary" type="button" aria-pressed="false" data-seq="{{seq}}" hidden><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span>저장</span></button></p>

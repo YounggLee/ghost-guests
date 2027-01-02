@@ -39,6 +39,9 @@ for (const u of mine) {
   const setN = async (n) => { await p.ev('document.getElementById("guests").focus(); document.getElementById("guests").select()'); await p.send("Input.insertText", { text: String(n) }); await sleep(60); };
   let s = await read();
   const where = id + " " + v.name;
+  // 빌드가 첫 HTML에 미리 넣은 하객 100명 기준 값(물어볼 말, 식대 합계, 줄마다의 값)이 스크립트가 계산한 값과 같아야 한다
+  const pre = await p.ev('(async () => { const d = new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), "text/html"), t = (doc) => [doc.getElementById("ask").textContent, doc.getElementById("total").textContent, ...[...doc.querySelectorAll("[name=offer]")].map((i) => i.closest("label").lastElementChild.textContent)].join(" | "); return { built: t(d), live: t(document) }; })()');
+  if (pre.built !== pre.live) note(where, "첫 HTML '" + pre.built + "' 화면 '" + pre.live + "'");
   if (!s.ready) note(where, "스크립트가 끝까지 돌지 않음");
   if (s.name !== v.name) note(where, "이름 '" + s.name + "'");
   const rest = v.offers.length && v.to > Math.max(...v.offers.map((o) => o.guarantee));
