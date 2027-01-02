@@ -101,6 +101,7 @@ function renderExample() {
   if (!$("free-n")) return;
   if ($("often-n")) {
     // 찾은 것: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 지금 하객 수에 유령 하객이 없는 홀을 전체와 견준다(build.py의 often과 같은 값, 같은 말)
+    // shortcut: 막대(often-bar, free-bar)는 이제 화면에 보이지 않는다. 예전에 받아 둔 화면과 스크립트가 섞여도 값이 맞게 남겨 둔 것이라, 배포하고 하루가 지나면 틀의 숨긴 막대와 함께 빼도 된다
     const top = terms.filter((v) => v.answers && v.named * 5 >= v.answers * 4), free = (halls) => halls.filter((v) => v.to <= n).length;
     for (const [count, bar, halls] of [["often-free", "often-bar", top], ["free-n", "free-bar", terms]]) {
       $(count).textContent = free(halls);
@@ -295,7 +296,7 @@ if ($("share")) {
 if ($("q")) {
   const q = $("q");
   if ($("free")) $("free").disabled = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 꺼 둔다
-  // 목록은 이 단추보다 앞(지역 고르기 칸)에 생긴다. 키보드와 화면 읽기가 바로 이어 읽게 첫 줄로 옮긴다
+  // 목록은 이 단추와 떨어진 지역 고르기 칸에 생긴다. 키보드와 화면 읽기가 바로 이어 읽게 첫 줄로 옮긴다
   if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); $("found").querySelector("a")?.focus({ preventScroll: true }); };
   q.oninput = () => {
     listed = false;
@@ -341,7 +342,8 @@ for (const tip of all("[popover]")) {
     const button = document.querySelector(`[popovertarget="${tip.id}"]`), from = (button.querySelector(".lab") ?? button).getBoundingClientRect(), middle = from.right - 9;
     const left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, middle - tip.offsetWidth / 2)), above = from.top - tip.offsetHeight - 10 >= 8;
     tip.style.left = `${left}px`;
-    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : button.getBoundingClientRect().bottom + 10}px`; // 아래에 놓을 때는 단추 전체의 아래라, 금액을 가리지 않는다
+    // 아래에 놓을 때는 단추 전체의 아래라 금액을 가리지 않는다. 찾은 것은 큰 숫자가 단추 밖에 있어 그 숫자의 아래에 놓는다
+    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : (button.closest(".finding")?.querySelector(".big") ?? button).getBoundingClientRect().bottom + 10}px`;
     tip.style.setProperty("--tail", `${middle - left}px`);
     tip.classList.toggle("below", !above);
     tip.classList.add("placed");

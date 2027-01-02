@@ -87,17 +87,15 @@ blockquote { text-wrap: pretty; }
 /* 늦는 동안에는 눌러도 먹지 않는다. 칸 자체는 그대로 둔다: 휴대폰에서는 아래에 붙어 있어 흐리면 뒤가 비치고, 누름을 흘리면 뒤의 링크가 눌린다 */
 body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 .fact { justify-self: start; margin: 0; font-size: 14px; }
-/* 찾은 것: 두 줄의 막대로 견준다. 막대는 그 무리에서 유령 하객이 없는 홀의 비율이다 */
-.rates { display: grid; gap: 2px; font-size: 14px; }
-.rates .what { justify-self: start; }
-.rates small { color: var(--muted); }
-.rate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(64px, 24%) 48px; align-items: center; gap: var(--s-3); margin: 0; min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; }
-.rate .meter { margin: 0; }
-.rate .meter i { background: var(--guest); }
-.rate > b { text-align: right; font-variant-numeric: tabular-nums; color: var(--guest-ink); }
-button.rate:enabled { cursor: pointer; }
-button.rate:enabled > b { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-@media (pointer: coarse) { button.rate { min-height: 44px; } }
+/* 찾은 것: 첫 화면의 첫 숫자. 아랫줄은 전체에서 센 값이고 누르면 그 목록이 나온다 */
+.finding { display: grid; justify-items: start; }
+.finding .what { font-size: 14px; font-weight: 500; }
+.finding small { font-size: 14px; color: var(--muted); }
+#free { min-height: 32px; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; text-align: left; }
+#free b { color: var(--guest-ink); }
+#free:enabled { cursor: pointer; }
+#free:enabled b { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+@media (pointer: coarse) { #free { min-height: 44px; } .loss { min-height: 44px; align-content: center; } }
 .source { font-size: 14px; line-height: 1.5; }
 
 /* 하객 수: 큰 숫자와 더하고 빼는 단추, 막대, 바로 고르는 숫자 */
@@ -162,21 +160,22 @@ button.rate:enabled > b { text-decoration: underline; text-decoration-color: var
 /* 금액과 비율 막대: 파랑은 온 하객, 빨강은 유령 하객이고 막대 전체가 보증 인원이다 */
 /* 금액과 범례의 낱말은 누르면 뜻이 말풍선으로 뜬다. 다른 곳을 누르면 사라진다 */
 .loss, .what { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
-.loss { display: grid; justify-items: start; justify-self: start; }
+.loss { display: flex; flex-wrap: wrap; align-items: baseline; justify-self: start; gap: 0 var(--s-2); } /* 금액은 찾은 것 아래 한 줄로 */
 .lab { font-size: 14px; font-weight: 500; }
 .what { min-height: 32px; }
 .lab, .what { display: inline-flex; align-items: center; gap: 6px; }
 .lab::after, .what::after { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 12px; font-weight: 400; line-height: 1; color: var(--muted); transition: border-color 120ms var(--ease), color 120ms var(--ease); }
 @media (hover: hover) and (pointer: fine) { .loss:hover .lab::after, .what:hover::after { border-color: var(--ink); color: var(--ink); } }
 @media (pointer: coarse) { .what { min-height: 44px; } }
-.tip { max-width: min(300px, 100vw - 16px); padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px #1d253040; overflow: visible; }
+.tip { margin: auto; max-width: min(300px, 100vw - 16px); padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px #1d253040; overflow: visible; }
 /* 스크립트가 누른 자리 위에 놓는다(--tail은 꼬리의 가로 자리). 스크립트가 없으면 브라우저가 화면 가운데에 띄운다 */
 .js .tip { inset: auto; margin: 0; width: max-content; opacity: 0; } /* 너비가 놓인 자리에 따라 달라지지 않게 한다 */
 @supports not selector(:popover-open) { .tip { display: none; } } /* 말풍선 기능이 없는 브라우저에서는 빈 자리를 남기지 않는다 */
 .js .tip.placed { opacity: 1; transition: opacity 120ms var(--ease); }
 .js .tip::after { content: ""; position: absolute; left: var(--tail, 50%); top: 100%; margin-left: -7px; border: 7px solid transparent; border-top-color: var(--ink); }
 .js .tip.below::after { top: auto; bottom: 100%; border-color: transparent transparent var(--ink); }
-#loss, #amount { font: var(--display-weight) clamp(40px, 1.52vw + 34px, 56px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+.big, #amount { font: var(--display-weight) clamp(40px, 1.52vw + 34px, 56px)/1.15 var(--font-display); letter-spacing: var(--display-tracking); font-variant-numeric: tabular-nums; }
+#loss { font: var(--display-weight) 20px/1.3 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 #amount { margin: var(--s-3) 0 0; }
 #why { margin-top: var(--s-1); color: var(--muted); }
 #why:empty { display: none; }
@@ -301,9 +300,8 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .also { margin: calc(-1 * var(--s-2)) 0; font-size: 14px; }
 .also a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
 .saved { display: grid; gap: var(--s-1); }
-/* 저장한 곳이 없어 안내만 보일 때는 찾은 것 아래, 출처 줄 위로 내린다. 저장한 곳이 있으면 지역 고르기 위에 있다 */
+/* 저장한 곳이 없어 안내만 보일 때는 맨 아래로 내린다. 저장한 곳이 있으면 지역 고르기 위에 있다 */
 .saved:has(#saved-none:not([hidden])) { order: 1; }
-.origin { order: 2; }
 .saved[hidden] { display: none; }
 #saved-none, .saved small { margin: 0; font-size: 14px; color: var(--muted); }.btn[aria-pressed="true"] { background: var(--surface); }
 .btn[aria-pressed="true"] .ic { fill: currentColor; } /* 저장한 홀은 책갈피를 채워 보인다 */

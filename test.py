@@ -35,13 +35,14 @@ class Site(unittest.TestCase):
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         # 찾은 것은 스크립트 없이도 읽힌다: 전체 3곳 중 하객 100명에 유령 하객이 없는 홀은 라홀 1곳
-        self.assertIn('전체 3곳 중</span><span class="meter"><i id="free-bar" style="width:33%"></i></span><b><span id="free-n">1</span>곳</b>', main)
+        self.assertIn('<strong class="big fits"><span id="often-free">0</span>곳</strong>', main)
+        self.assertIn('전체 3곳 중에는 <b><span id="free-n">1</span>곳</b>', main)
+        self.assertIn('<h1 id="hero-h">안 온 하객 밥값 계산기</h1>', main)
         self.assertIn("하객 100명이면 그 0곳 중 0곳, 전체 3곳 중 1곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.", main)
-        # 자주 나온 홀은 답변 10개 중 8개 이상에 이름이 나온 홀이다: 24/30은 들고 23/30은 들지 않는다. 막대는 그 무리에서 유령 하객이 없는 홀의 비율(반올림은 화면의 Math.round와 같게)
+        # 자주 나온 홀은 답변 10개 중 8개 이상에 이름이 나온 홀이다: 24/30은 들고 23/30은 들지 않는다. 세는 값은 그 무리의 홀 수와 그 가운데 유령 하객이 없는 홀 수
         halls = [{"from": 200, "to": 200, "ai": {"named": 24, "answers": 30}}, {"from": 50, "to": 100, "ai": {"named": 30, "answers": 30}}, {"from": 50, "to": 50, "ai": {"named": 23, "answers": 30}}, {"from": 80, "to": 150, "ai": {"named": 0, "answers": 0}}] + [{"from": 300, "to": 300, "ai": {"named": 1, "answers": 30}}] * 4
-        self.assertEqual(build.often(halls, 100)[:2], ({"halls": 2, "free": 1, "width": 50}, {"halls": 8, "free": 2, "width": 25}))
-        self.assertEqual(build.often(halls[:1] * 8 + halls[1:2], 100)[0], {"halls": 9, "free": 1, "width": 11})
-        self.assertEqual(build.often([], 100)[0], {"halls": 0, "free": 0, "width": 0})
+        self.assertEqual(build.often(halls, 100)[:2], ({"halls": 2, "free": 1}, {"halls": 8, "free": 2}))
+        self.assertEqual(build.often([], 100)[0], {"halls": 0, "free": 0})
         # 예식장 화면의 첫 HTML에도 하객 100명 기준의 물어볼 말과 줄마다의 값이 들어 있다(web/calc.js와 같은 판정)
         self.assertEqual([build.fit(v, 100)["kind"] for v in ({"from": 50, "to": 100, "offers": []}, {"from": 80, "to": 150, "offers": []}, {"from": 150, "to": 150, "offers": []}, {"from": 150, "to": 200, "offers": [{"guarantee": 150, "meal": 1}]})], ["fits", "depends", "unknown", "pays"])
         self.assertIn("https://youngglee.github.io/ghost-guests/hall/11.html", pages["sitemap.xml"])
