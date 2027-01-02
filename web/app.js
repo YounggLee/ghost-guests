@@ -96,18 +96,20 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
-  const group = (halls) => {
-    const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
-    return { halls: halls.length, named: named.toLocaleString("ko-KR"), answers: answers.toLocaleString("ko-KR"), rate: answers ? Math.round((100 * named) / answers) : null };
-  };
-  const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
-  for (const [id, g] of [["paid", paid], ["free", free]]) {
-    $(`${id}-n`).textContent = g.halls;
-    if ($(`${id}-rate`)) $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
-    if ($(`${id}-bar`)) $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
-  }
-  $("what-free").textContent = `유령 하객이 생기는 홀 ${paid.halls}곳은 답변 ${paid.answers}개 중 ${paid.named}개에, 없는 홀 ${free.halls}곳은 답변 ${free.answers}개 중 ${free.named}개에 이름이 나왔습니다. 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
+  if ($("paid-n")) {
+    // 찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율(build.py의 rates와 같은 값, 같은 말)
+    const group = (halls) => {
+      const named = halls.reduce((sum, v) => sum + v.named, 0), answers = halls.reduce((sum, v) => sum + v.answers, 0);
+      return { halls: halls.length, named: named.toLocaleString("ko-KR"), answers: answers.toLocaleString("ko-KR"), rate: answers ? Math.round((100 * named) / answers) : null };
+    };
+    const paid = group(terms.filter((v) => v.from > n)), free = group(terms.filter((v) => v.to <= n));
+    for (const [id, g] of [["paid", paid], ["free", free]]) {
+      $(`${id}-n`).textContent = g.halls;
+      $(`${id}-rate`).textContent = g.rate == null ? "-" : `${g.rate}%`;
+      $(`${id}-bar`).style.width = `${g.rate ?? 0}%`;
+    }
+    $("what-free").textContent = `유령 하객이 생기는 홀 ${paid.halls}곳은 답변 ${paid.answers}개 중 ${paid.named}개에, 없는 홀 ${free.halls}곳은 답변 ${free.answers}개 중 ${free.named}개에 이름이 나왔습니다. 조건에 따라 달라지는 ${terms.length - paid.halls - free.halls}곳은 뺐습니다.`;
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면에는 비율 줄이 없다. 홀 수만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
@@ -286,6 +288,7 @@ if ($("share")) {
 
 if ($("q")) {
   const q = $("q");
+  if ($("free")) $("free").disabled = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 꺼 둔다
   if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); };
   q.oninput = () => {
     listed = false;

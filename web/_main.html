@@ -22,7 +22,7 @@
         <button class="what" type="button" popovertarget="what-free"><span>AI 답변에 이름이 나온 비율</span></button>
         <p id="what-free" class="tip" popover>{{free_of}}</p>
         <p class="rate pays"><span>유령 하객 생기는 홀 <b id="paid-n">{{paid}}</b>곳</span><span class="meter"><i id="paid-bar" style="width:{{paid_width}}%"></i></span><b id="paid-rate">{{paid_rate}}</b></p>
-        <button class="rate fits js-only" id="free" type="button"><span>유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span><span class="meter"><i id="free-bar" style="width:{{free_width}}%"></i></span><b id="free-rate">{{free_rate}}</b></button>
+        <button class="rate fits" id="free" type="button" disabled><span>유령 하객 없는 홀 <b id="free-n">{{free}}</b>곳</span><span class="meter"><i id="free-bar" style="width:{{free_width}}%"></i></span><b id="free-rate">{{free_rate}}</b></button>
         <small>출처: <a href="{{genrank}}">GenRank.com</a>, {{weeks}} 측정</small>
       </div>
       <!-- 다시 여는 때: 예식장 화면에서 [저장]한 홀이 여기에 지금 하객 수로 나란히 나온다(app.js의 kept, 기기의 localStorage). 저장한 홀이 없으면 숨는다 -->

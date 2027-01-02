@@ -94,7 +94,7 @@ def choices(venue):
         titled = bool(title)
     if unpriced(venue):  # 문서에는 더 높은 보증 인원이 있는데 그 식대를 모른다. 금액 없이 유령 하객 수만 볼 수 있는 줄이고, 번호는 조건 수와 같다
         out += (f'<label class="rest{" apart" if titled else ""}"><input class="js-only" type="radio" name="offer" value="{len(venue["offers"])}"><b>식대 미확인</b>'
-                f'<span>최대 {venue["to"]}명</span><span>-</span><strong class="js-only unknown">{"유령 하객 최대 %d명" % (venue["to"] - 100) if venue["to"] > 100 else "유령 하객 없음"}</strong></label>')
+                f'<span>최대 {venue["to"]}명</span><span>-</span><strong class="js-only {"unknown" if venue["to"] > 100 else "fits"}">{"유령 하객 최대 %d명" % (venue["to"] - 100) if venue["to"] > 100 else "유령 하객 없음"}</strong></label>')
     return f'<div class="offers">{out}</div>'
 
 
@@ -106,13 +106,8 @@ def fit(venue, n):
     """web/calc.js의 fit과 같은 판정. 스크립트가 돌기 전의 첫 HTML에 하객 100명 기준 값을 넣는 데만 쓰고, 화면 검증(sweep.mjs)이 둘을 견준다."""
     offers = venue.get("offers", [])
     total = min((max(n, o["guarantee"]) * o["meal"] for o in offers), default=None)
-    if venue["to"] <= n:
-        return {"kind": "fits", "empty": 0, "total": total}
-    if venue["from"] <= n:
-        return {"kind": "depends", "empty": venue["to"] - n, "total": total}
-    if not offers:
-        return {"kind": "unknown", "empty": venue["from"] - n, "total": None}
-    return {"kind": "pays", "total": total}
+    kind = "fits" if venue["to"] <= n else "depends" if venue["from"] <= n else "pays" if offers else "unknown"
+    return {"kind": kind, "total": total}
 
 
 def ask(kind, n):
@@ -234,7 +229,7 @@ def site(data, base="/"):
                 table = f"<p>문서에 적힌 보증 인원은 {span(v)}입니다. 각 조건의 식대는 문서에서 확인하지 못했습니다.</p>"
             same_hall = any(title for title, _ in grouped(offers))  # 한 홀에 조건이 여럿이면 왜 다른지 알린다
             about = ("과 1인 식대를", "하객 수를 넣으면 유령 하객 밥값을 계산합니다.") if offers else ("을", "식대는 확인하지 못해 금액은 계산하지 않습니다.")
-            ai = v["ai"]
+            ai, first = v["ai"], fit(v, 100)
             main = fill(tpl["_hall"], {
                 **shared(data, "../"), "tag": esc(v["name"]), "example": "", "name": esc(v["name"]), "span": span(v), "offers": table, "data": blob({"venues": [v]}),
                 # 제목의 "고르기"는 스크립트가 있을 때만 보인다. 없으면 고를 수 없다
@@ -244,7 +239,7 @@ def site(data, base="/"):
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
                 "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]), "seq": seq(v),
                 # 스크립트가 돌기 전에도 읽히게 하객 100명 기준의 물어볼 말과 식대 합계를 넣어 둔다
-                "ask": ask(fit(v, 100)["kind"], 100), "total": f"확인한 식대 중 최소 {won(fit(v, 100)['total'])}" if fit(v, 100)["total"] else "문서에서 확인하지 못했습니다",
+                "ask": ask(first["kind"], 100), "total": f"확인한 식대 중 최소 {won(first['total'])}" if first["total"] else "문서에서 확인하지 못했습니다",
                 "go": "" if v["name"] in UNLISTED else f'<p class="go"><a href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener">지도에서 전화·위치 보기<span class="sr"> (새 창)</span></a></p>',
             })
             path = f"hall/{seq(v)}.html"
