@@ -119,20 +119,18 @@ def ask(kind, n):
     return f"하객이 {n}명 정도인데요, 보증 인원을 {n}명으로 낮출 수 있나요? 안 되면 가장 적게는 몇 명까지 가능한가요?"
 
 
-def tops(venues, n):
-    """찾은 것: 질문마다 AI 답변에 가장 많이 나온 홀(문서를 확인한 홀 가운데) 중 어느 조건으로도 유령 하객이 생기는 홀의 수. app.js의 renderExample과 같은 값, 같은 말이어야 한다."""
-    best = {}
-    for v in venues:  # 횟수가 같으면 자료에서 먼저 나온 홀
-        ai = v.get("ai")
-        if ai and (ai["slug"] not in best or ai["named"] > best[ai["slug"]]["ai"]["named"]):
-            best[ai["slug"]] = v
-    top = list(best.values())
-    paid, free = sum(v["from"] > n for v in top), sum(v["to"] <= n for v in top)
-    share = lambda part, whole: int(100 * part / whole + .5) if whole else 0
-    of = (f"질문 {len(top)}개마다 공식 문서를 확인한 홀 가운데 AI 답변에 가장 많이 나온 홀을 봤습니다. "
-          f"{paid}곳은 어느 조건으로도 유령 하객이 생기고, {free}곳은 생기지 않고, {len(top) - paid - free}곳은 조건에 따라 다릅니다.")
-    none = sum(v["to"] <= n for v in venues)
-    return {"all": len(top), "paid": paid, "rate": share(paid, len(top)), "of": of, "free": none, "free_rate": share(none, len(venues))}
+def rates(venues, n):
+    """찾은 것: 어느 조건으로도 유령 하객이 생기는 홀과 없는 홀이 AI 답변에 이름이 나온 비율. app.js의 renderExample과 같은 값이어야 한다."""
+    def group(halls):
+        halls = list(halls)
+        named, answers = (sum(v.get("ai", {}).get(k, 0) for v in halls) for k in ("named", "answers"))
+        return {"halls": len(halls), "named": named, "answers": answers, "rate": f"{int(100 * named / answers + .5)}%" if answers else "-", "width": int(100 * named / answers + .5) if answers else 0}
+    paid, free = group(v for v in venues if v["from"] > n), group(v for v in venues if v["to"] <= n)
+    # 홀마다 자기 질문의 답변으로 센 비율의 평균이다. 홀마다의 답변 수를 더한 값은 실제 답변 수가 아니라서 적지 않는다
+    of = ((f"유령 하객이 생기는 홀 {paid['halls']}곳은 한 곳당 평균 답변의 {paid['rate']}에" if paid["halls"] else "유령 하객이 생기는 홀은 없고") + ", "
+          + (f"없는 홀 {free['halls']}곳은 평균 {free['rate']}에 이름이 나왔습니다." if free["halls"] else "없는 홀도 없습니다.")
+          + f" 조건에 따라 달라지는 {len(venues) - paid['halls'] - free['halls']}곳은 뺐습니다.")
+    return paid, free, of
 
 
 def lookup(venue):
@@ -174,16 +172,17 @@ def page(template, data, root=""):
         href = f"{root}hall/{seq(v)}.html" if seq(v) else v["post"]
         return (f'<li data-region="{NAMES[v["region"]]} {esc(v["region"])}" data-place="{esc(place)}">'
                 f'<a href="{esc(href)}">{esc(v["name"])} <small>{NAMES[v["region"]]} · 보증 인원 {v["from"]}명부터 · {esc(v["disclosed"])} 공개</small></a></li>')
-    top = tops(venues, 100)
+    paid, free, free_of = rates(venues, 100)
     return fill(template, {
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
-        "top_all": top["all"], "top_paid": top["paid"], "top_rate": top["rate"], "free_of": top["of"], "free": top["free"], "free_rate": top["free_rate"],
+        "paid": paid["halls"], "paid_rate": paid["rate"], "paid_width": paid["width"],
+        "free": free["halls"], "free_rate": free["rate"], "free_width": free["width"], "free_of": free_of,
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
-        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": v.get("ai", {}).get("named", 0), "q": v.get("ai", {}).get("slug", ""), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
+        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": v.get("ai", {}).get("named", 0), "answers": v.get("ai", {}).get("answers", 0), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
         "empty": max(0, common["mode"] - 100),
     })
 
