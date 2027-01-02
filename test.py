@@ -77,6 +77,10 @@ class Site(unittest.TestCase):
                      'href="https://www.genrank.com/ko-kr/q/wedding--daejeon"', 'href="../hall/13.html"', 'data-sort="ai" aria-pressed="false">AI 답변순</button>'):
             self.assertIn(text, asked)
         self.assertIn('<a href="../q/daejeon.html">같은 질문에 나온 다른 홀 2곳</a>', hall)
+        # AI 답변순의 횟수 옆에는 출처 링크와 측정 주가 있다: 질문 화면은 처음부터 보이고, 지역 화면은 그 순서를 고를 때 보인다
+        self.assertIn('<p id="ai-src" class="src">답변 횟수 출처: <a href="https://www.genrank.com/ko-kr/q/wedding--daejeon">GenRank.com</a>, 2026-11-29 주부터 2026-12-20 주까지 2번 측정</p>', asked)
+        self.assertIn('<p id="ai-src" class="src" hidden>', region)
+        self.assertIn('property="og:image" content="https://youngglee.github.io/ghost-guests/og/%EB%8C%80%EC%A0%84.jpg"', asked)  # 질문 화면도 그 지역의 공유 그림
         self.assertIn('id="list" class="rows" data-base="fit"', region)  # 순서 단추와 같은 속성(data-sort)을 쓰면 목록이 단추로 잡힌다
         # 공유 그림은 지역마다 다르고, 예식장 화면은 그 지역의 그림을 쓴다. 찍어 둔 그림이 없는 화면은 모두가 쓰는 그림
         self.assertIn('property="og:image" content="https://youngglee.github.io/ghost-guests/og/%EB%8C%80%EC%A0%84.jpg"', region)

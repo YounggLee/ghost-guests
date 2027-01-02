@@ -23,7 +23,7 @@ def add_week(data, week, results):
     for v in data["venues"]:
         # shortcut: 이름이 똑같을 때만 센다. AI가 다르게 부르기 시작하면 names에 그 이름을 더한다
         named = sum(bool(names & set(v["ai"]["names"])) for names in answers[v["ai"]["slug"]])
-        # last는 가장 새 주 한 주의 [이름이 나온 답변 수, 답변 수]다. 화면이 "최근 주 6개 중 5개"처럼 매주 바뀌는 값을 보인다
+        # last는 가장 새 주 한 주의 [이름이 나온 답변 수, 답변 수]다. 화면이 "2026-12-27 주에는 6개 중 5개"처럼 매주 바뀌는 값을 보인다
         venues.append({**v, "ai": {**v["ai"], "named": v["ai"]["named"] + named, "answers": v["ai"]["answers"] + len(MODELS), "last": [named, len(MODELS)]}})
     return {**data, "weeks": data["weeks"] + [week], "venues": venues}
 

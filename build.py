@@ -226,7 +226,7 @@ def site(data, base="/"):
         # 이 지역의 홀이 나온 질문들. 동네 이름을 눌러 그 질문의 GenRank.com 페이지로 간다
         asked = {v["ai"]["slug"]: v["ai"]["question"].split(" 웨딩홀")[0] for v in halls if "ai" in v}
         links = ", ".join(f'<a href="{QUESTION}{esc(s)}">{esc(place)}</a>' for s, place in asked.items())
-        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "head": f"{name} 웨딩홀 {len(halls)}곳", "fact": "이 가운데", "sort": "fit", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
+        main = fill(tpl["_region"], {**shared(data, "../", region), "asked": links + " " if links else "", "head": f"{name} 웨딩홀 {len(halls)}곳", "fact": "이 가운데", "sort": "fit", "src_hidden": " hidden", "free": sum(v["to"] <= 100 for v in halls), "rows": rows, "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
         pages[f"region/{slug(region)}.html"] = shell("../", f"{name} 웨딩홀 {len(halls)}곳의 보증 인원과 유령 하객 수 | 유령 하객",
             f"AI 답변에 나온 {name} 웨딩홀 {len(halls)}곳의 보증 인원을 홀이 공개한 문서로 보여 줍니다. 하객 수를 넣으면 홀마다 유령 하객이 몇 명인지 보여 줍니다.", main, path=f"region/{slug(region)}.html", og=picture)
         for v in halls:
@@ -250,7 +250,7 @@ def site(data, base="/"):
                 # 스크립트가 돌기 전에도 읽히게 하객 100명 기준의 물어볼 말과 식대 합계를 넣어 둔다
                 "ask": ask(first["kind"], 100), "total": f"확인한 식대 중 최소 {won(first['total'])}" if first["total"] else "문서에서 확인하지 못했습니다",
                 # 가장 새 주 한 주의 값. 매주 바뀐다
-                "recent": f'<span class="aiq__q">최근 주에는 {ai["last"][1]}개 중 {ai["last"][0]}개</span>' if ai.get("last") else "",
+                "recent": f'<span class="aiq__q">{data["weeks"][-1]} 주에는 {ai["last"][1]}개\u00a0중\u00a0{ai["last"][0]}개</span>' if ai.get("last") else "",
                 "also": f'<p class="also"><a href="../{qpath(ai["slug"])}">같은 질문에 나온 다른 홀 {others}곳</a></p>' if others else "",
                 # 결과를 보고 바로 할 일: 지도에서 전화번호를 찾아 건다
                 "go": "" if v["name"] in UNLISTED else f'<a class="btn btn--primary" href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>지도에서 전화·위치 보기<span class="sr"> (새 창)</span></a> ',
@@ -268,15 +268,17 @@ def site(data, base="/"):
     for s, halls in by_question.items():
         halls.sort(key=lambda v: -v["ai"]["named"] / (v["ai"]["answers"] or 1))
         question, path = halls[0]["ai"]["question"], qpath(s)
+        picture = f"og/{slug(halls[0]['region'])}.jpg"  # 한 질문의 홀은 모두 같은 지역이라 그 지역의 공유 그림을 쓴다
+        picture = picture if (ROOT / "web" / picture).exists() else "og.jpg"
         if path in pages:
             raise ValueError(f"{s}: 질문 화면의 주소가 겹친다")
         rows = "".join(f'<li><a href="{v["href"]}"><span>{esc(v["name"])}</span><strong>답변 {v["ai"]["answers"]}개 중 {v["ai"]["named"]}개</strong></a></li>' for v in halls)
         days = sorted({v["disclosed"] for v in halls})
         main = fill(tpl["_region"], {**shared(data, "../", genrank=QUESTION + s), "asked": f'<a href="{QUESTION}{esc(s)}">{esc(question.split(" 웨딩홀")[0])}</a> ',
-                                     "head": f"“{esc(question)}” AI 답변에 나온 홀", "fact": f"공식 문서를 확인한 {len(halls)}곳 가운데", "sort": "ai", "free": sum(v["to"] <= 100 for v in halls), "rows": rows,
+                                     "head": f"“{esc(question)}” AI 답변에 나온 홀", "fact": f"공식 문서를 확인한 {len(halls)}곳 가운데", "sort": "ai", "src_hidden": "", "free": sum(v["to"] <= 100 for v in halls), "rows": rows,
                                      "dates": esc(days[0] if len(days) == 1 else f"{days[0]}~{days[-1]}"), "data": blob({"venues": halls})})
         pages[path] = shell("../", f"“{question}” AI 답변에 나온 웨딩홀 | 유령 하객",
-            f"AI에게 “{question}”라고 물었을 때 답변에 이름이 나온 웨딩홀 가운데 공식 문서를 확인한 {len(halls)}곳입니다. 답변에 나온 횟수와 보증 인원, 하객 수에 따른 유령 하객 수를 보여 줍니다.", main, QUESTION + s, path)
+            f"AI에게 “{question}”라고 물었을 때 답변에 이름이 나온 웨딩홀 가운데 공식 문서를 확인한 {len(halls)}곳입니다. 답변에 나온 횟수와 보증 인원, 하객 수에 따른 유령 하객 수를 보여 줍니다.", main, QUESTION + s, path, picture)
     # 검색엔진에 알릴 주소 목록. 없는 주소 화면은 뺀다
     pages["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                             + "".join(f"<url><loc>{esc(SITE + urllib.parse.quote('' if p == 'index.html' else p))}</loc></url>\n" for p in pages if p != "404.html") + "</urlset>\n")
