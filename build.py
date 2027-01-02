@@ -1,5 +1,5 @@
 """data/venues.json과 web/으로 dist/를 만든다. 하위 폴더에 올릴 때는 그 경로를 준다: python3 build.py /ghost-guests/"""
-import collections, html, json, pathlib, re, shutil, statistics, sys
+import collections, html, json, pathlib, re, shutil, statistics, sys, urllib.parse
 
 ROOT = pathlib.Path(__file__).parent
 BOARD = "https://www.price.go.kr/tprice/portal/board/boardInfoMgr.do?boardTypeCode=0090000140"
@@ -7,6 +7,7 @@ SITE = "https://youngglee.github.io/ghost-guests/"  # 공유 그림(og:image)은
 # 자료가 나온 GenRank.com 페이지: 웨딩홀 카테고리와 질문. 화면의 GenRank 표시는 모두 이 둘 중 하나로 이어진다
 CATEGORY = "https://www.genrank.com/ko-kr/c/services-events-wedding"
 QUESTION = "https://www.genrank.com/ko-kr/q/"
+LOOKUP = "https://map.kakao.com/link/search/"  # 카카오맵의 장소 검색 링크. 전화번호는 자료에 없어, 찾을 곳으로 잇는다
 esc = html.escape
 
 
@@ -134,7 +135,7 @@ def page(template, data, root=""):
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",
-        "terms": blob([{"from": v["from"], "to": v["to"], "named": said([v]), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
+        "terms": blob([{"seq": seq(v), "name": v["name"], "from": v["from"], "to": v["to"], "named": said([v]), "offers": [{"guarantee": o["guarantee"], "meal": o["meal"]} for o in v.get("offers", [])]} for v in venues]),
         "empty": max(0, common["mode"] - 100),
     })
 
@@ -190,7 +191,9 @@ def site(data, base="/"):
                 "pick_why": "<p>같은 홀이라도 시기나 계약 조건에 따라 보증 인원과 식대가 다릅니다.</p>" if same_hall else "",
                 "disclosed": esc(v["disclosed"]), "post": esc(v["post"]), "region": name, "region_href": region_href, "count": len(halls),
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
-                "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]),
+                "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]), "seq": seq(v),
+                # 지도에서 찾을 말: 질문의 동네 이름과 홀 이름. 이름만으로 예식장인지 알 수 없으면 "웨딩홀"을 붙인다
+                "lookup": esc(LOOKUP + urllib.parse.quote(f'{ai["question"].split(" 웨딩홀")[0]} {v["name"]}' + ("" if re.search("웨딩|컨벤션|호텔", v["name"]) else " 웨딩홀"))),
             })
             path = f"hall/{seq(v)}.html"
             if not seq(v) or path in pages:

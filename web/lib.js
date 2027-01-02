@@ -6,6 +6,16 @@ export function guestsFrom(raw) {
   return raw == null || String(raw).trim() === "" || !Number.isFinite(n) ? 100 : Math.min(300, Math.max(30, n));
 }
 
+// 기기에 남겨 둔 값을 읽는다: 마지막 하객 수와 저장한 예식장 { 참가격 게시글 번호: 고른 조건 번호 또는 null }. 깨졌거나 모르는 값은 버린다
+export function stored(text) {
+  let raw;
+  try { raw = JSON.parse(text); } catch {}
+  raw = raw && typeof raw === "object" ? raw : {};
+  const saved = {};
+  for (const [seq, offer] of Object.entries(raw.saved && typeof raw.saved === "object" ? raw.saved : {})) if (/^\d+$/.test(seq)) saved[seq] = Number.isInteger(offer) && offer >= 0 ? offer : null;
+  return { guests: raw.guests == null ? null : guestsFrom(raw.guests), saved };
+}
+
 // 띄어쓰기, 괄호, 점, 대소문자가 달라도 같은 말로 본다
 export const norm = (text) => text.normalize("NFC").toLowerCase().replace(/[\s().,·-]/g, "");
 

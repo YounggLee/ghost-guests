@@ -180,7 +180,7 @@ body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 
 /* 지역 고르기: 찾기와 지역 단추 */
 .where { display: grid; gap: var(--s-3); }
-.where > p, .act h2 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
+.where > p, .saved > p, .act h2 { margin: 0; font-size: 16px; font-weight: 500; letter-spacing: -0.01em; }
 .field { position: relative; display: flex; align-items: center; }
 .field .ic { position: absolute; left: 14px; color: var(--muted); pointer-events: none; }
 input[type="search"] { width: 100%; height: 48px; padding: 0 var(--s-4) 0 44px; border: 1px solid var(--line-strong); border-radius: var(--r-md); background: var(--card); color: var(--ink); font: 400 16px/1 "Geist", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease); } /* 무엇을 칠지 모르니 글자를 다 가진 기기 글꼴을 쓴다 */
@@ -277,6 +277,11 @@ blockquote { margin: var(--s-3) 0; padding: var(--s-4); border-radius: 4px var(-
 .aiq b, .aiq small, .aiq__q { display: block; }
 .aiq .meter { margin: var(--s-2) 0; }
 .act blockquote { margin-bottom: 0; }
+.go { margin: var(--s-2) 0 0; font-size: 14px; }
+.go a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.saved { display: grid; gap: var(--s-1); }
+.saved[hidden] { display: none; }
+.btn[aria-pressed="true"] { background: var(--surface); }
 .panel > .btn-row { margin-top: 0; }
 .aiq small { color: var(--muted); }
 @media (hover: hover) and (pointer: fine) {

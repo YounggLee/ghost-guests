@@ -29,8 +29,9 @@
       <div class="act js-only">
         <h2><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>전화해서 물어볼 말</h2>
         <blockquote id="ask"></blockquote>
+        <p class="go"><a href="{{lookup}}" target="_blank" rel="noopener">지도에서 찾기<span class="sr"> (새 창)</span></a></p>
       </div>
-      <p class="btn-row js-only"><button id="share" class="btn btn--primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button></p>
+      <p class="btn-row js-only"><button id="share" class="btn btn--primary" type="button"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg>공유하기</button> <button id="save" class="btn btn--secondary" type="button" aria-pressed="false" data-seq="{{seq}}"><svg class="ic" aria-hidden="true"><use href="#i-save"/></svg><span>저장</span></button></p>
       <p id="copied" role="status"></p>
       <p class="source"><a href="{{post}}">출처: 한국소비자원 참가격, 홀이 공개한 문서 <span class="keep">({{disclosed}} 공개)</span></a><br>실제 계약할 때는 해당 예식장에 정확한 조건을 확인해야 합니다.<span id="cap" hidden> 홀의 수용 인원은 확인하지 않았습니다.</span></p>
     </div>
