@@ -99,16 +99,14 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  if ($("often-n")) {
+  if ($("top-n")) {
     // 찾은 것: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 지금 하객 수에 유령 하객이 없는 홀을 전체와 견준다(build.py의 often과 같은 값, 같은 말)
     const top = terms.filter((v) => v.answers && v.named * 5 >= v.answers * 4), free = (halls) => halls.filter((v) => v.to <= n).length;
-    for (const [count, bar, halls] of [["often-free", "often-bar", top], ["free-n", "free-bar", terms]]) {
-      $(count).textContent = free(halls);
-      $(bar).style.width = `${halls.length ? Math.round((100 * free(halls)) / halls.length) : 0}%`;
-    }
-    $("often-n").textContent = top.length;
+    $("top-n").textContent = top.length;
+    $("top-free").textContent = free(top);
+    $("free-n").textContent = free(terms);
     $("what-free").textContent = `답변 10개 중 8개 이상에 이름이 나온 홀을 자주 나온 홀로 셌습니다. 하객 ${n}명이면 그 ${top.length}곳 중 ${free(top)}곳, 전체 ${terms.length}곳 중 ${free(terms)}곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.`;
-  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면은 줄의 모양이 다르다. 홀 수만 다시 센다
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면은 줄의 모양이 다르다. 전체에서 센 값만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다

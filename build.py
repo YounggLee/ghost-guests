@@ -124,8 +124,7 @@ def often(venues, n):
     app.js의 renderExample과 같은 값, 같은 말이어야 한다."""
     def group(halls):
         halls = list(halls)
-        free = sum(v["to"] <= n for v in halls)
-        return {"halls": len(halls), "free": free, "width": int(100 * free / len(halls) + .5) if halls else 0}
+        return {"halls": len(halls), "free": sum(v["to"] <= n for v in halls)}
     top, whole = group(v for v in venues if 0 < v["ai"]["answers"] * 4 <= v["ai"]["named"] * 5), group(venues)
     of = (f"답변 10개 중 8개 이상에 이름이 나온 홀을 자주 나온 홀로 셌습니다. 하객 {n}명이면 그 {top['halls']}곳 중 {top['free']}곳, "
           f"전체 {whole['halls']}곳 중 {whole['free']}곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.")
@@ -181,8 +180,7 @@ def page(template, data, root=""):
         **common,
         "venues": "".join(item(v) for v in venues),
         "total": len(venues),
-        "often": top["halls"], "often_free": top["free"], "often_width": top["width"],
-        "free": whole["free"], "free_width": whole["width"], "free_of": free_of,
+        "often": top["halls"], "often_free": top["free"], "free": whole["free"], "free_of": free_of,
         # 금액을 누르면 펼쳐지는 설명. app.js의 renderExample과 같은 말이어야 한다
         "loss_of": f"모든 조건에서 유령 하객이 생기고 식대를 확인한 {'홀이 1곳뿐입니다' if len(lost) == 1 else f'{len(lost)}곳의 값입니다' if lost else '홀이 없습니다'}.",
         "median": f"{int(statistics.median(lost)) // 10000:,}만 원" if lost else "해당 없음",

@@ -4,7 +4,7 @@ AI가 알려 준 웨딩홀 중 우리 하객 수에 맞는 곳을 고르게 돕�
 
 **바로 보기: https://youngglee.github.io/ghost-guests/** (휴대폰과 PC)
 
-<img src="docs/screens/index-390.jpg" width="230" alt="휴대폰 폭의 첫 화면: 유령 하객이 앉은 예식장 그림, 유령 하객 밥값, 지역 고르기, 아래에 붙은 하객 수 칸"> <img src="docs/screens/region-390.jpg" width="230" alt="휴대폰 폭의 지역 화면: 순서를 고르는 탭 세 개, 홀마다 유령 하객 수와 막대"> <img src="docs/screens/hall-390.jpg" width="230" alt="휴대폰 폭의 예식장 화면: 금액, 홀과 조건 표, AI 답변 칸">
+<img src="docs/screens/index-390.jpg" width="230" alt="휴대폰 폭의 첫 화면: 유령 하객이 앉은 예식장 그림, 제목, 찾은 것(AI 답변에 자주 나온 28곳 중 유령 하객 없는 홀 4곳), 아래에 붙은 하객 수 칸"> <img src="docs/screens/region-390.jpg" width="230" alt="휴대폰 폭의 지역 화면: 순서를 고르는 탭 세 개, 홀마다 유령 하객 수와 막대"> <img src="docs/screens/hall-390.jpg" width="230" alt="휴대폰 폭의 예식장 화면: 금액, 홀과 조건 표, AI 답변 칸">
 
 기획과 근거: [docs/decision.md](docs/decision.md)
 
@@ -47,7 +47,7 @@ GitHub Actions(`.github/workflows/site.yml`)가 월요일 아침마다 `update.p
 
 | 주소 | 내용 | GenRank.com 링크 |
 |---|---|---|
-| `index.html` | 하객 수를 넣어 보는 계산기, 저장한 예식장, 예식장 검색, 지역 고르기, 찾은 것(AI 답변에 자주 나온 홀 가운데 유령 하객 없는 홀). 숫자는 빌드할 때 자료에서 센다 | 찾은 것의 출처, 저장한 예식장 아래 "AI 답변 횟수 출처", 출처 줄, 아래 출처 칸 → 웨딩홀 카테고리 `/ko-kr/c/services-events-wedding` |
+| `index.html` | 하객 수를 넣어 보는 계산기. 맨 위의 큰 숫자가 찾은 것(AI 답변에 자주 나온 홀 가운데 유령 하객 없는 홀)이고, 그 아래에 유령 하객 밥값, 저장한 예식장, 예식장 검색, 지역 고르기가 있다. 숫자는 빌드할 때 자료에서 센다 | 찾은 것 아래의 출처, 저장한 예식장 아래 "AI 답변 횟수 출처", 아래 출처 칸 → 웨딩홀 카테고리 `/ko-kr/c/services-events-wedding` |
 | `region/<지역 이름>.html` | 그 지역의 홀 목록. 유령 하객이 적은 순, 식대 합계가 적은 순(`?sort=total`), AI 답변에 많이 나온 순(`?sort=ai`)으로 본다 | 출처 줄의 동네 이름 → 그 지역 홀이 나온 질문 `/ko-kr/q/<slug>`. AI 답변순일 때 목록 위 "답변 횟수 출처" → 웨딩홀 카테고리 |
 | `q/<질문의 지역>.html` | 질문 하나("마포 웨딩홀 추천해 줘")의 AI 답변에 이름이 나온 홀 가운데 문서를 확인한 곳. 답변에 많이 나온 순으로 열리고 줄마다 "답변 30개 중 28개"를 적는다. 질문 51개마다 하나다(예: `q/seoul-mapo.html`) | 목록 위 "답변 횟수 출처", 출처 줄, 아래 출처 칸 → 그 질문 `/ko-kr/q/<slug>` |
 | `hall/<번호>.html` | 홀 하나의 결과와 문서에 적힌 조건. 번호는 참가격 게시글 주소의 boardSeq다 | AI 답변 칸과 아래 출처 칸 → 그 홀이 나온 질문 `/ko-kr/q/<slug>` |
@@ -77,9 +77,9 @@ GenRank 자료가 보이는 자리에는 측정 주("2026-11-29 주부터 2026-1
 
 **AI 답변에 자주 나오는 웨딩홀일수록 하객이 적은 결혼식에는 맞지 않는다.** 답변 10개 중 8개 이상에 이름이 나온 28곳 가운데, 하객 100명일 때 어느 조건으로 계약해도 유령 하객이 생기지 않는 홀은 1곳뿐이다.
 
-<img src="docs/screens/found-390.jpg" width="230" alt="휴대폰 폭의 첫 화면 아래쪽: 유령 하객 없는 홀이 AI 답변에 자주 나온 28곳 중 4곳, 전체 146곳 중 43곳(하객 150명)">
+<img src="docs/screens/found-390.jpg" width="230" alt="휴대폰 폭의 첫 화면: 제목 바로 아래 큰 숫자로 AI 답변에 자주 나온 28곳 중 유령 하객 없는 홀 4곳, 그 아래 전체 146곳 중에는 43곳(하객 150명)">
 
-AI 답변에 이름이 나오고 공식 문서를 확인한 146곳(`data/venues.json`, 2026-11-29 주부터 2026-12-27 주까지 5번 측정, 홀마다 답변 30개)으로 센 값이다. "유령 하객 없는 홀"은 문서에 적힌 어느 조건으로도 보증 인원이 하객 수 이하인 홀이다. 첫 화면의 "유령 하객 없는 홀" 두 줄과 그 말풍선이 같은 값을 하객 수에 맞춰 다시 센다.
+AI 답변에 이름이 나오고 공식 문서를 확인한 146곳(`data/venues.json`, 2026-11-29 주부터 2026-12-27 주까지 5번 측정, 홀마다 답변 30개)으로 센 값이다. "유령 하객 없는 홀"은 문서에 적힌 어느 조건으로도 보증 인원이 하객 수 이하인 홀이다. 첫 화면 맨 위의 큰 숫자와 그 아랫줄("전체 146곳 중에는 N곳"), 말풍선이 같은 값을 하객 수에 맞춰 다시 센다.
 
 | 하객 수 | AI 답변에 자주 나온 28곳 중 유령 하객 없는 홀 | 전체 146곳 중 유령 하객 없는 홀 |
 |---|---|---|
@@ -91,7 +91,7 @@ AI 답변에 이름이 나오고 공식 문서를 확인한 146곳(`data/venues.
 - 거꾸로 세어도 같다. 하객 100명에 유령 하객이 반드시 생기는 112곳은 한 곳당 평균 답변의 50%에, 없는 16곳은 42%에 이름이 나왔다
 - 하객 100명이면 서울 강남 20곳에는 유령 하객 없는 홀이 한 곳도 없다
 - 까닭을 밝힌 것은 아니다. 답변에 자주 나오는 홀이 보증 인원이 큰 편이라는 사실까지만 센 값이다
-- 첫 화면에서 "전체 146곳 중 N곳"을 누르면 지금 하객 수로 유령 하객이 없는 홀의 목록이 바로 나온다
+- 첫 화면에서 "전체 146곳 중에는 N곳"을 누르면 지금 하객 수로 유령 하객이 없는 홀의 목록이 바로 나온다
 
 ```bash
 node --input-type=module -e 'import{readFileSync}from"fs";const v=JSON.parse(readFileSync("data/venues.json")).venues,top=v.filter(x=>x.ai.named*5>=x.ai.answers*4),free=(h,n)=>h.filter(x=>x.to<=n).length;for(const n of[100,150,200])console.log("하객",n,"자주 나온",top.length,"곳 중",free(top,n),"| 전체",v.length,"곳 중",free(v,n))'
@@ -126,7 +126,7 @@ node --input-type=module -e 'import{readFileSync}from"fs";const v=JSON.parse(rea
 
 <img src="docs/screens/saved-390.jpg" width="230" alt="휴대폰 폭의 첫 화면: 저장한 예식장 두 곳이 지금 하객 수와 최근 주 AI 답변 횟수로 나란히 보인다"> <img src="docs/screens/next-390.jpg" width="230" alt="휴대폰 폭의 예식장 화면 아래쪽: AI 답변 칸, 같은 질문에 나온 다른 홀, 전화해서 물어볼 말, 지도에서 전화·위치 보기 단추, 공유하기와 저장">
 
-<img src="docs/screens/index-1440.jpg" width="460" alt="PC 폭의 첫 화면: 그림 옆 한 칸에 하객 수, 금액, 저장한 예식장, 지역 고르기">
+<img src="docs/screens/index-1440.jpg" width="460" alt="PC 폭의 첫 화면: 그림 옆 한 칸에 하객 수, 찾은 것, 유령 하객 밥값, 저장한 예식장, 지역 고르기">
 
 저장이 막힌 브라우저에서는 남기지 않고 그대로 계산하며, 저장한 예식장 자리도 보이지 않는다. 읽고 쓰는 곳은 `web/app.js`의 `kept`, 값을 거르는 곳은 `web/lib.js`의 `stored`(테스트: `web/lib.test.mjs`)다.
 
