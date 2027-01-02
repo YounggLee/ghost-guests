@@ -7,11 +7,12 @@
       <!-- 찾은 것을 첫 화면 맨 위의 값으로 둔다: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 지금 하객 수에 유령 하객이 없는 홀. 하객 수에 맞춰 app.js가 다시 센다.
            아랫줄은 전체에서 센 값이고, 누르면 지금 하객 수로 유령 하객이 없는 홀의 목록이 나온다 -->
       <div class="finding">
-        <button class="what" type="button" popovertarget="what-free"><span>AI 답변에 자주 나온 <b id="top-n">{{often}}</b>곳 중 유령 하객 없는 홀</span></button>
+        <button class="what" type="button" popovertarget="what-free"><span>AI 답변에 자주 나온 <b id="often-n">{{often}}</b>곳 중 유령 하객 없는 홀</span></button>
         <p id="what-free" class="tip" popover>{{free_of}}</p>
-        <strong class="big fits"><span id="top-free">{{often_free}}</span>곳</strong>
+        <strong class="big fits"><span id="often-free">{{often_free}}</span>곳</strong>
         <button id="free" type="button" disabled><span class="sr">유령 하객 없는 홀: </span>전체 {{total}}곳 중에는 <b><span id="free-n">{{free}}</span>곳</b></button>
         <small>출처: <a href="{{genrank}}">GenRank.com</a>, {{weeks}} 측정</small>
+        <i id="often-bar" hidden></i><i id="free-bar" hidden></i>
       </div>
       <button class="loss" type="button" popovertarget="loss-of"><span class="lab">유령 하객 밥값 중앙값</span><strong id="loss" class="pays">{{median}}</strong></button>
       <p id="loss-of" class="tip" popover>{{loss_of}}</p>

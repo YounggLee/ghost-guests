@@ -95,7 +95,7 @@ body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 #free b { color: var(--guest-ink); }
 #free:enabled { cursor: pointer; }
 #free:enabled b { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
-@media (pointer: coarse) { #free { min-height: 44px; } }
+@media (pointer: coarse) { #free { min-height: 44px; } .loss { min-height: 44px; align-content: center; } }
 .source { font-size: 14px; line-height: 1.5; }
 
 /* 하객 수: 큰 숫자와 더하고 빼는 단추, 막대, 바로 고르는 숫자 */
@@ -167,7 +167,7 @@ body:has(#late:not([hidden])) .guests > * { opacity: .5; pointer-events: none; }
 .lab::after, .what::after { content: "?"; display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--line-strong); border-radius: 50%; font-size: 12px; font-weight: 400; line-height: 1; color: var(--muted); transition: border-color 120ms var(--ease), color 120ms var(--ease); }
 @media (hover: hover) and (pointer: fine) { .loss:hover .lab::after, .what:hover::after { border-color: var(--ink); color: var(--ink); } }
 @media (pointer: coarse) { .what { min-height: 44px; } }
-.tip { max-width: min(300px, 100vw - 16px); padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px #1d253040; overflow: visible; }
+.tip { margin: auto; max-width: min(300px, 100vw - 16px); padding: 10px 14px; border: 0; border-radius: var(--r-md); background: var(--ink); color: var(--bg); font-size: 14px; line-height: 1.5; box-shadow: 0 8px 24px #1d253040; overflow: visible; }
 /* 스크립트가 누른 자리 위에 놓는다(--tail은 꼬리의 가로 자리). 스크립트가 없으면 브라우저가 화면 가운데에 띄운다 */
 .js .tip { inset: auto; margin: 0; width: max-content; opacity: 0; } /* 너비가 놓인 자리에 따라 달라지지 않게 한다 */
 @supports not selector(:popover-open) { .tip { display: none; } } /* 말풍선 기능이 없는 브라우저에서는 빈 자리를 남기지 않는다 */

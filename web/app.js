@@ -99,14 +99,17 @@ function renderExample() {
   $("loss").textContent = middle == null ? "해당 없음" : won(middle);
   $("loss").className = middle == null ? "fits" : "pays";
   if (!$("free-n")) return;
-  if ($("top-n")) {
+  if ($("often-n")) {
     // 찾은 것: AI 답변에 자주 나온 홀(답변 10개 중 8개 이상) 가운데 지금 하객 수에 유령 하객이 없는 홀을 전체와 견준다(build.py의 often과 같은 값, 같은 말)
+    // shortcut: 막대(often-bar, free-bar)는 이제 화면에 보이지 않는다. 예전에 받아 둔 화면과 스크립트가 섞여도 값이 맞게 남겨 둔 것이라, 배포하고 하루가 지나면 틀의 숨긴 막대와 함께 빼도 된다
     const top = terms.filter((v) => v.answers && v.named * 5 >= v.answers * 4), free = (halls) => halls.filter((v) => v.to <= n).length;
-    $("top-n").textContent = top.length;
-    $("top-free").textContent = free(top);
-    $("free-n").textContent = free(terms);
+    for (const [count, bar, halls] of [["often-free", "often-bar", top], ["free-n", "free-bar", terms]]) {
+      $(count).textContent = free(halls);
+      $(bar).style.width = `${halls.length ? Math.round((100 * free(halls)) / halls.length) : 0}%`;
+    }
+    $("often-n").textContent = top.length;
     $("what-free").textContent = `답변 10개 중 8개 이상에 이름이 나온 홀을 자주 나온 홀로 셌습니다. 하객 ${n}명이면 그 ${top.length}곳 중 ${free(top)}곳, 전체 ${terms.length}곳 중 ${free(terms)}곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.`;
-  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면은 줄의 모양이 다르다. 전체에서 센 값만 다시 센다
+  } else $("free-n").textContent = terms.filter((v) => v.to <= n).length; // 예전에 받아 둔 첫 화면은 줄의 모양이 다르다. 홀 수만 다시 센다
   if (listed) listFree();
   if (!$("saved")) return;
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
@@ -293,7 +296,7 @@ if ($("share")) {
 if ($("q")) {
   const q = $("q");
   if ($("free")) $("free").disabled = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 꺼 둔다
-  // 목록은 이 단추보다 앞(지역 고르기 칸)에 생긴다. 키보드와 화면 읽기가 바로 이어 읽게 첫 줄로 옮긴다
+  // 목록은 이 단추와 떨어진 지역 고르기 칸에 생긴다. 키보드와 화면 읽기가 바로 이어 읽게 첫 줄로 옮긴다
   if ($("free")) $("free").onclick = () => { listFree(); $("found").parentNode.scrollIntoView({ block: "nearest", behavior: "smooth" }); $("found").querySelector("a")?.focus({ preventScroll: true }); };
   q.oninput = () => {
     listed = false;
@@ -339,7 +342,8 @@ for (const tip of all("[popover]")) {
     const button = document.querySelector(`[popovertarget="${tip.id}"]`), from = (button.querySelector(".lab") ?? button).getBoundingClientRect(), middle = from.right - 9;
     const left = Math.max(8, Math.min(innerWidth - tip.offsetWidth - 8, middle - tip.offsetWidth / 2)), above = from.top - tip.offsetHeight - 10 >= 8;
     tip.style.left = `${left}px`;
-    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : button.getBoundingClientRect().bottom + 10}px`; // 아래에 놓을 때는 단추 전체의 아래라, 금액을 가리지 않는다
+    // 아래에 놓을 때는 단추 전체의 아래라 금액을 가리지 않는다. 찾은 것은 큰 숫자가 단추 밖에 있어 그 숫자의 아래에 놓는다
+    tip.style.top = `${above ? from.top - tip.offsetHeight - 10 : (button.closest(".finding")?.querySelector(".big") ?? button).getBoundingClientRect().bottom + 10}px`;
     tip.style.setProperty("--tail", `${middle - left}px`);
     tip.classList.toggle("below", !above);
     tip.classList.add("placed");

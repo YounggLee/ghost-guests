@@ -35,7 +35,7 @@ class Site(unittest.TestCase):
         self.assertIn('<b><span class="sr">', build.choices({"to": 200, "offers": [{"room": "가 봄", "guarantee": 100, "meal": 1}, {"room": "가 여름", "guarantee": 200, "meal": 1}]}))  # 묶음 이름을 줄마다 읽어 준다
         self.assertIn('class="pays">780만 원<', main)  # 하객 100명의 중앙값. 식대를 모르는 다홀은 세지 않는다
         # 찾은 것은 스크립트 없이도 읽힌다: 전체 3곳 중 하객 100명에 유령 하객이 없는 홀은 라홀 1곳
-        self.assertIn('<strong class="big fits"><span id="top-free">0</span>곳</strong>', main)
+        self.assertIn('<strong class="big fits"><span id="often-free">0</span>곳</strong>', main)
         self.assertIn('전체 3곳 중에는 <b><span id="free-n">1</span>곳</b>', main)
         self.assertIn('<h1 id="hero-h">안 온 하객 밥값 계산기</h1>', main)
         self.assertIn("하객 100명이면 그 0곳 중 0곳, 전체 3곳 중 1곳에서 어느 조건으로도 유령 하객이 생기지 않습니다.", main)
