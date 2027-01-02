@@ -7,7 +7,11 @@ SITE = "https://youngglee.github.io/ghost-guests/"  # 공유 그림(og:image)은
 # 자료가 나온 GenRank.com 페이지: 웨딩홀 카테고리와 질문. 화면의 GenRank 표시는 모두 이 둘 중 하나로 이어진다
 CATEGORY = "https://www.genrank.com/ko-kr/c/services-events-wedding"
 QUESTION = "https://www.genrank.com/ko-kr/q/"
-LOOKUP = "https://map.kakao.com/link/search/"  # 카카오맵의 장소 검색 링크. 전화번호는 자료에 없어, 찾을 곳으로 잇는다
+# 카카오맵의 장소 검색 링크. 전화번호는 자료에 없어, 찾을 곳으로 잇는다. 찾는 말은 홀 이름이고, 이름이 짧으면 질문의 동네 이름을 앞에 붙인다.
+# 2027-01-02에 146곳을 모두 열어 봤다: 동네 이름을 붙이면 나오지 않는 곳(PLAIN)은 이름만 넣고, 이름으로는 나오지 않는 곳(UNLISTED)은 링크를 달지 않는다
+LOOKUP = "https://map.kakao.com/link/search/"
+PLAIN = {"라붐웨딩홀", "라온웨딩홀", "더링크호텔"}
+UNLISTED = {"보코 서울 강남 웨딩홀", "세코 컨벤션 웨딩", "그랜드머큐어앰배서더창원 웨딩"}
 esc = html.escape
 
 
@@ -90,6 +94,13 @@ def choices(venue):
         out += (f'<label class="rest{" apart" if titled else ""}"><input class="js-only" type="radio" name="offer" value="{len(venue["offers"])}"><b>식대 미확인</b>'
                 f'<span>최대 {venue["to"]}명</span><span>-</span><strong class="js-only"></strong></label>')
     return f'<div class="offers">{out}</div>'
+
+
+def lookup(venue):
+    """지도에서 찾을 말."""
+    name, place = venue["name"], venue["ai"]["question"].split(" 웨딩홀")[0]
+    short = len(name.replace(" ", "")) <= 5 and place not in name and name not in PLAIN
+    return f"{place} {name}" if short else name
 
 
 def shared(data, root, here=None, genrank=CATEGORY):
@@ -192,8 +203,7 @@ def site(data, base="/"):
                 "disclosed": esc(v["disclosed"]), "post": esc(v["post"]), "region": name, "region_href": region_href, "count": len(halls),
                 "answers": ai["answers"], "named": ai["named"], "share": round(100 * ai["named"] / ai["answers"]) if ai["answers"] else 0,
                 "genrank": esc(QUESTION + ai["slug"]), "question": esc(ai["question"]), "seq": seq(v),
-                # 지도에서 찾을 말: 질문의 동네 이름과 홀 이름. 이름만으로 예식장인지 알 수 없으면 "웨딩홀"을 붙인다
-                "lookup": esc(LOOKUP + urllib.parse.quote(f'{ai["question"].split(" 웨딩홀")[0]} {v["name"]}' + ("" if re.search("웨딩|컨벤션|호텔", v["name"]) else " 웨딩홀"))),
+                "go": "" if v["name"] in UNLISTED else f'<p class="go"><a href="{esc(LOOKUP + urllib.parse.quote(lookup(v), safe=""))}" target="_blank" rel="noopener">지도에서 찾기<span class="sr"> (새 창)</span></a></p>',
             })
             path = f"hall/{seq(v)}.html"
             if not seq(v) or path in pages:

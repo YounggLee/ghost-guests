@@ -9,14 +9,23 @@ const url = new URL(location.href);
 
 // 다시 열었을 때 이어 보게 기기에 남기는 것: 마지막 하객 수와 저장한 예식장. 저장이 막힌 브라우저에서는 남기지 않고 넘어간다
 const KEY = "ghost-guests";
-const kept = stored((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
-const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+const read = () => stored((() => { try { return localStorage.getItem(KEY); } catch { return null; } })());
+let kept = read();
+// 쓰기 직전에 다시 읽어 바꿀 것만 바꾼다. 다른 탭이나 뒤로 가기로 되살아난 화면이 예전 값으로 덮어쓰지 않게 한다. 쓰지 못했으면 false
+const keep = (change) => {
+  const now = read();
+  change(now);
+  try { localStorage.setItem(KEY, JSON.stringify(now)); } catch { return false; }
+  kept = now;
+  return true;
+};
 
 let n = guestsFrom(url.searchParams.get("guests") ?? kept.guests); // 주소에 하객 수가 없으면 지난번 값으로 연다
 let order = url.searchParams.get("sort") === "total" ? "total" : "fit";
 const picked = $("list") ? null : venues[0]; // 예식장 화면에서만 홀 하나를 본다. 첫 화면과 지역 화면의 그림은 가장 흔한 보증 인원으로 그린다
 // 예식장 화면에서 고른 홀과 조건의 번호. 고르지 않았으면 금액이 가장 적게 나오는 조건으로 계산한다
 // shortcut: 조건을 순서 번호로 가리킨다. 자료에서 조건 순서가 바뀌면 전에 공유한 주소가 다른 조건을 보인다. 그때는 이름으로 가리키게 바꾼다
+const mine = $("save")?.dataset.seq; // 예식장 화면에서 저장할 이 홀의 번호
 let chosen = all("[name=offer]").some((input) => input.value === url.searchParams.get("offer")) ? Number(url.searchParams.get("offer")) : null;
 // 첫 화면의 이름 목록과 지역 단추. 검색은 여기서 찾는다
 const halls = all("#all li").map((li) => ({ li, name: li.querySelector("a").firstChild.textContent, region: li.dataset.region, place: li.dataset.place }));
@@ -95,8 +104,11 @@ function renderExample() {
   // 저장한 예식장: 저장할 때 고른 조건으로, 지금 하객 수에 맞춰 나란히 보인다. 예식장 화면의 금액과 같은 말을 쓴다
   const list = Object.entries(kept.saved).map(([seq, offer]) => [terms.find((v) => v.seq === seq), offer]).filter(([v]) => v);
   $("saved").hidden = !list.length;
-  $("saved-list").replaceChildren(...list.map(([hall, offer]) => {
-    const { v, f, kind } = judge(hall, offer), [low, high] = empties(v, n), to = new URL(`hall/${hall.seq}.html`, location.href);
+  $("saved-list").replaceChildren(...list.map(([hall, saved]) => {
+    // 자료가 바뀌어 없는 조건 번호가 남았으면 고르지 않은 것으로 본다. 예식장 화면도 그렇게 연다
+    const rest = hall.to > Math.max(0, ...hall.offers.map((o) => o.guarantee)), offer = saved != null && (saved < hall.offers.length || (rest && saved === hall.offers.length)) ? saved : null;
+    const { v, f, kind } = judge(hall, offer), high = empties(v, n)[1], low = kind === "upto" ? empties(hall, n)[0] : empties(v, n)[0]; // 식대를 모르는 조건은 가장 낮은 보증 인원만큼만 확실하다
+    const to = new URL(`hall/${hall.seq}.html`, location.href);
     if (offer != null) to.searchParams.set("offer", offer);
     return row(hall.name, withGuests(to.href), short[kind](f), !high ? "fits" : low ? "pays" : "", low, high);
   }));
@@ -139,6 +151,7 @@ function renderHall() {
   $("cap").hidden = kind !== "fits";
   $("ask").textContent = ask[kind](n);
   $("copied").textContent = "";
+  if (mine) $("save").setAttribute("aria-pressed", mine in kept.saved); // 이름은 "저장" 그대로 두고 눌린 상태만 알린다
   // 줄마다 그 조건으로 계약했을 때의 값을 적고, 지금 계산에 쓴 조건을 고른 것으로 표시한다
   for (const input of all("[name=offer]")) {
     const o = picked.offers[input.value], empty = Math.max(0, (o ? o.guarantee : picked.to) - n), state = input.closest("label").lastElementChild;
@@ -167,7 +180,7 @@ function render() {
 }
 
 // 하객 수는 주소에 담겨 다른 화면으로 이어진다. 주소는 손을 뗀 뒤에 고친다(브라우저가 잦은 변경을 막는다)
-let later;
+let later, touched = false; // touched: 사람이 하객 수를 바꿨는가. 공유받은 주소를 열기만 해서는 기억한 값을 바꾸지 않는다
 function setGuests(value, typing) {
   n = value;
   $("range").value = n;
@@ -175,9 +188,9 @@ function setGuests(value, typing) {
   if (!typing) $("guests").value = n;
   for (const button of all("[data-guests]")) button.setAttribute("aria-pressed", Number(button.dataset.guests) === n);
   url.searchParams.set("guests", n);
-  kept.guests = n;
+  const mayKeep = touched;
   clearTimeout(later);
-  later = setTimeout(() => { history.replaceState(null, "", url); keep(); }, 250);
+  later = setTimeout(() => { history.replaceState(null, "", url); if (mayKeep) keep((k) => { k.guests = n; }); }, 250);
   for (const a of document.links) if (a.origin === location.origin && !a.getAttribute("href").startsWith("#")) a.href = withGuests(a.href);
   render();
 }
@@ -192,6 +205,7 @@ if ($("range")) {
   for (const button of all("[data-step]")) button.onclick = () => setGuests(guestsFrom(n + Number(button.dataset.step)));
   for (const button of all("[data-guests]")) button.onclick = () => setGuests(Number(button.dataset.guests));
   setGuests(n);
+  touched = true;
 }
 
 if (all("[name=offer]").length === 1) all("[name=offer]")[0].disabled = true; // 줄이 하나뿐이면 고를 것이 없다. 키보드로도 닿지 않게 한다
@@ -201,7 +215,7 @@ else for (const input of all("[name=offer]")) {
     chosen = Number(input.value);
     url.searchParams.set("offer", chosen);
     history.replaceState(null, "", url);
-    if (mine in kept.saved) { kept.saved[mine] = chosen; keep(); } // 저장한 홀이면 고른 조건도 같이 바꿔 둔다
+    if (mine in kept.saved) keep((k) => { if (mine in k.saved) k.saved[mine] = chosen; }); // 저장한 홀이면 고른 조건도 같이 바꿔 둔다
     render();
   };
 }
@@ -217,20 +231,17 @@ for (const button of all("[data-sort]")) {
 }
 
 // 저장: 이 홀을 기기에 남겨 첫 화면에서 다시 본다. 다시 누르면 지운다
-const mine = $("save")?.dataset.seq;
 if (mine) {
-  const show = () => {
-    $("save").setAttribute("aria-pressed", mine in kept.saved);
-    $("save").lastElementChild.textContent = mine in kept.saved ? "저장됨" : "저장";
-  };
+  $("save").hidden = false; // 이 스크립트가 있어야 먹는 단추라 틀에서는 숨겨 둔다
   $("save").onclick = () => {
-    if (mine in kept.saved) delete kept.saved[mine];
-    else kept.saved[mine] = chosen;
-    keep();
-    show();
+    const ok = keep((k) => { if (mine in k.saved) delete k.saved[mine]; else k.saved[mine] = chosen; });
+    render();
+    if (!ok) $("copied").textContent = "이 브라우저에서는 저장할 수 없습니다.";
   };
-  show();
 }
+// 다른 탭에서 바뀌었거나 뒤로 가기로 이 화면이 되살아났으면 기기의 값을 다시 읽는다
+addEventListener("storage", (e) => { if (e.key === KEY) { kept = read(); render(); } });
+addEventListener("pageshow", (e) => { if (e.persisted) { kept = read(); render(); } });
 
 if ($("share")) {
   const say = (text) => { $("copied").textContent = text; };
@@ -239,7 +250,7 @@ if ($("share")) {
   $("share").onclick = async () => {
     const link = url.href; // 하객 수와 고른 조건이 담긴 지금 주소
     // 함께 준비하는 사람이 바로 전화할 수 있게 화면의 결과와 물어볼 말을 같이 보낸다
-    const text = `${picked.name}, 하객 ${n}명이면 ${$("amount").textContent}. 물어볼 말: ${$("ask").textContent}`;
+    const amount = $("amount").textContent, text = `${picked.name}, 하객 ${n}명이면 ${amount.startsWith("최소") ? "유령 하객 밥값 " : ""}${amount}. 물어볼 말: ${$("ask").textContent}`;
     try {
       // 공유 창을 닫은 것이 아니라 열리지 않은 것이면 복사한다
       if (sheet) try { return await navigator.share({ title: `${picked.name} | 유령 하객`, text, url: link }); } catch (e) { if (e.name === "AbortError") return; }
